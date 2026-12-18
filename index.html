@@ -35,6 +35,8 @@ button:active{transform:scale(.95)}
 .side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:14px;padding:22px 14px;border-right:1px solid var(--line);background:var(--sf);overflow-y:auto}
 .logo{display:flex;align-items:center;gap:10px;font:700 22px "Space Grotesk",sans-serif;padding:0 6px}
 .lk{width:38px;height:38px;border-radius:12px;background:var(--mint);color:#04120a;display:grid;place-items:center;flex:none}
+img.lk{display:block;object-fit:cover;background:none;box-shadow:0 4px 14px rgb(0 0 0/.25)}
+.wm{display:block;height:.92em;width:4.07em;flex:none}.wm .wa{fill:light-dark(var(--ink),#F3FAF6)}.wm .wb{fill:light-dark(var(--acc),#A9F5CC)}
 .nav{display:grid;gap:2px}
 .nav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;color:var(--mute);text-decoration:none;font-weight:600}
 .nav a:hover{background:var(--sf2);color:var(--ink)}
@@ -56,8 +58,12 @@ main{padding:28px clamp(16px,3.5vw,44px) 64px;max-width:1240px;width:100%;margin
 .bnav a.on{color:var(--ink)}.bnav a.on .ic{color:var(--acc)}
 .bnav .plus{width:58px;height:58px;border-radius:19px;background:var(--mint);color:#04120a;justify-self:center;margin-top:-24px;box-shadow:0 8px 24px rgb(0 0 0/.35)}
 .bnav .plus .ic{width:28px;height:28px}
-.view{display:none}.view.on{display:block;animation:vin .25s ease-out}
-@keyframes vin{from{transform:translateY(8px)}to{transform:none}}
+.view{display:none}.view.on{display:block}
+.view.on>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.view.on>*:nth-child(2){animation-delay:.05s}.view.on>*:nth-child(3){animation-delay:.1s}.view.on>*:nth-child(4){animation-delay:.15s}.view.on>*:nth-child(n+5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.nav a,.bnav a{transition:background-color .2s,color .2s}
+.nav a.on .ic,.bnav a.on .ic{animation:pop .4s}
 .vt{display:flex;align-items:center;gap:12px;font-size:clamp(28px,4vw,40px);line-height:1.05}
 .vh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .card{background:var(--sf);border:1px solid var(--line);border-radius:22px;padding:20px}
@@ -262,6 +268,107 @@ dialog form,.dpad{display:grid;gap:14px;padding:22px;overflow:auto;max-height:90
 .float{position:fixed;z-index:70;pointer-events:none;font:700 22px "Space Grotesk";color:var(--in);text-shadow:0 2px 10px rgb(0 0 0/.3)}
 .dot{position:fixed;z-index:70;pointer-events:none;width:8px;height:8px;border-radius:50%}
 #fx{position:fixed;inset:0;z-index:80;pointer-events:none;width:100vw;height:100vh}
+/* ===== Mako, realizări, scena Focus, ilustrații ===== */
+html.no-mako .mk{display:none!important}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@keyframes mkin{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.mk-in{animation:mkin .45s cubic-bezier(.2,.9,.3,1.3)}
+.vt .pg{width:58px;height:58px;flex:none;object-fit:contain;margin:-8px 0;filter:drop-shadow(0 8px 18px rgb(0 0 0/.3));animation:pgin .7s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes pgin{from{opacity:0;transform:scale(.5) rotate(-10deg)}to{opacity:1;transform:none}}
+.vt .tile{margin:-4px 0}
+@media(max-width:899px){.vt .pg{width:48px;height:48px}}
+.empty .pg{width:132px;height:132px;object-fit:contain;filter:drop-shadow(0 12px 24px rgb(0 0 0/.3));animation:float 5s ease-in-out infinite}
+.list>li>.empty{flex:1}
+.mako{display:flex;align-items:center;gap:8px;margin:0 0 18px;padding:6px 16px 6px 2px;background:var(--sf);border:1px solid var(--line);border-radius:22px;min-height:84px;color:inherit;text-decoration:none;transition:border-color .2s}
+.mako:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.mk-fig{flex:none;display:block;animation:bob 5s ease-in-out infinite}
+.mk-fig img{display:block;width:96px;height:96px;margin:-16px 0;object-fit:contain;filter:drop-shadow(0 10px 18px rgb(0 0 0/.35))}
+.mk-b{position:relative;flex:1;background:var(--sf2);border-radius:16px;padding:10px 14px;line-height:1.4}
+.mk-b::before{content:"";position:absolute;left:-5px;top:50%;width:12px;height:12px;background:inherit;border-radius:2px;transform:translateY(-50%) rotate(45deg)}
+.mk-b b{display:block;font:700 12px "Space Grotesk",sans-serif;color:var(--acc);letter-spacing:.06em}
+.mk-b span{display:block;font-weight:500}
+.mako>.ic{color:var(--mute);margin-left:6px}
+@media(max-width:520px){.mk-fig img{width:78px;height:78px;margin:-12px 0}.mk-b{font-size:15px;padding:9px 12px}.mako>.ic{display:none}}
+#toast .ti.mk-t{width:48px;height:32px;background:none;overflow:visible;position:relative}
+#toast .ti.mk-t img{position:absolute;left:-12px;bottom:-14px;width:70px;height:70px;object-fit:contain;filter:drop-shadow(0 6px 12px rgb(0 0 0/.4));animation:mkpop .6s cubic-bezier(.2,.9,.3,1.45)}
+@keyframes mkpop{from{opacity:0;transform:translateY(18px) rotate(-14deg) scale(.6)}to{opacity:1;transform:none}}
+.fcol{display:grid;gap:18px;align-content:start}
+.fscene,.fsc{isolation:isolate;color:#eef3ee}
+.fscene{position:relative;overflow:hidden;background:#0b1512;border-color:transparent}
+.fs-bg{position:absolute;inset:0;z-index:-1;background:#0b1512 center/cover no-repeat}
+.fs-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.18),transparent 28%,transparent 62%,rgb(0 0 0/.38)),linear-gradient(rgb(3 8 6/var(--dim,.55)),rgb(3 8 6/var(--dim,.55)))}
+.fs-top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:42px}
+.fs-name{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#d6e3db;background:rgb(0 0 0/.32);padding:6px 12px;border-radius:99px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .3s}
+.fs-name .ic{width:16px;height:16px}
+.fscene.running .fs-name{opacity:0}
+.fscene .icb,.fsc .icb{background:rgb(0 0 0/.35);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fscene .tring .rb{stroke:rgb(255 255 255/.16)}
+.fscene .tring .rp{stroke:#b8f5d0;filter:drop-shadow(0 0 6px rgb(184 245 208/.45))}
+.fscene .tmid b{color:#fff;text-shadow:0 4px 30px rgb(0 0 0/.55)}
+.fscene .sub,.fscene .flab{color:#d0ddd5}
+.fscene .chips button,.fsc .chips button{background:rgb(0 0 0/.35);border-color:rgb(255 255 255/.2);color:#eef3ee;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fscene .chips button.on,.fsc .chips button.on{background:#eef3ee;color:#04120a;border-color:#eef3ee}
+.fscene select{background:rgb(0 0 0/.4);border-color:rgb(255 255 255/.2);color:#eef3ee}
+.fscene select option{background:#111412;color:#eef3ee}
+.fscene .ghost,.fsc .ghost{background:rgb(255 255 255/.14);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fscene .pri,.fsc .pri{background:#b8f5d0;color:#04120a}
+.fs-mako{position:absolute;pointer-events:none;object-fit:contain;filter:drop-shadow(0 8px 18px rgb(0 0 0/.5));animation:mkin .5s cubic-bezier(.2,.9,.3,1.3),bob 5s ease-in-out .5s infinite}
+.fscene .fs-mako{width:92px;height:92px;left:8px;top:2px}
+.bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.bgs button{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:2px solid transparent;padding:0;background:#0b1512;display:block}
+.bgs img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.bgs button:hover img{transform:scale(1.07)}
+.bgs span{position:absolute;left:0;right:0;bottom:0;padding:18px 9px 7px;font-size:12px;font-weight:600;line-height:1.2;color:#fff;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(transparent,rgb(0 0 0/.8))}
+.bgs button.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 28%,transparent)}
+.dimrow{display:flex;align-items:center;gap:12px;margin-top:14px}
+.dimrow input[type=range]{flex:1;min-height:0;height:28px;padding:0;border:0;background:none;accent-color:var(--acc)}
+.dimrow output{font:700 15px "Space Grotesk",sans-serif;min-width:3.2em;text-align:right}
+.fsc{position:fixed;inset:0;z-index:55;display:grid;place-items:center;overflow:hidden;background:#050a08;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));animation:fadein .35s ease-out}
+.fsc .fs-bg{animation:kb 50s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.13) translate(-1%,-1%)}}
+html.fs-on{overflow:hidden}
+.fs-mid{display:grid;justify-items:center;gap:10px;text-align:center;animation:mkin .6s cubic-bezier(.2,.9,.3,1.2)}
+.fs-mid b{font:700 clamp(84px,19vw,210px) "Space Grotesk",sans-serif;line-height:.92;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-shadow:0 8px 60px rgb(0 0 0/.55)}
+.fs-proj{font-weight:600;color:#b8f5d0;min-height:1.5em}
+#fs-state{color:#dbe6df;font-size:18px}
+.fs-bar{width:min(420px,70vw);height:6px;border-radius:6px;background:rgb(255 255 255/.16);overflow:hidden;margin:6px 0 4px}
+.fs-bar i{display:block;height:100%;width:0;background:#b8f5d0;border-radius:inherit;transition:width 1s linear}
+.fsc .tbtns{margin-top:6px}
+.fs-x{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px}
+.fsc .fs-mako{width:clamp(110px,15vw,170px);height:clamp(110px,15vw,170px);left:clamp(8px,3vw,40px);bottom:max(12px,env(safe-area-inset-bottom))}
+@media(max-width:520px){.fsc .fs-mako{width:96px;height:96px;bottom:max(6px,env(safe-area-inset-bottom))}}
+.rz{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.rz .big{margin-bottom:4px}
+.rzc{display:grid;justify-items:center;gap:2px;background:var(--sf2);border-radius:20px;padding:14px 22px;text-align:center}
+.rzc b{font:700 34px "Space Grotesk",sans-serif;line-height:1}
+.rz .hint{grid-column:1/-1}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.bdg{--h:var(--bc);display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;background:var(--sf);border:1px solid var(--line);border-radius:22px;padding:16px;transition:transform .25s,border-color .25s}
+.bdg:hover{transform:translateY(-2px)}
+.bdg>img{width:96px;height:96px;transition:filter .4s,opacity .4s}
+.bdg:not(.on)>img{filter:grayscale(1) brightness(.8);opacity:.42}
+.bdg.on{border-color:color-mix(in srgb,var(--bc) 45%,var(--line))}
+.bdg.on>img{filter:drop-shadow(0 0 16px color-mix(in srgb,var(--bc) 55%,transparent));animation:float 6s ease-in-out infinite}
+.bdg h3{font-size:18px}
+.bdg .bar{margin:10px 0 6px}
+.bdg:not(.on) .bar i{background:color-mix(in srgb,var(--bc) 60%,var(--mute))}
+.bdg-p{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute);font-weight:600}
+.bdg-p .ic{width:14px;height:14px}
+.tag.got{background:color-mix(in srgb,var(--bc) 24%,var(--sf));color:color-mix(in srgb,var(--bc) 45%,var(--ink))}
+@media(max-width:520px){.bdg{grid-template-columns:76px minmax(0,1fr);padding:14px;gap:12px}.bdg>img{width:76px;height:76px}.rzc{padding:12px 16px}}
+#cele{position:fixed;inset:0;z-index:75;display:grid;place-items:center;padding:24px;background:rgb(2 6 4/.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fadein .25s ease-out}
+.cele-c{position:relative;width:min(380px,100%);display:grid;justify-items:center;gap:6px;text-align:center;background:var(--sf);border:1px solid var(--line);border-radius:28px;padding:30px 22px 22px;box-shadow:0 30px 90px rgb(0 0 0/.5);animation:celein .55s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes celein{from{opacity:0;transform:translateY(30px) scale(.9)}to{opacity:1;transform:none}}
+.cele-b{width:140px;height:140px;filter:drop-shadow(0 0 26px color-mix(in srgb,var(--bc) 65%,transparent));animation:bdgin .9s cubic-bezier(.2,.9,.3,1.3) .12s both}
+@keyframes bdgin{0%{opacity:0;transform:scale(.2) rotate(-30deg)}65%{opacity:1;transform:scale(1.12) rotate(5deg)}100%{opacity:1;transform:none}}
+.cele-mk{position:absolute;width:150px;height:150px;left:-52px;top:-80px;object-fit:contain;filter:drop-shadow(0 12px 24px rgb(0 0 0/.45));animation:mkleap .85s cubic-bezier(.2,.9,.3,1.25) .3s both}
+@keyframes mkleap{from{opacity:0;transform:translate(-50px,90px) rotate(-25deg) scale(.5)}to{opacity:1;transform:none}}
+.cele-k{color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.06em}
+.cele-c h2{font-size:28px}
+.cele-q{font-weight:500;margin:2px 0 12px}
+@media(max-width:520px){.cele-mk{width:116px;height:116px;left:-14px;top:-72px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 #auth{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom));overflow:auto}
@@ -278,7 +385,7 @@ dialog form,.dpad{display:grid;gap:14px;padding:22px;overflow:auto;max-height:90
 <body>
 <div class="app">
 <aside class="side">
-  <div class="logo"><span class="lk"><i data-lucide="lock-keyhole" class="ic"></i></span>Lock In</div>
+  <div class="logo"><img class="lk" src="lockin-192.png" alt="" width="38" height="38"><svg class="wm" viewBox="0 0 442 100" role="img" aria-label="Lock In"><g class="wa"><path d="M8 3H24Q30 3 30 9V70H63Q66 70 68 73L73 81Q75 84 72 87L65 95Q63 97 60 97H8Q2 97 2 91V9Q2 3 8 3Z"/><path fill-rule="evenodd" d="M110 22a39 38 0 1 0 0 76 39 38 0 1 0 0-76M110 45a14 15 0 1 0 0 30 14 15 0 1 0 0-30"/><path d="M220 33Q224 37 220 41L210 51Q207 54 203 51C192 41 178 47 178 60S192 79 203 69Q207 66 210 69L220 79Q224 83 220 87C198 109 153 98 153 60S198 11 220 33Z"/><path d="M234 2H248Q254 2 254 8V50L277 26Q279 24 283 24H301Q308 24 304 31L276 60L303 90Q308 97 300 97H280Q277 97 274 94L254 72V91Q254 97 248 97H234Q228 97 228 91V8Q228 2 234 2Z"/></g><g class="wb"><rect x="332" y="3" width="27" height="94" rx="6"/><path d="M373 24H387Q393 24 393 30V31C412 13 440 23 440 52V91Q440 97 434 97H420Q414 97 414 91V56C414 42 393 43 393 58V91Q393 97 387 97H373Q367 97 367 91V30Q367 24 373 24Z"/></g></svg></div>
   <button class="pri wide big-b" data-act="qa"><i data-lucide="plus" class="ic"></i>Adaugă bani</button>
   <nav class="nav" id="snav">
     <a href="#azi"><i data-lucide="sun" class="ic"></i>Azi</a>
@@ -289,12 +396,13 @@ dialog form,.dpad{display:grid;gap:14px;padding:22px;overflow:auto;max-height:90
     <a href="#obiceiuri"><i data-lucide="flame" class="ic"></i>Obiceiuri</a>
     <a href="#focus"><i data-lucide="timer" class="ic"></i>Focus</a>
     <a href="#jurnal"><i data-lucide="notebook-pen" class="ic"></i>Jurnal</a>
+    <a href="#realizari"><i data-lucide="trophy" class="ic"></i>Realizări</a>
     <a href="#setari"><i data-lucide="settings" class="ic"></i>Setări</a>
   </nav>
   <div class="sfoot"><button class="ghost wide inst" hidden></button><p class="syncmsg">Se încarcă datele…</p></div>
 </aside>
 <div>
-<header class="mtop"><div class="logo"><span class="lk"><i data-lucide="lock-keyhole" class="ic"></i></span>Lock In</div><p class="syncmsg"></p></header>
+<header class="mtop"><div class="logo"><img class="lk" src="lockin-192.png" alt="" width="38" height="38"><svg class="wm" viewBox="0 0 442 100" role="img" aria-label="Lock In"><g class="wa"><path d="M8 3H24Q30 3 30 9V70H63Q66 70 68 73L73 81Q75 84 72 87L65 95Q63 97 60 97H8Q2 97 2 91V9Q2 3 8 3Z"/><path fill-rule="evenodd" d="M110 22a39 38 0 1 0 0 76 39 38 0 1 0 0-76M110 45a14 15 0 1 0 0 30 14 15 0 1 0 0-30"/><path d="M220 33Q224 37 220 41L210 51Q207 54 203 51C192 41 178 47 178 60S192 79 203 69Q207 66 210 69L220 79Q224 83 220 87C198 109 153 98 153 60S198 11 220 33Z"/><path d="M234 2H248Q254 2 254 8V50L277 26Q279 24 283 24H301Q308 24 304 31L276 60L303 90Q308 97 300 97H280Q277 97 274 94L254 72V91Q254 97 248 97H234Q228 97 228 91V8Q228 2 234 2Z"/></g><g class="wb"><rect x="332" y="3" width="27" height="94" rx="6"/><path d="M373 24H387Q393 24 393 30V31C412 13 440 23 440 52V91Q440 97 434 97H420Q414 97 414 91V56C414 42 393 43 393 58V91Q393 97 387 97H373Q367 97 367 91V30Q367 24 373 24Z"/></g></svg></div><p class="syncmsg"></p></header>
 <main>
 
 <section class="view" id="v-azi">
@@ -355,6 +463,7 @@ dialog form,.dpad{display:grid;gap:14px;padding:22px;overflow:auto;max-height:90
       <path d="M139 150c3 8 2 14-1 18M140 172c6 14 6 28 2 40" stroke="#b8f5d0" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>
     </svg>
   </div>
+  <a class="mako mk" id="a-mako" href="#realizari" aria-label="Mako. Vezi realizările"><span class="mk-fig"><img id="a-mkimg" src="img/mako-mako.webp" alt="" width="96" height="96" decoding="async"></span><span class="mk-b"><b>MAKO</b><span id="a-mkmsg"></span></span><i data-lucide="chevron-right" class="ic"></i></a>
   <div class="g2">
     <div class="card">
       <h2><i data-lucide="wallet" class="ic"></i>Bani</h2>
@@ -382,7 +491,7 @@ dialog form,.dpad{display:grid;gap:14px;padding:22px;overflow:auto;max-height:90
 </section>
 
 <section class="view" id="v-bani">
-  <div class="vh"><h1 class="vt">Bani</h1><div class="row" style="margin:0"><button class="ghost" data-act="move"><i data-lucide="arrow-left-right" class="ic"></i>Mutare</button><button class="pri" data-act="qa"><i data-lucide="plus" class="ic"></i>Adaugă</button></div></div>
+  <div class="vh"><h1 class="vt"><img class="pg" src="img/page-bani.webp" alt="" width="58" height="58" decoding="async">Bani</h1><div class="row" style="margin:0"><button class="ghost" data-act="move"><i data-lucide="arrow-left-right" class="ic"></i>Mutare</button><button class="pri" data-act="qa"><i data-lucide="plus" class="ic"></i>Adaugă</button></div></div>
   <div class="card">
     <div class="vh" style="margin-bottom:4px"><div><p class="lbl">Evoluția banilor tăi</p><p class="big" id="b-total" style="margin-bottom:4px">0 lei</p><span class="chg" id="b-chg"></span></div>
       <div class="chips" id="b-range"><button data-act="range" data-r="30">30 zile</button><button data-act="range" data-r="90">3 luni</button><button data-act="range" data-r="365">1 an</button><button data-act="range" data-r="0">Tot</button></div></div>
@@ -420,17 +529,17 @@ dialog form,.dpad{display:grid;gap:14px;padding:22px;overflow:auto;max-height:90
 </section>
 
 <section class="view" id="v-obiective">
-  <div class="vh"><h1 class="vt">Obiective</h1><button class="pri" data-act="goal-add"><i data-lucide="plus" class="ic"></i>Obiectiv</button></div>
+  <div class="vh"><h1 class="vt"><img class="pg" src="img/page-obiective.webp" alt="" width="58" height="58" decoding="async">Obiective</h1><button class="pri" data-act="goal-add"><i data-lucide="plus" class="ic"></i>Obiectiv</button></div>
   <div class="g2" id="g-list"></div>
 </section>
 
 <section class="view" id="v-proiecte">
-  <div class="vh"><h1 class="vt">Proiecte</h1><button class="pri" data-act="proj-add"><i data-lucide="plus" class="ic"></i>Proiect</button></div>
+  <div class="vh"><h1 class="vt"><img class="pg" src="img/page-proiecte.webp" alt="" width="58" height="58" decoding="async">Proiecte</h1><button class="pri" data-act="proj-add"><i data-lucide="plus" class="ic"></i>Proiect</button></div>
   <div class="kan" id="k-board"></div>
 </section>
 
 <section class="view" id="v-obiceiuri">
-  <div class="vh"><h1 class="vt">Obiceiuri</h1><button class="pri" data-act="habit-add"><i data-lucide="plus" class="ic"></i>Obicei</button></div>
+  <div class="vh"><h1 class="vt"><img class="pg" src="img/page-obiceiuri.webp" alt="" width="58" height="58" decoding="async">Obiceiuri</h1><button class="pri" data-act="habit-add"><i data-lucide="plus" class="ic"></i>Obicei</button></div>
   <div class="card"><h2><i data-lucide="sun" class="ic"></i>Azi</h2><ul class="list" id="o-today"></ul></div>
   <div class="card mt">
     <div class="vh" style="margin-bottom:12px"><h2 style="margin:0"><i data-lucide="grid-3x3" class="ic"></i>Luna</h2><div class="mnav"><button class="icb" data-act="hm-prev" aria-label="Luna trecută"><i data-lucide="chevron-left" class="ic"></i></button><b id="o-month"></b><button class="icb" data-act="hm-next" aria-label="Luna următoare"><i data-lucide="chevron-right" class="ic"></i></button></div></div>
@@ -439,13 +548,23 @@ dialog form,.dpad{display:grid;gap:14px;padding:22px;overflow:auto;max-height:90
 </section>
 
 <section class="view" id="v-focus">
-  <div class="vh"><h1 class="vt">Focus</h1></div>
+  <div class="vh"><h1 class="vt"><img class="pg" src="img/page-focus.webp" alt="" width="58" height="58" decoding="async">Focus</h1></div>
   <div class="g2">
-    <div class="card">
-      <div class="tring"><svg viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="54"/><circle class="rp" id="t-rp" cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><div class="tmid"><b id="t-time">25:00</b><span class="sub" id="t-state">Gata de start</span></div></div>
-      <div class="chips" id="t-presets" style="justify-content:center"><button data-act="t-preset" data-m="25">25 min</button><button data-act="t-preset" data-m="50">50 min</button><button data-act="t-preset" data-m="90">90 min</button></div>
-      <label class="flab mt">Lucrez la<select id="t-proj"></select></label>
-      <div class="tbtns"><button class="pri big-b" data-act="t-start" id="t-startb"><i data-lucide="play" class="ic"></i>Start</button><button class="ghost big-b" data-act="t-pause" id="t-pauseb" hidden><i data-lucide="pause" class="ic"></i>Pauză</button><button class="ghost big-b" data-act="t-stop" id="t-stopb" hidden><i data-lucide="square" class="ic"></i>Oprește</button></div>
+    <div class="fcol">
+      <div class="card fscene" id="f-scene">
+        <div class="fs-bg" id="f-bg"></div>
+        <img class="fs-mako mk" id="f-mk" src="img/mako-focus.webp" alt="" hidden>
+        <div class="fs-top"><span class="fs-name" id="f-bgname"></span><button class="icb" data-act="fs-open" aria-label="Ecran complet" title="Ecran complet"><i data-lucide="maximize-2" class="ic"></i></button></div>
+        <div class="tring"><svg viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="54"/><circle class="rp" id="t-rp" cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><div class="tmid"><b id="t-time">25:00</b><span class="sub" id="t-state">Gata de start</span></div></div>
+        <div class="chips" id="t-presets" style="justify-content:center"><button data-act="t-preset" data-m="25">25 min</button><button data-act="t-preset" data-m="50">50 min</button><button data-act="t-preset" data-m="90">90 min</button></div>
+        <label class="flab mt">Lucrez la<select id="t-proj"></select></label>
+        <div class="tbtns"><button class="pri big-b" data-act="t-start" id="t-startb"><i data-lucide="play" class="ic"></i>Start</button><button class="ghost big-b" data-act="t-pause" id="t-pauseb" hidden><i data-lucide="pause" class="ic"></i>Pauză</button><button class="ghost big-b" data-act="t-stop" id="t-stopb" hidden><i data-lucide="square" class="ic"></i>Oprește</button></div>
+      </div>
+      <div class="card">
+        <h2><i data-lucide="image" class="ic"></i>Fundal</h2>
+        <div class="bgs" id="f-bgs"></div>
+        <label class="dimrow"><span class="flab">Întunecare</span><input type="range" id="f-dim" min="0" max="85" step="5"><output id="f-dimv"></output></label>
+      </div>
     </div>
     <div class="card">
       <h2><i data-lucide="flame" class="ic"></i>Azi ai lucrat</h2>
@@ -459,7 +578,7 @@ dialog form,.dpad{display:grid;gap:14px;padding:22px;overflow:auto;max-height:90
 </section>
 
 <section class="view" id="v-jurnal">
-  <div class="vh"><h1 class="vt">Jurnal</h1></div>
+  <div class="vh"><h1 class="vt"><img class="pg" src="img/page-jurnal.webp" alt="" width="58" height="58" decoding="async">Jurnal</h1></div>
   <div class="g2">
     <div class="card" style="display:grid;gap:14px;align-content:start">
       <h2 style="margin:0" id="j-title">Azi</h2>
@@ -473,13 +592,29 @@ dialog form,.dpad{display:grid;gap:14px;padding:22px;overflow:auto;max-height:90
   </div>
 </section>
 
+<section class="view" id="v-realizari">
+  <div class="vh"><h1 class="vt"><span class="tile" style="--h:#f2c230"><i data-lucide="trophy" class="ic"></i></span>Realizări</h1></div>
+  <div class="card rz">
+    <div><p class="lbl">Seria ta de disciplină</p><p class="big" id="r-streak">0 zile</p><p class="sub" id="r-best"></p></div>
+    <div class="rzc"><b id="r-count">0 / 5</b><span class="sub">deblocate</span></div>
+    <p class="hint">O zi intră în serie dacă bifezi măcar un obicei, termini o sarcină sau faci 25 de minute de focus. Realizările deblocate rămân salvate.</p>
+  </div>
+  <div class="badges mt" id="r-list"></div>
+</section>
+
 <section class="view" id="v-setari">
   <div class="vh"><h1 class="vt">Setări</h1></div>
   <div class="g2">
     <div class="card">
+      <h2><i data-lucide="hand" class="ic"></i>Cum te cheamă</h2>
+      <div class="addrow" style="margin-top:0"><input id="s-name" placeholder="Prenumele tău" autocomplete="given-name" maxlength="30" aria-label="Prenumele tău"><button class="pri" data-act="name-save">Salvează</button></div>
+      <p class="hint" style="margin-top:8px">Apare în salutul de pe pagina Azi, de exemplu „Bună seara, Ana”.</p>
+    </div>
+    <div class="card">
       <h2><i data-lucide="sparkles" class="ic"></i>Efecte</h2>
       <label class="setrow"><span><b>Sunete</b><br><span class="sub">Clic scurt la bife, monede la bani.</span></span><input type="checkbox" id="s-sound"></label>
       <label class="setrow"><span><b>Vibrații</b><br><span class="sub">Doar pe telefoanele care le au.</span></span><input type="checkbox" id="s-vib"></label>
+      <label class="setrow"><span><b>Mako</b><br><span class="sub">Rechinul care te încurajează pe Azi, în Focus și la realizări.</span></span><input type="checkbox" id="s-mako"></label>
       <button class="ghost wide mt inst" hidden></button>
       <p class="hint mt" id="s-ios" hidden>Pe iPhone: în Safari apasă <b>Share</b>, apoi <b>Add to Home Screen</b>, cu <b>Open as Web App</b> pornit.</p>
     </div>
@@ -524,6 +659,7 @@ dialog form,.dpad{display:grid;gap:14px;padding:22px;overflow:auto;max-height:90
     <a href="#obiceiuri"><span class="tile t-l" style="--h:#ff8a3d"><i data-lucide="flame" class="ic"></i></span>Obiceiuri</a>
     <a href="#focus"><span class="tile t-l" style="--h:#9b7bff"><i data-lucide="timer" class="ic"></i></span>Focus</a>
     <a href="#jurnal"><span class="tile t-l" style="--h:#ff5c9a"><i data-lucide="notebook-pen" class="ic"></i></span>Jurnal</a>
+    <a href="#realizari"><span class="tile t-l" style="--h:#f2c230"><i data-lucide="trophy" class="ic"></i></span>Realizări</a>
     <a href="#setari"><span class="tile t-l" style="--h:#9aa39f"><i data-lucide="settings" class="ic"></i></span>Setări</a>
   </div>
 </div></dialog>
@@ -549,7 +685,7 @@ dialog form,.dpad{display:grid;gap:14px;padding:22px;overflow:auto;max-height:90
 
 <div id="auth" class="auth-wait">
   <form class="auth-card" id="auth-f" novalidate>
-    <div class="logo"><span class="lk"><i data-lucide="lock-keyhole" class="ic"></i></span>Lock In</div>
+    <div class="logo"><img class="lk" src="lockin-192.png" alt="" width="38" height="38"><svg class="wm" viewBox="0 0 442 100" role="img" aria-label="Lock In"><g class="wa"><path d="M8 3H24Q30 3 30 9V70H63Q66 70 68 73L73 81Q75 84 72 87L65 95Q63 97 60 97H8Q2 97 2 91V9Q2 3 8 3Z"/><path fill-rule="evenodd" d="M110 22a39 38 0 1 0 0 76 39 38 0 1 0 0-76M110 45a14 15 0 1 0 0 30 14 15 0 1 0 0-30"/><path d="M220 33Q224 37 220 41L210 51Q207 54 203 51C192 41 178 47 178 60S192 79 203 69Q207 66 210 69L220 79Q224 83 220 87C198 109 153 98 153 60S198 11 220 33Z"/><path d="M234 2H248Q254 2 254 8V50L277 26Q279 24 283 24H301Q308 24 304 31L276 60L303 90Q308 97 300 97H280Q277 97 274 94L254 72V91Q254 97 248 97H234Q228 97 228 91V8Q228 2 234 2Z"/></g><g class="wb"><rect x="332" y="3" width="27" height="94" rx="6"/><path d="M373 24H387Q393 24 393 30V31C412 13 440 23 440 52V91Q440 97 434 97H420Q414 97 414 91V56C414 42 393 43 393 58V91Q393 97 387 97H373Q367 97 367 91V30Q367 24 373 24Z"/></g></svg></div>
     <h1 id="auth-t">Intră în cont</h1>
     <p class="sub" id="auth-sub">Cu același cont îți vezi datele și pe telefon, și pe PC.</p>
     <label class="fld"><span class="flab">Email</span><input id="auth-email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></label>
@@ -558,6 +694,19 @@ dialog form,.dpad{display:grid;gap:14px;padding:22px;overflow:auto;max-height:90
     <button class="pri wide big-b" id="auth-ok"><i data-lucide="log-in" class="ic"></i><span id="auth-okt">Intră</span></button>
     <button type="button" class="ghost wide" id="auth-mode">Nu ai cont? Fă-ți unul</button>
   </form>
+</div>
+
+<div id="fsc" class="fsc" hidden role="dialog" aria-modal="true" aria-label="Focus pe tot ecranul">
+  <div class="fs-bg" id="fs-bg"></div>
+  <img class="fs-mako mk" id="fs-mk" src="img/mako-focus.webp" alt="" hidden>
+  <button class="icb fs-x" data-act="fs-close" aria-label="Ieși din ecranul complet" title="Ieși (Esc)"><i data-lucide="minimize-2" class="ic"></i></button>
+  <div class="fs-mid">
+    <p class="fs-proj" id="fs-proj"></p>
+    <b id="fs-time">25:00</b>
+    <div class="fs-bar"><i id="fs-bar"></i></div>
+    <span id="fs-state">Gata de start</span>
+    <div class="tbtns"><button class="pri big-b" data-act="t-start" id="fs-start"><i data-lucide="play" class="ic"></i>Start</button><button class="ghost big-b" data-act="t-pause" id="fs-pause" hidden><i data-lucide="pause" class="ic"></i>Pauză</button><button class="ghost big-b" data-act="t-stop" id="fs-stop" hidden><i data-lucide="square" class="ic"></i>Oprește</button></div>
+  </div>
 </div>
 
 <div id="toast" hidden role="status"><span class="ti" id="toast-i"></span><span id="toast-t"></span><button id="toast-b" hidden></button></div>
@@ -608,14 +757,31 @@ const MOODS=[['angry','red','Foarte rău'],['frown','orange','Rău'],['meh','yel
 const STAT=['Activ','Mai târziu','Gata'];
 const STATI={'Activ':['rocket','green'],'Mai târziu':['clock','yellow'],'Gata':['circle-check','cyan']};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const COLS=['accounts','tx','recurring','goals','projects','habits','tasks','habitdays','focus','journal'];
-const S={accounts:[],tx:[],recurring:[],goals:[],projects:[],habits:[],tasks:[],habitdays:[],focus:[],journal:[],settings:{usd:4.99}};
+const COLS=['accounts','tx','recurring','goals','projects','habits','tasks','habitdays','focus','journal','achievements'];
+const S={accounts:[],tx:[],recurring:[],goals:[],projects:[],habits:[],tasks:[],habitdays:[],focus:[],journal:[],achievements:[],settings:{usd:4.99}};
 const live={};
 const V={view:'azi',ym:curYm(),hym:curYm(),q:'',sim:new Set(),range:30};
 let db=null,desk=null;
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('lockin-prefs')||'{}')}catch(e){return{}}})();
-if(prefs.sound===undefined)prefs.sound=true;if(prefs.vib===undefined)prefs.vib=true;
+if(prefs.sound===undefined)prefs.sound=true;if(prefs.vib===undefined)prefs.vib=true;if(prefs.mako===undefined)prefs.mako=true;
 const savePrefs=()=>{try{localStorage.setItem('lockin-prefs',JSON.stringify(prefs))}catch(e){}};
+
+/* ================= Mako, realizări, fundaluri ================= */
+const MK={mako:'img/mako-mako.webp',focus:'img/mako-focus.webp',savings:'img/mako-savings.webp',sport:'img/mako-sport.webp',rest:'img/mako-rest.webp',celebrate:'img/mako-celebrate.webp'};
+const mkOn=()=>prefs.mako!==false;
+const applyMako=()=>document.documentElement.classList.toggle('no-mako',!mkOn());
+const dpick=(a,salt=0)=>a[(+today().slice(8)+salt)%a.length];
+const SPORT_RE=/sport|\bsal[aă]\b|alerg|fitness|\bgym|antren|[iî]not|bicicl|yoga|mi[sș]care|fotbal|baschet|flot[aă]|workout|\brun/i;
+const isSport=h=>!!h&&(['dumbbell','bike','footprints','activity'].includes(h.icon)||SPORT_RE.test(h.name||''));
+const BADGES=[
+  {id:'locked-in',name:'Locked In',c:'#aff7ce',kind:'day',goal:1,desc:'Toate lucrurile dintr-o zi bifate.',q:'Ai bifat absolut tot. Asta înseamnă Lock In.'},
+  {id:'on-fire',name:'On Fire',c:'#ffb367',kind:'streak',goal:7,desc:'7 zile de disciplină la rând.',q:'O săptămână întreagă fără pauză. Ești pe foc!'},
+  {id:'first-thousand',name:'First Thousand',c:'#ffda80',kind:'save',goal:1000,desc:'1.000 lei puși deoparte în Obiective.',q:'Primii 1.000 de lei economisiți. Banii lucrează pentru tine.'},
+  {id:'unstoppable',name:'Unstoppable',c:'#8cd9ff',kind:'streak',goal:30,desc:'30 de zile de disciplină la rând.',q:'O lună întreagă. Nimic nu te mai oprește.'},
+  {id:'discipline-master',name:'Discipline Master',c:'#d5b3ff',kind:'streak',goal:100,desc:'100 de zile de disciplină la rând.',q:'100 de zile. Ești un maestru al disciplinei.'}];
+const FBG=[['tokyo','Tokyo în ploaie'],['cabin','Cabană în pădure'],['penthouse','Penthouse noaptea'],['library','Bibliotecă'],['mountains','Răsărit la munte'],['studio','Birou minimalist']];
+const fbgKey=()=>{const k=S.settings.focusBg??prefs.focusBg;return FBG.some(f=>f[0]===k)?k:'tokyo'};
+const fbgDim=()=>{const v=S.settings.focusDim??prefs.focusDim;return v==null||!Number.isFinite(+v)?45:Math.max(0,Math.min(85,+v))};
 
 /* ================= feel: sound, haptics, motion ================= */
 let actx=null;
@@ -636,11 +802,11 @@ function countTo(el,to,fmt){if(!el)return;const from=typeof el._v==='number'?el.
   const t0=performance.now(),D=750;const st=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)el._raf=requestAnimationFrame(st)};el._raf=requestAnimationFrame(st)}
 const lei0=v=>money(v,'RON',false);
 let toastTimer;
-function toast(text,icon='check',action){
-  const t=$('#toast');$('#toast-t').textContent=text;$('#toast-i').innerHTML=ic(icon);const b=$('#toast-b');
+function toast(text,icon='check',action,mk){
+  const t=$('#toast');$('#toast-t').textContent=text;const ti=$('#toast-i'),useMk=!!(mk&&MK[mk]&&mkOn());ti.classList.toggle('mk-t',useMk);ti.innerHTML=useMk?`<img src="${MK[mk]}" alt="">`:ic(icon);const b=$('#toast-b');
   if(action){b.hidden=false;b.textContent=action.label;b.onclick=()=>{t.hidden=true;action.fn()}}else b.hidden=true;
   t.hidden=false;t.classList.remove('show');void t.offsetWidth;t.classList.add('show');refreshIcons();
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true},action?7000:3200);
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true},action?7000:useMk?4000:3200);
 }
 const PRAISE_OUT=['Notat. Așa se ține evidența.','Bifat. Știi exact unde s-au dus.','Gata, e în carte.','Notat. Lock In activ.'];
 const PRAISE_IN=['Bani intrați!','Încă un pas înainte.','Frumos, crește contul.','Ding! Bani noi.'];
@@ -692,6 +858,16 @@ const sessions=ymd=>((fdoc(ymd.slice(0,7))||{}).s||[]).filter(x=>x.d===ymd);
 const focusMin=ymd=>sessions(ymd).reduce((s,x)=>s+(+x.m||0),0);
 const jdoc=ymd=>S.journal.find(x=>x.id===ymd);
 const projName=id=>(S.projects.find(p=>p.id===id)||{}).name||'';
+function discDays(){const s=new Set(),td=today();
+  for(const doc of S.habitdays){if(!/^\d{4}-\d{2}$/.test(doc.id||''))continue;for(const k in doc){const a=doc[k];if(k!=='id'&&Array.isArray(a))for(const d of a)if(+d>=1&&+d<=31)s.add(doc.id+'-'+pad(+d))}}
+  for(const t of S.tasks)if(t.done&&t.doneAt)s.add(ymdOf(new Date(t.doneAt)));
+  const fm={};for(const f of S.focus)for(const x of(f.s||[]))if(x&&x.d)fm[x.d]=(fm[x.d]||0)+(+x.m||0);
+  for(const d in fm)if(fm[d]>=25)s.add(d);
+  for(const d of s)if(d>td)s.delete(d);return s}
+function discStats(){const s=discDays(),td=today();let cur=0,d=s.has(td)?td:addDays(td,-1);while(s.has(d)&&cur<5000){cur++;d=addDays(d,-1)}
+  let best=0,run=0,prev='';const reached={};for(const x of[...s].sort()){run=prev&&addDays(prev,1)===x?run+1:1;prev=x;if(run>best)best=run;for(const b of BADGES)if(b.kind==='streak'&&run>=b.goal&&!reached[b.goal])reached[b.goal]=x}
+  return{cur,best,reached,today:s.has(td)}}
+const savedLei=()=>S.goals.reduce((a,g)=>a+toLei(Math.max(0,+g.saved||0),g.cur),0);
 
 /* ================= saving ================= */
 async function w(fn){
@@ -816,7 +992,7 @@ function openGoal(g={}){
 function openFund(g){
   openForm({title:'Pun bani: '+g.name,fields:[{k:'amt',label:'Cât pun ('+(g.cur==='USD'?'dolari':'lei')+')',type:'num',req:true,hint:'Scrie cu minus ca să scoți bani.'}],ok:'Adaugă',
     onSave:async v=>{const before=+g.saved||0,after=r2(before+v.amt);const ok=await upd('goals',g.id,{saved:after});if(!ok)return false;
-      const t=+g.target||0;if(t&&before<t&&after>=t){SFX.done();confetti();buzz([20,60,20,60,40]);toast('Obiectiv atins: '+g.name+'!','trophy')}else{SFX.coin();toast(v.amt>0?'Pus deoparte: '+money(v.amt,g.cur,false):'Scos: '+money(-v.amt,g.cur,false),'piggy-bank')}return true}})}
+      const t=+g.target||0;if(t&&before<t&&after>=t){SFX.done();confetti();buzz([20,60,20,60,40]);toast('Obiectiv atins: '+g.name+'!','trophy',null,'celebrate')}else{SFX.coin();toast(v.amt>0?'Pus deoparte: '+money(v.amt,g.cur,false)+'. Banii tăi cresc.':'Scos: '+money(-v.amt,g.cur,false),'piggy-bank',null,v.amt>0?'savings':null)}return true}})}
 function openProj(p={}){
   openForm({title:p.id?p.name:'Proiect nou',data:{status:'Activ',icon:'rocket',hue:'blue',...p},
     fields:[{k:'name',label:'Nume',type:'text',req:true},{k:'status',label:'Stare',type:'select',opts:STAT},{k:'next',label:'Următorul pas',type:'text'},{k:'due',label:'Termen',type:'date'},{k:'icon',label:'Iconiță',type:'icon'},{k:'hue',label:'Culoare',type:'hue'}],
@@ -848,7 +1024,9 @@ async function toggleHabit(hid,ymd,el){const ym=ymd.slice(0,7),day=+ymd.slice(8)
   const ok=d?await upd('habitdays',ym,{[hid]:arr}):await put('habitdays',ym,{[hid]:arr});
   if(!ok||!adding){if(ok)SFX.soft();return}
   SFX.tick();buzz(10);burst(el,hue((find('habits',hid)||{}).hue||'orange'));
-  const s=streak(hid);if(s>=3&&ymd===today())toast(`Serie de ${s} zile. Nu o rupe!`,'flame');
+  const h=find('habits',hid),s=streak(hid),td=ymd===today();
+  if(td&&isSport(h))toast(s>=2?`${s} zile de mișcare la rând. Mako e mândru de tine!`:dpick(['Mișcare bifată. Corp puternic, minte limpede.','Sport făcut. Așa se ține ritmul.','Bravo! Rechinii nu stau niciodată pe loc.']),'dumbbell',null,'sport');
+  else if(s>=3&&td)toast(`Serie de ${s} zile. Nu o rupe!`,'flame');
   celebrateIfPerfect(before)}
 async function toggleTask(id,el){const t=find('tasks',id);if(!t)return;const before=todayDone();
   const ok=await upd('tasks',id,{done:!t.done,doneAt:t.done?null:Date.now()});if(!ok)return;
@@ -862,7 +1040,7 @@ function todayRows(){const td=today();const rows=[];
   const fm=focusMin(td);rows.push({done:fm>=25,html:`<button type="button" class="chk${fm>=25?' on':''}" data-act="go" data-v="focus" aria-label="Focus">${ic('check')}</button>${tile('timer','violet','t-s')}<span class="grow${fm>=25?' done-t':''}">25 de minute de focus <span class="sub">· ${fm} min</span></span>`});
   return rows}
 const todayDone=()=>{const r=todayRows();return r.length&&r.every(x=>x.done)};
-function celebrateIfPerfect(before){setTimeout(()=>{if(!before&&todayDone()){SFX.done();confetti();buzz([20,60,20,60,40]);toast('Zi perfectă. Ai bifat tot!','trophy')}},450)}
+function celebrateIfPerfect(before){setTimeout(()=>{if(!before&&todayDone()){SFX.done();confetti();buzz([20,60,20,60,40]);toast('Zi perfectă. Ai bifat tot! Acum te poți odihni.','trophy',null,'rest')}},450)}
 
 /* ================= charts ================= */
 function drawLine(box,pts,{axes=true}={}){
@@ -893,10 +1071,12 @@ chartRO.observe($('#b-chart'));chartRO.observe($('#a-spark'));
 function setRing(el,p){const c=el&&el.querySelector('.rp');if(c)c.setAttribute('stroke-dashoffset',String(100-Math.max(0,Math.min(1,p))*100))}
 const ringSvg=p=>`<svg class="ring" viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="50"/><circle class="rp" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-Math.max(0,Math.min(1,p))*100}" transform="rotate(-90 60 60)"/></svg>`;
 const emptyHtml=(icon,h,text,btn)=>`<div class="empty">${tile(icon,h,'t-l')}<p>${esc(text)}</p>${btn||''}</div>`;
+const emptyPg=(pg,text,btn)=>`<div class="empty"><img class="pg" src="img/page-${pg}.webp" alt="" width="132" height="132" decoding="async"><p>${esc(text)}</p>${btn||''}</div>`;
 function moodsHtml(){const j=jdoc(today())||{};return MOODS.map((m,i)=>`<button type="button" class="${j.mood===i+1?'on':''}" style="--h:${hue(m[1])}" data-act="mood" data-m="${i+1}" aria-label="${m[2]}" title="${m[2]}">${ic(m[0])}</button>`).join('')}
 function rAzi(){
   const d=new Date(),hr=d.getHours();
-  $('#a-hi').textContent=hr<5?'E târziu. Somnul e tot Lock In.':hr<12?'Bună dimineața':hr<18?'Salut':'Bună seara';
+  const nm=String(S.settings.name||'').trim(),cm=nm?', '+nm:'';
+  $('#a-hi').textContent=hr<5?`E târziu${cm}. Somnul e tot Lock In.`:(hr<12?'Bună dimineața':hr<18?'Salut':'Bună seara')+cm;
   $('#a-date').textContent=cap(WDAYS[d.getDay()])+', '+d.getDate()+' '+MONTHS[d.getMonth()];
   const rows=todayRows();const dn=rows.filter(r=>r.done).length;const p=rows.length?dn/rows.length:0;
   setRing($('#a-ring'),p);countTo($('#a-score'),p*100,v=>Math.round(v)+'%');$('#a-scoresub').textContent=`${dn} din ${rows.length} lucruri bifate azi`;
@@ -909,7 +1089,21 @@ function rAzi(){
   const up=upcoming().slice(0,4);
   $('#a-up').innerHTML=up.length?up.map(({r,d})=>{const[i,h]=recIcon(r);return`<li>${tile(i,h,'t-s')}<div class="grow"><b>${esc(r.name)}</b><div class="sub">${d.paid?'<span class="tag ok">gata luna asta</span>':r.period==='Anual'?'plată anuală':d.date?(d.late?'<span class="tag late">restant</span> din '+dShort(d.date):'pe '+dShort(d.date)):'zi nesetată'}</div></div><span class="amt${r.kind==='in'?' in':''}">${r.kind==='in'?'+':''}${esc(money(+r.amount,r.cur,false))}</span>${d.paid?'':`<button class="bs" data-act="pay" data-id="${esc(r.id)}">${r.kind==='in'?'Primit':'Plătit'}</button>`}</li>`}).join(''):`<li>${emptyHtml('calendar-days','cyan','Nicio plată fixă încă.')}</li>`;
   $('#a-moods').innerHTML=moodsHtml();const j=jdoc(today());$('#a-moodtxt').textContent=j&&j.mood?'Notat. Mai scrie două rânduri în Jurnal, dacă vrei.':'Un clic. Te ajută să vezi ce zile îți merg bine.';
-  rTimer()}
+  updMako();rTimer()}
+let mkSeen='';
+function makoMood(){const hr=new Date().getHours(),rows=todayRows(),n=rows.length,dn=rows.filter(r=>r.done).length,left=n-dn,st=discStats(),lc=k=>k+(k===1?' lucru':' lucruri');
+  if(T.state==='run')return['focus',dpick(['Sesiune pornită. Eu păzesc, tu lucrezi.','Telefonul jos. Rechinii nu se opresc din înot.','Concentrare totală. Ești în apa ta.'])];
+  if(T.state==='pause')return['focus','Pauză scurtă. Revino când ești gata.'];
+  if(n&&!left)return['rest',dpick(['Ai bifat tot azi. Acum odihnă, ți-ai câștigat-o.','Zi completă. Un rechin odihnit vânează mai bine mâine.','Tot bifat. Asta înseamnă Lock In.'])];
+  if(hr<5)return['rest','E târziu. Somnul e tot disciplină.'];
+  if(hr>=21)return['rest',`Seara e pentru încheiat ziua. Mai ai ${lc(left)} de bifat.`];
+  if(!dn&&st.cur>=2)return['mako',`Ai o serie de ${st.cur} zile. Bifează ceva azi ca să n-o pierzi.`];
+  if(!dn)return['mako',hr<12?dpick(['Zi nouă. Prima bifă e cea mai grea, apoi merge singur.','Bună dimineața. Hai să facem ziua să conteze.']):'Încă nimic bifat azi. Începe cu ceva mic.'];
+  if(st.today&&st.cur>=2)return['mako',`Serie de ${st.cur} zile. Încă ${lc(left)} și ziua e completă.`];
+  return['mako',`Ai bifat ${dn} din ${n}. Încă ${lc(left)} și ziua e a ta.`]}
+function updMako(){mkSeen=T.state;if(!mkOn())return;const[k,msg]=makoMood(),img=$('#a-mkimg');
+  if(img.getAttribute('src')!==MK[k]){img.src=MK[k];img.classList.remove('mk-in');void img.offsetWidth;img.classList.add('mk-in')}
+  $('#a-mkmsg').textContent=msg}
 let txRows=[];
 function rBani(){
   $$('#b-range button').forEach(b=>b.classList.toggle('on',+b.dataset.r===V.range));
@@ -930,7 +1124,7 @@ function rBani(){
     const[i,h]=cat(t.cat);const a=acct(t.acct);const sub=t.kind==='move'?`${esc(a?a.name:'?')} → ${esc((acct(t.to)||{}).name||'?')}`:`${esc(t.title!==t.cat?t.cat:'')}${a?(t.title!==t.cat?' · ':'')+esc(a.name):''}`;
     html+=`<li class="tap" data-act="tx-edit" data-id="${esc(t.id)}">${tile(i,h,'t-s')}<div class="grow"><b>${esc(t.title||t.cat)}</b><div class="sub">${sub}</div></div><span class="amt${t.kind==='in'?' in':''}">${t.kind==='in'?'+':t.kind==='move'?'':'−'}${esc(money(+t.amount||0,curOf(t.acct)))}</span></li>`}
   if(last)html+='</ul>';
-  $('#txlist').innerHTML=html||emptyHtml('receipt-text','blue',q?'Nimic găsit.':'Nicio tranzacție în '+ymLabel(V.ym)+'.','<button class="pri" data-act="qa">'+ic('plus')+'Adaugă prima</button>')}
+  $('#txlist').innerHTML=html||(q?emptyHtml('search','blue','Nimic găsit.'):emptyPg('bani','Nicio tranzacție în '+ymLabel(V.ym)+'.','<button class="pri" data-act="qa">'+ic('plus')+'Adaugă prima</button>'))}
 function rPlati(){
   const fi=fixedIn(),fo=fixedOut(),fo2=fixedOut(V.sim),fi2=fixedIn(V.sim);
   countTo($('#p-in'),fi2,lei0);countTo($('#p-out'),fo2,lei0);countTo($('#p-net'),fi2-fo2,lei0);
@@ -952,14 +1146,15 @@ function rGoals(){
     let need='';if(t&&g.due&&s<t){const n=new Date(),dd=new Date(+g.due.slice(0,4),+g.due.slice(5,7)-1,+g.due.slice(8));const mo=Math.max(1,(dd.getFullYear()-n.getFullYear())*12+dd.getMonth()-n.getMonth());need=`Pune ${money((t-s)/mo,g.cur,false)} pe lună ca să ajungi până pe ${dShort(g.due)}.`}
     return`<div class="card goal"><div class="top">${tile(g.icon||'target',g.hue||'yellow')}<h3 class="grow">${esc(g.name)}</h3><button class="icb" data-act="goal-edit" data-id="${esc(g.id)}" aria-label="Editează">${ic('pencil')}</button></div>
     <div class="gbody">${ringSvg(p)}<div><p class="mid">${esc(money(s,g.cur,false))}</p><p class="sub">${t?'din '+esc(money(t,g.cur,false))+' · '+Math.round(p*100)+'%':'ținta nu e setată'}</p>${t&&s>=t?'<span class="tag ok">'+ic('trophy')+' atins</span>':''}</div></div>
-    ${need?`<p class="sub">${esc(need)}</p>`:''}${g.note?`<p class="sub">${esc(g.note)}</p>`:''}<button class="pri" data-act="goal-fund" data-id="${esc(g.id)}">${ic('piggy-bank')}Pun bani</button></div>`}).join(''):`<div class="card">${emptyHtml('target','yellow','Niciun obiectiv. Pentru ce strângi bani?','<button class="pri" data-act="goal-add">'+ic('plus')+'Primul obiectiv</button>')}</div>`}
+    ${need?`<p class="sub">${esc(need)}</p>`:''}${g.note?`<p class="sub">${esc(g.note)}</p>`:''}<button class="pri" data-act="goal-fund" data-id="${esc(g.id)}">${ic('piggy-bank')}Pun bani</button></div>`}).join(''):`<div class="card">${emptyPg('obiective','Niciun obiectiv. Pentru ce strângi bani?','<button class="pri" data-act="goal-add">'+ic('plus')+'Primul obiectiv</button>')}</div>`}
 function rProj(){
+  if(!S.projects.length){$('#k-board').innerHTML=`<div class="card" style="grid-column:1/-1">${emptyPg('proiecte','Niciun proiect încă. La ce lucrezi acum?','<button class="pri" data-act="proj-add">'+ic('plus')+'Primul proiect</button>')}</div>`;return}
   $('#k-board').innerHTML=STAT.map((st,si)=>{const[i,h]=STATI[st];const list=S.projects.filter(p=>(p.status||'Activ')===st).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1);
     return`<div class="kcol"><h3>${tile(i,h,'t-s')}${esc(st)} <span class="sub">${list.length}</span></h3>${list.map(p=>`<div class="pc"><div class="top">${tile(p.icon||'rocket',p.hue||'blue','t-s')}<b class="grow">${esc(p.name)}</b></div>${p.next?`<p class="sub">${ic('arrow-right')} ${esc(p.next)}</p>`:''}${p.due?`<span class="tag">${ic('calendar')} până pe ${esc(dShort(p.due))}</span>`:''}
       <div class="acts">${si>0?`<button class="icb" data-act="proj-move" data-id="${esc(p.id)}" data-dir="-1" aria-label="Mută înapoi">${ic('chevron-left')}</button>`:''}<button class="icb" data-act="proj-edit" data-id="${esc(p.id)}" aria-label="Editează">${ic('pencil')}</button>${si<2?`<button class="icb" data-act="proj-move" data-id="${esc(p.id)}" data-dir="1" aria-label="Mută mai departe">${ic('chevron-right')}</button>`:''}</div></div>`).join('')||'<p class="sub" style="padding:4px">Nimic aici.</p>'}</div>`}).join('')}
 function rHabits(){
   const td=today();
-  $('#o-today').innerHTML=S.habits.length?habits().map(h=>{const dn=isDone(h.id,td);return`<li><button type="button" class="chk${dn?' on':''}" data-act="habit-toggle" data-id="${esc(h.id)}" data-d="${td}" aria-pressed="${dn}" aria-label="Bifează: ${esc(h.name)}">${ic('check')}</button>${tile(h.icon||'flame',h.hue||'orange','t-s')}<span class="grow tap${dn?' done-t':''}" data-act="habit-edit" data-id="${esc(h.id)}">${esc(h.name)}${h.autoFocus?` <span class="sub">· singur după ${esc(h.autoFocus)} min de focus</span>`:''}</span>${streakHtml(h.id)}</li>`}).join(''):`<li>${emptyHtml('flame','orange','Niciun obicei încă.','<button class="pri" data-act="habit-add">'+ic('plus')+'Primul obicei</button>')}</li>`;
+  $('#o-today').innerHTML=S.habits.length?habits().map(h=>{const dn=isDone(h.id,td);return`<li><button type="button" class="chk${dn?' on':''}" data-act="habit-toggle" data-id="${esc(h.id)}" data-d="${td}" aria-pressed="${dn}" aria-label="Bifează: ${esc(h.name)}">${ic('check')}</button>${tile(h.icon||'flame',h.hue||'orange','t-s')}<span class="grow tap${dn?' done-t':''}" data-act="habit-edit" data-id="${esc(h.id)}">${esc(h.name)}${h.autoFocus?` <span class="sub">· singur după ${esc(h.autoFocus)} min de focus</span>`:''}</span>${streakHtml(h.id)}</li>`}).join(''):`<li>${emptyPg('obiceiuri','Niciun obicei încă. Ce vrei să faci în fiecare zi?','<button class="pri" data-act="habit-add">'+ic('plus')+'Primul obicei</button>')}</li>`;
   $('#o-month').textContent=ymLabel(V.hym);
   const y=+V.hym.slice(0,4),m=+V.hym.slice(5)-1,dim=new Date(y,m+1,0).getDate();const days=Array.from({length:dim},(_,i)=>V.hym+'-'+pad(i+1));
   if(!S.habits.length){$('#o-grid').innerHTML='';return}
@@ -968,23 +1163,62 @@ function rHabits(){
 function rFocus(){
   const sel=$('#t-proj');const opts=[['','Altceva'],...S.projects.filter(p=>(p.status||'Activ')!=='Gata').map(p=>[p.id,p.name])];const sig=JSON.stringify(opts);
   if(sel.dataset.sig!==sig&&document.activeElement!==sel){sel.innerHTML=opts.map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join('');sel.dataset.sig=sig}sel.value=T.proj||'';
+  const k=fbgKey(),bgs=$('#f-bgs');
+  if(bgs.dataset.k!==k){bgs.innerHTML=FBG.map(([id,n])=>`<button type="button" data-act="fbg" data-k="${id}" class="${id===k?'on':''}" aria-pressed="${id===k}" aria-label="Fundal: ${esc(n)}"><img src="img/focus-${id}-mini.webp" alt="" width="320" height="180" loading="lazy" decoding="async"><span>${esc(n)}</span></button>`).join('');bgs.dataset.k=k}
+  const dr=$('#f-dim');if(document.activeElement!==dr)dr.value=fbgDim();applyFbg();
   const td=today();countTo($('#f-today'),focusMin(td),v=>Math.round(v)+' min');
   const days=Array.from({length:7},(_,k)=>addDays(td,k-6));const mins=days.map(focusMin);const mx=Math.max(25,...mins);const wk=mins.reduce((a,b)=>a+b,0);
   $('#f-week').textContent=`În ultimele 7 zile: ${Math.floor(wk/60)} h ${wk%60} min`;
   $('#f-wbars').innerHTML=days.map((d,k)=>{const dd=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8));return`<div class="wb${d===td?' on':''}" title="${mins[k]} min"><div><i style="height:${(mins[k]/mx*100).toFixed(1)}%"></i></div>${WD1[(dd.getDay()+6)%7]}</div>`}).join('');
   const all=[];for(const f of S.focus)for(const s of(f.s||[]))all.push(s);all.sort((a,b)=>(b.t||0)-(a.t||0));
-  $('#f-list').innerHTML=all.length?all.slice(0,8).map(s=>`<li>${tile('timer','violet','t-s')}<div class="grow"><b>${esc(s.m)} min</b><div class="sub">${esc(dShort(s.d))}${s.p&&projName(s.p)?' · '+esc(projName(s.p)):''}</div></div></li>`).join(''):`<li>${emptyHtml('timer','violet','Nicio sesiune încă. Pornește una de 25 de minute.')}</li>`;
+  $('#f-list').innerHTML=all.length?all.slice(0,8).map(s=>`<li>${tile('timer','violet','t-s')}<div class="grow"><b>${esc(s.m)} min</b><div class="sub">${esc(dShort(s.d))}${s.p&&projName(s.p)?' · '+esc(projName(s.p)):''}</div></div></li>`).join(''):`<li>${emptyPg('focus','Nicio sesiune încă. Pornește una de 25 de minute.')}</li>`;
   rTimer()}
+function applyFbg(dimOnly){const k=fbgKey(),dim=fbgDim();
+  for(const id of['#f-scene','#fsc'])$(id).style.setProperty('--dim',(dim/100).toFixed(2));$('#f-dimv').textContent=Math.round(dim)+'%';if(dimOnly)return;
+  for(const id of['#f-bg','#fs-bg']){const el=$(id);if(el._k!==k){const first=!el._k;el.style.backgroundImage=`url(img/focus-${k}.webp)`;el._k=k;if(!first&&!reduced.matches)el.animate([{opacity:.25},{opacity:1}],{duration:600,easing:'ease-out'})}}
+  const nm=(FBG.find(f=>f[0]===k)||FBG[0])[1],bn=$('#f-bgname');if(bn.dataset.k!==k){bn.innerHTML=ic('image')+esc(nm);bn.dataset.k=k}}
+function setFocusPref(p){Object.assign(prefs,p);savePrefs();Object.assign(S.settings,p);if(db&&allLive())saveSettings(p)}
+let wl=null;
+async function wakeOn(){try{if('wakeLock'in navigator&&!wl&&!$('#fsc').hidden){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
+function wakeOff(){try{if(wl)wl.release()}catch(e){}wl=null}
+function fsOpen(){const f=$('#fsc');applyFbg();f.hidden=false;document.documentElement.classList.add('fs-on');rTimer();refreshIcons();SFX.soft();
+  const el=document.documentElement;if(el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen().catch(()=>{});wakeOn();
+  setTimeout(()=>{const b=[...f.querySelectorAll('.tbtns button')].find(x=>!x.hidden);if(b)b.focus({preventScroll:true})},80)}
+function fsClose(){const f=$('#fsc');if(f.hidden)return;f.hidden=true;document.documentElement.classList.remove('fs-on');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});wakeOff();if(V.view==='focus')rTimer()}
 let jTimer=0,jDirty=false;
 function rJournal(){const td=today();const j=jdoc(td)||{};$('#j-title').textContent=dLong(td);
   $('#j-moods').innerHTML=moodsHtml();
   for(const k of['good','block','next']){const el=$('#j-'+k);if(!jDirty&&document.activeElement!==el)el.value=j[k]||''}
   const past=S.journal.filter(x=>x.id<td).sort((a,b)=>a.id<b.id?1:-1).slice(0,30);
-  $('#j-list').innerHTML=past.length?past.map(x=>{const m=MOODS[(x.mood||0)-1];return`<li class="tap" data-act="j-open" data-id="${esc(x.id)}">${m?tile(m[0],m[1],'t-s'):tile('notebook-pen','grey','t-s')}<div class="grow"><b>${esc(dLong(x.id))}</b><div class="sub">${esc((x.good||x.next||x.block||'').slice(0,90))}</div></div></li>`}).join(''):`<li>${emptyHtml('book-open','pink','Aici apar zilele trecute.')}</li>`}
-function rSetari(){$('#s-sound').checked=!!prefs.sound;$('#s-vib').checked=!!prefs.vib;const u=$('#s-usd');if(document.activeElement!==u)u.value=nf2.format(usd());$('#s-usdnote').textContent=S.settings.usdNote||'Folosit pentru tot ce e în dolari.'}
-const R={azi:rAzi,bani:rBani,plati:rPlati,obiective:rGoals,proiecte:rProj,obiceiuri:rHabits,focus:rFocus,jurnal:rJournal,setari:rSetari};
+  $('#j-list').innerHTML=past.length?past.map(x=>{const m=MOODS[(x.mood||0)-1];return`<li class="tap" data-act="j-open" data-id="${esc(x.id)}">${m?tile(m[0],m[1],'t-s'):tile('notebook-pen','grey','t-s')}<div class="grow"><b>${esc(dLong(x.id))}</b><div class="sub">${esc((x.good||x.next||x.block||'').slice(0,90))}</div></div></li>`}).join(''):`<li>${emptyPg('jurnal','Aici apar zilele trecute. Scrie două rânduri în fiecare seară.')}</li>`}
+function rSetari(){const sn=$('#s-name');if(document.activeElement!==sn)sn.value=S.settings.name||'';$('#s-sound').checked=!!prefs.sound;$('#s-vib').checked=!!prefs.vib;$('#s-mako').checked=mkOn();const u=$('#s-usd');if(document.activeElement!==u)u.value=nf2.format(usd());$('#s-usdnote').textContent=S.settings.usdNote||'Folosit pentru tot ce e în dolari.'}
+function rAch(){const st=discStats(),sv=savedLei(),rows=todayRows(),dn=rows.filter(r=>r.done).length,got=id=>S.achievements.find(a=>a.id===id);const zile=k=>k+(k===1?' zi':' zile');
+  countTo($('#r-streak'),st.cur,v=>zile(Math.round(v)));
+  $('#r-best').textContent=st.best?`Cea mai lungă serie: ${zile(st.best)}.`+(st.cur&&!st.today?' Azi încă n-ai bifat nimic, nu o pierde.':''):'Bifează ceva azi ca să pornești prima serie.';
+  $('#r-count').textContent=BADGES.filter(b=>got(b.id)).length+' / '+BADGES.length;
+  $('#r-list').innerHTML=BADGES.map(b=>{const a=got(b.id);let p,txt;
+    if(b.kind==='streak'){p=st.cur/b.goal;txt=`${Math.min(st.cur,b.goal)} / ${b.goal} zile la rând`}
+    else if(b.kind==='save'){p=sv/b.goal;txt=`${lei0(Math.min(sv,b.goal))} / ${lei0(b.goal)}`}
+    else{p=rows.length?dn/rows.length:0;txt=`Azi: ${dn} din ${rows.length} bifate`}
+    if(a)p=1;p=Math.max(0,Math.min(1,p));const dt=a&&a.date?dShort(a.date)+' '+a.date.slice(0,4):'';
+    return`<div class="bdg${a?' on':''}" style="--bc:${b.c}"><img src="img/badge-${b.id}.svg" alt="" width="96" height="96" decoding="async"><div><h3>${esc(b.name)}</h3><p class="sub">${esc(b.desc)}</p><div class="bar"><i style="width:${(p*100).toFixed(1)}%;background:var(--bc)"></i></div><div class="bdg-p"><span>${a?'Completat':esc(txt)}</span>${a?`<span class="tag got">${ic('check')}${esc(dt?'Deblocat pe '+dt:'Deblocat')}</span>`:`<span>${ic('lock')} Blocat</span>`}</div></div></div>`}).join('')}
+let achBusy=false,celeOpen=false;const celeQ=[];
+async function checkAch(){if(!db||achBusy||!allLive())return;const have=new Set(S.achievements.map(a=>a.id));const todo=BADGES.filter(b=>!have.has(b.id));if(!todo.length)return;
+  const st=discStats(),td=today(),due=[];
+  for(const b of todo){const date=b.kind==='streak'?st.reached[b.goal]:b.kind==='save'?(savedLei()>=b.goal?td:null):(todayDone()?td:null);if(date)due.push([b,date])}
+  if(!due.length)return;achBusy=true;
+  try{for(const[b,date]of due)if(await put('achievements',b.id,{date,at:Date.now()}))celeQ.push(b)}finally{achBusy=false}
+  if(celeQ.length)setTimeout(showCele,900)}
+function showCele(){if(celeOpen||!celeQ.length)return;const b=celeQ.shift();celeOpen=true;
+  const el=document.createElement('div');el.id='cele';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','cele-t');
+  el.innerHTML=`<div class="cele-c" style="--bc:${b.c}">${mkOn()?`<img class="cele-mk" src="${MK.celebrate}" alt="">`:''}<img class="cele-b" src="img/badge-${b.id}.svg" alt=""><p class="cele-k">REALIZARE DEBLOCATĂ</p><h2 id="cele-t">${esc(b.name)}</h2><p class="sub">${esc(b.desc)}</p><p class="cele-q">${esc(b.q)}</p><button type="button" class="pri big-b wide">${ic('check')}Super!</button></div>`;
+  document.body.append(el);refreshIcons();SFX.done();buzz([20,60,20,60,40]);setTimeout(confetti,250);
+  const close=()=>{el.remove();celeOpen=false;SFX.tick();if(celeQ.length)setTimeout(showCele,400);else schedule()};
+  el.querySelector('button').onclick=close;el.addEventListener('click',e=>{if(e.target===el)close()});
+  setTimeout(()=>el.querySelector('button').focus({preventScroll:true}),60)}
+const R={azi:rAzi,bani:rBani,plati:rPlati,obiective:rGoals,proiecte:rProj,obiceiuri:rHabits,focus:rFocus,jurnal:rJournal,realizari:rAch,setari:rSetari};
 function render(){try{(R[V.view]||rAzi)()}catch(e){console.error(e)}refreshIcons()}
-let raf=0;const schedule=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})};
+let raf=0;const schedule=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;render();checkAch()})};
 
 /* ================= focus timer ================= */
 const TK='lockin-timer';
@@ -1000,7 +1234,12 @@ function rTimer(){const left=leftMs(),tot=(T.state==='idle'?T.mins:T.total||T.mi
   $('#t-startb').hidden=T.state==='run';$('#t-startb').lastChild.textContent=T.state==='pause'?'Continuă':'Start';
   $('#t-pauseb').hidden=T.state!=='run';$('#t-stopb').hidden=T.state==='idle';
   $$('#t-presets button').forEach(b=>{b.classList.toggle('on',+b.dataset.m===T.mins);b.disabled=T.state!=='idle'});
-  const ab=$('#a-tbtn');ab.dataset.state=T.state;ab.lastChild.textContent=T.state==='run'?'Pauză':T.state==='pause'?'Continuă':'Pornește '+T.mins+' min'}
+  const ab=$('#a-tbtn');ab.dataset.state=T.state;ab.lastChild.textContent=T.state==='run'?'Pauză':T.state==='pause'?'Continuă':'Pornește '+T.mins+' min';
+  const act=T.state!=='idle';$('#f-scene').classList.toggle('running',act);$('#f-mk').hidden=!act;
+  const f=$('#fsc');if(!f.hidden){$('#fs-time').textContent=txt;$('#fs-state').textContent=st;$('#fs-proj').textContent=act&&T.proj?projName(T.proj):'';
+    $('#fs-bar').style.width=(act?(1-Math.max(0,left/tot))*100:0).toFixed(2)+'%';$('#fs-mk').hidden=!act;
+    $('#fs-start').hidden=T.state==='run';$('#fs-start').lastChild.textContent=T.state==='pause'?'Continuă':'Start '+T.mins+' min';$('#fs-pause').hidden=T.state!=='run';$('#fs-stop').hidden=!act}
+  if(V.view==='azi'&&mkSeen!==T.state)updMako()}
 function startT(){audio();askNotify();if(T.state==='pause')T.endAt=Date.now()+T.left;else{T.total=T.mins;T.endAt=Date.now()+T.mins*60000;T.proj=$('#t-proj').value||T.proj||''}T.state='run';saveT();SFX.tick();rTimer()}
 function pauseT(){T.left=Math.max(0,T.endAt-Date.now());T.state='pause';saveT();SFX.soft();rTimer()}
 async function stopT(){const used=(T.total||T.mins)*60000-leftMs();const m=Math.floor(used/60000);const p=T.proj;T={state:'idle',mins:T.mins,proj:T.proj};saveT();rTimer();
@@ -1011,8 +1250,8 @@ async function logFocus(m,proj){const td=today(),ym=td.slice(0,7);const before=t
   for(const h of S.habits)if(+h.autoFocus>0&&tot>=+h.autoFocus&&!isDone(h.id,td))await toggleHabit(h.id,td,null);
   celebrateIfPerfect(before)}
 async function finishT(){const m=T.total||T.mins,p=T.proj;T={state:'idle',mins:T.mins,proj:T.proj};saveT();rTimer();SFX.done();buzz([30,80,30]);confetti();
-  toast(`Gata! ${m} minute de focus. Ia o pauză scurtă.`,'party-popper');notify(`Gata! ${m} minute de focus în Lock In.`);await logFocus(m,p)}
-setInterval(()=>{if(T.state==='run'){if(Date.now()>=T.endAt)finishT();else if(V.view==='focus'||V.view==='azi')rTimer()}},1000);
+  toast(`Gata! ${m} minute de focus. Ia o pauză scurtă.`,'party-popper',null,'focus');notify(`Gata! ${m} minute de focus în Lock In.`);await logFocus(m,p)}
+setInterval(()=>{if(T.state==='run'){if(Date.now()>=T.endAt)finishT();else if(V.view==='focus'||V.view==='azi'||!$('#fsc').hidden)rTimer()}},1000);
 async function askNotify(){try{if('Notification'in window&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}}
 async function notify(body){try{if(!('Notification'in window)||Notification.permission!=='granted')return;const o={body,icon:'lockin-192.png',badge:'lockin-192.png'};const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r&&r.showNotification)await r.showNotification('Lock In',o);else new Notification('Lock In',o)}catch(e){}}
 
@@ -1057,7 +1296,7 @@ $('#s-file').addEventListener('change',async e=>{const file=e.target.files&&e.ta
       SFX.done();confetti();toast(`Gata: ${n} tranzacții importate${other?`, ${other} în altă monedă sărite`:''}. Vezi graficul în Bani.`,'party-popper');return true}})});
 
 /* ================= events ================= */
-const VIEWS=['azi','bani','plati','obiective','proiecte','obiceiuri','focus','jurnal','setari'];
+const VIEWS=['azi','bani','plati','obiective','proiecte','obiceiuri','focus','jurnal','realizari','setari'];
 function route(){const h=location.hash.slice(1);V.view=VIEWS.includes(h)?h:'azi';
   for(const x of VIEWS)document.getElementById('v-'+x).classList.toggle('on',x===V.view);
   $$('#snav a,#bnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+V.view));
@@ -1084,10 +1323,13 @@ const ACTS={
   't-preset':el=>{if(T.state==='idle'){T.mins=+el.dataset.m;saveT();SFX.tick();rTimer()}},
   't-start':()=>startT(),'t-pause':()=>pauseT(),'t-stop':()=>stopT(),
   't-quick':()=>{if(T.state==='run')pauseT();else startT()},
+  'fs-open':()=>fsOpen(),'fs-close':()=>fsClose(),
+  fbg:el=>{const k=el.dataset.k;if(k===fbgKey())return;setFocusPref({focusBg:k});SFX.tick();buzz(8);rFocus();refreshIcons()},
   imp:()=>$('#s-file').click(),
 logout:async()=>{try{await LockCloud.signOut()}catch(e){}location.reload()},
 backup:()=>{const rows=LockCloud.dump();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'lock-in',v:1,at:new Date().toISOString(),docs:rows},null,1)],{type:'application/json'}));a.download='lock-in-copie-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Copia e salvată ('+rows.length+' lucruri).','download')},
 restore:()=>$('#s-bfile').click(),
+  'name-save':async()=>{const v=$('#s-name').value.trim().replace(/\s+/g,' ').slice(0,30);if(!allLive()){toast('Așteaptă să se încarce datele.','loader');return}if(await saveSettings({name:v})){SFX.tick();toast(v?'Salut, '+v+'!':'Numele a fost scos.','hand')}},
   'rate-save':async()=>{const v=num($('#s-usd').value);if(!(v>0)){toast('Scrie cursul, de exemplu 4,99.','pencil');return}if(await saveSettings({usd:v,usdNote:'Curs pus de tine pe '+dShort(today())+' '+today().slice(0,4)+'.'})){SFX.tick();toast('Curs salvat.','badge-dollar-sign')}}
 };
 document.addEventListener('click',e=>{audio();const el=e.target.closest('[data-act]');if(!el)return;const f=ACTS[el.dataset.act];if(!f)return;if(el.tagName==='BUTTON')e.preventDefault();f(el,el.dataset.id)});
@@ -1097,9 +1339,15 @@ $('#b-q').addEventListener('input',e=>{V.q=e.target.value;rBani();refreshIcons()
 $('#t-proj').addEventListener('change',e=>{T.proj=e.target.value;saveT()});
 $('#s-sound').addEventListener('change',e=>{prefs.sound=e.target.checked;savePrefs();if(prefs.sound)SFX.coin()});
 $('#s-vib').addEventListener('change',e=>{prefs.vib=e.target.checked;savePrefs();buzz(20)});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule()});
+$('#s-mako').addEventListener('change',e=>{prefs.mako=e.target.checked;savePrefs();applyMako();if(prefs.mako){SFX.tick();toast('Mako e înapoi. Hai la treabă!','check',null,'mako')}});
+$('#f-dim').addEventListener('input',e=>{prefs.focusDim=+e.target.value;S.settings.focusDim=+e.target.value;applyFbg(true)});
+$('#f-dim').addEventListener('change',e=>setFocusPref({focusDim:+e.target.value}));
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const c=$('#cele');if(c){e.preventDefault();c.querySelector('button').click()}else if(!$('#fsc').hidden){e.preventDefault();fsClose()}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&!$('#fsc').hidden)fsClose()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){schedule();wakeOn()}});
 
 /* ================= start ================= */
+applyMako();
 route();
 const setSync=t=>$$('.syncmsg').forEach(x=>x.textContent=t);
 const allLive=()=>COLS.every(c=>live[c]);

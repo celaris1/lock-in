@@ -1,9 +1,18 @@
 // Lock In offline support: the app's own files come from the network when it is
 // there (so updates show at once) and from this cache when it is not.
-const CACHE = 'lockin-v2';
+// Pictures in img/ never change under the same name, so they come from the cache
+// first; the big Focus backgrounds are kept the first time they are shown.
+const CACHE = 'lockin-v3';
+const IMG = [
+  ...['mako', 'focus', 'savings', 'sport', 'rest', 'celebrate'].map((k) => `img/mako-${k}.webp`),
+  ...['bani', 'obiective', 'proiecte', 'obiceiuri', 'focus', 'jurnal'].map((k) => `img/page-${k}.webp`),
+  ...['on-fire', 'unstoppable', 'first-thousand', 'locked-in', 'discipline-master'].map((k) => `img/badge-${k}.svg`),
+  ...['tokyo', 'cabin', 'penthouse', 'library', 'mountains', 'studio'].map((k) => `img/focus-${k}-mini.webp`),
+  'img/focus-tokyo.webp',
+];
 const SHELL = [
   './', 'index.html', 'cloud.js', 'supabase.js', 'lucide.min.js', 'manifest.webmanifest',
-  'lockin-192.png', 'lockin-512.png', 'lockin-touch.png',
+  'lockin-192.png', 'lockin-512.png', 'lockin-touch.png', ...IMG,
 ];
 
 self.addEventListener('install', (e) => {
@@ -30,7 +39,9 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin === location.origin) {
+  if (url.origin === location.origin && url.pathname.includes('/img/')) {
+    e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req).then((res) => keep(req, res))));
+  } else if (url.origin === location.origin) {
     e.respondWith(
       fetch(req).then((res) => keep(req, res)).catch(() =>
         caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match('index.html')))
