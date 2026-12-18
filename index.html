@@ -730,6 +730,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const COLS=['accounts','tx','recurring','goals','projects','habits','tasks','habitdays','focus','journal','achievements'];
 const S={accounts:[],tx:[],recurring:[],goals:[],projects:[],habits:[],tasks:[],habitdays:[],focus:[],journal:[],achievements:[],settings:{usd:4.99}};
 const live={};
+const allLive=()=>COLS.every(c=>live[c]);
 const V={view:'azi',ym:curYm(),hym:curYm(),q:'',sim:new Set(),range:30};
 let db=null,desk=null;
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('lockin-prefs')||'{}')}catch(e){return{}}})();
@@ -1363,7 +1364,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){schedule(
 applyMako();
 route();
 const setSync=t=>$$('.syncmsg').forEach(x=>x.textContent=t);
-const allLive=()=>COLS.every(c=>live[c]);
+
 function connect(session){
   db=LockCloud.db;const em=$('#s-acct');if(em)em.textContent='Ești conectat cu '+(session.user.email||'contul tău')+'.';
   const run=LockCloud.start(session);
