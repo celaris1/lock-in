@@ -44,13 +44,16 @@ img.lk{display:block;object-fit:cover;background:none;box-shadow:0 4px 14px rgb(
 .nav a.on .ic{color:var(--acc)}
 .sfoot{margin-top:auto;display:grid;gap:8px}
 .syncmsg{font-size:13px;color:var(--mute)}
-.mtop{display:none}
+.mtop{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;max-width:1240px;margin:0 auto;padding:22px clamp(16px,3.5vw,44px) 0}
+.mtop .logo{grid-column:2;padding:0}
+.mtop .syncmsg{grid-column:3;justify-self:end;text-align:right}
+@media(min-width:900px){.side>.logo{display:none}.mtop .syncmsg{display:none}main{padding-top:20px}}
 main{padding:28px clamp(16px,3.5vw,44px) 64px;max-width:1240px;width:100%;margin:0 auto}
 .bnav{display:none}
 @media(max-width:899px){
  .app{grid-template-columns:minmax(0,1fr)}
  .side{display:none}
- .mtop{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(14px,env(safe-area-inset-top)) 16px 0}
+ .mtop{padding:max(14px,env(safe-area-inset-top)) 16px 0}
  main{padding:14px 16px 120px}
  .bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--sf);border-top:1px solid var(--line);padding:6px 4px max(6px,env(safe-area-inset-bottom))}
 }
@@ -391,7 +394,21 @@ html.fs-on{overflow:hidden}
 .auth-card h1{font:700 26px "Space Grotesk",sans-serif;margin:6px 0 0}
 #auth-msg:empty{display:none}
 #auth-msg{color:var(--ink);background:var(--sf2);border-radius:12px;padding:10px 12px;font-size:14px}
-.auth-wait .auth-card>*:not(.logo){display:none}
+.auth-card>.logo{justify-content:center}
+.auth-card h1,#auth-sub{text-align:center}
+.boot{display:none}
+#auth.auth-wait{background:radial-gradient(60% 45% at 50% 45%,rgb(184 245 208/.10),transparent 70%),var(--bg)}
+.auth-wait .auth-card{justify-items:center;gap:26px;margin-top:-6vh}
+.auth-wait .auth-card>*:not(.logo):not(.boot){display:none}
+.auth-wait .auth-card>.logo{flex-direction:column;gap:20px;font-size:40px;animation:bootin .7s cubic-bezier(.2,.8,.2,1) both}
+.auth-wait .auth-card .lk{width:96px;height:96px;border-radius:28px;box-shadow:0 18px 50px rgb(0 0 0/.35),0 0 0 1px rgb(184 245 208/.18),0 0 60px rgb(184 245 208/.22);animation:breathe 2.4s ease-in-out .7s infinite}
+.auth-wait .boot{display:grid;justify-items:center;gap:12px;animation:bootin .7s .15s cubic-bezier(.2,.8,.2,1) both}
+.boot-bar{width:148px;height:4px;border-radius:99px;background:var(--sf2);overflow:hidden;position:relative}
+.boot-bar i{position:absolute;top:0;bottom:0;width:40%;border-radius:inherit;background:var(--acc);animation:bootbar 1.15s ease-in-out infinite}
+.boot-t{font-size:13px;color:var(--mute);font-weight:600;letter-spacing:.02em}
+@keyframes bootin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes breathe{50%{transform:scale(1.045)}}
+@keyframes bootbar{from{left:-40%}to{left:100%}}
 </style>
 </head>
 <body>
@@ -656,6 +673,7 @@ html.fs-on{overflow:hidden}
 <div id="auth" class="auth-wait">
   <form class="auth-card" id="auth-f" novalidate>
     <div class="logo"><img class="lk" src="lockin-192.png" alt="" width="38" height="38"><svg class="wm" viewBox="0 0 442 100" role="img" aria-label="Lock In"><g class="wa"><path d="M8 3H24Q30 3 30 9V70H63Q66 70 68 73L73 81Q75 84 72 87L65 95Q63 97 60 97H8Q2 97 2 91V9Q2 3 8 3Z"/><path fill-rule="evenodd" d="M110 22a39 38 0 1 0 0 76 39 38 0 1 0 0-76M110 45a14 15 0 1 0 0 30 14 15 0 1 0 0-30"/><path d="M220 33Q224 37 220 41L210 51Q207 54 203 51C192 41 178 47 178 60S192 79 203 69Q207 66 210 69L220 79Q224 83 220 87C198 109 153 98 153 60S198 11 220 33Z"/><path d="M234 2H248Q254 2 254 8V50L277 26Q279 24 283 24H301Q308 24 304 31L276 60L303 90Q308 97 300 97H280Q277 97 274 94L254 72V91Q254 97 248 97H234Q228 97 228 91V8Q228 2 234 2Z"/></g><g class="wb"><rect x="332" y="3" width="27" height="94" rx="6"/><path d="M373 24H387Q393 24 393 30V31C412 13 440 23 440 52V91Q440 97 434 97H420Q414 97 414 91V56C414 42 393 43 393 58V91Q393 97 387 97H373Q367 97 367 91V30Q367 24 373 24Z"/></g></svg></div>
+    <div class="boot" aria-live="polite"><span class="boot-bar"><i></i></span><p class="boot-t">Se încarcă…</p></div>
     <h1 id="auth-t">Intră în cont</h1>
     <p class="sub" id="auth-sub">Cu același cont îți vezi datele și pe telefon, și pe PC.</p>
     <label class="fld"><span class="flab">Email</span><input id="auth-email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></label>
