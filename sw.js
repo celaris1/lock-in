@@ -2,7 +2,7 @@
 // there (so updates show at once) and from this cache when it is not.
 // Pictures in img/ never change under the same name, so they come from the cache
 // first; the big Focus backgrounds are kept the first time they are shown.
-const CACHE = 'lockin-v3';
+const CACHE = 'lockin-v4';
 const IMG = [
   ...['mako', 'focus', 'savings', 'sport', 'rest', 'celebrate'].map((k) => `img/mako-${k}.webp`),
   ...['bani', 'obiective', 'proiecte', 'obiceiuri', 'focus', 'jurnal'].map((k) => `img/page-${k}.webp`),
@@ -16,7 +16,7 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -43,7 +43,8 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req).then((res) => keep(req, res))));
   } else if (url.origin === location.origin) {
     e.respondWith(
-      fetch(req).then((res) => keep(req, res)).catch(() =>
+      // no-cache: ask the server every time (a quick check), so a new version shows at once.
+      fetch(req, { cache: 'no-cache' }).then((res) => keep(req, res)).catch(() =>
         caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match('index.html')))
     );
   } else if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
