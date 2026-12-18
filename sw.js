@@ -1,9 +1,9 @@
 // Lock In offline support: the app's own files come from the network when it is
 // there (so updates show at once) and from this cache when it is not.
-const CACHE = 'lockin-v1';
+const CACHE = 'lockin-v2';
 const SHELL = [
   './', 'index.html', 'cloud.js', 'supabase.js', 'lucide.min.js', 'manifest.webmanifest',
-  'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
+  'lockin-192.png', 'lockin-512.png', 'lockin-touch.png',
 ];
 
 self.addEventListener('install', (e) => {

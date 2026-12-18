@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Lock In">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="lockin-192.png">
+<link rel="apple-touch-icon" href="lockin-touch.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -1014,7 +1014,7 @@ async function finishT(){const m=T.total||T.mins,p=T.proj;T={state:'idle',mins:T
   toast(`Gata! ${m} minute de focus. Ia o pauză scurtă.`,'party-popper');notify(`Gata! ${m} minute de focus în Lock In.`);await logFocus(m,p)}
 setInterval(()=>{if(T.state==='run'){if(Date.now()>=T.endAt)finishT();else if(V.view==='focus'||V.view==='azi')rTimer()}},1000);
 async function askNotify(){try{if('Notification'in window&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}}
-async function notify(body){try{if(!('Notification'in window)||Notification.permission!=='granted')return;const o={body,icon:'icon-192.png',badge:'icon-192.png'};const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r&&r.showNotification)await r.showNotification('Lock In',o);else new Notification('Lock In',o)}catch(e){}}
+async function notify(body){try{if(!('Notification'in window)||Notification.permission!=='granted')return;const o={body,icon:'lockin-192.png',badge:'lockin-192.png'};const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r&&r.showNotification)await r.showNotification('Lock In',o);else new Notification('Lock In',o)}catch(e){}}
 
 /* ================= journal autosave ================= */
 for(const k of['good','block','next'])$('#j-'+k).addEventListener('input',()=>{jDirty=true;$('#j-saved').textContent='Se salvează…';clearTimeout(jTimer);jTimer=setTimeout(saveJ,900)});
