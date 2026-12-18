@@ -386,6 +386,41 @@ html.fs-on{overflow:hidden}
 @media(max-width:520px){.cele-mk{width:116px;height:116px;left:-14px;top:-72px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+/* level + XP */
+.lvl{display:flex;align-items:center;gap:12px;margin-top:16px;padding:10px 12px;border-radius:16px;background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.09);text-decoration:none;color:inherit;max-width:420px}
+.lvl:hover{background:rgb(255 255 255/.1)}
+.lvl .lv{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:700 21px "Space Grotesk",sans-serif;color:#04120a;background:linear-gradient(135deg,#d9fbe6,#6fe3a8);box-shadow:0 6px 18px rgb(111 227 168/.35)}
+.lvl .lt{flex:1;min-width:0;display:grid;gap:6px}
+.lvl .lt b{font-size:14px;color:#eef3ee}
+.lvl .lt small{font-size:12px;color:#a9bdb2}
+.xbar{display:block;height:8px;border-radius:99px;background:rgb(255 255 255/.12);overflow:hidden}.xbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#6fe3a8,#d9fbe6);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.float.xp{color:#f2c230;font-size:18px}
+.tag.soon{background:color-mix(in srgb,#f2c230 32%,var(--sf2))}
+/* savings */
+.adv{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.adv li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--sf2)}
+.adv li.warn{background:color-mix(in srgb,var(--out) 13%,var(--sf2))}
+.adv li.good{background:color-mix(in srgb,var(--in) 13%,var(--sf2))}
+.adv li b{display:block;line-height:1.3}
+.adv li p{margin:3px 0 0;font-size:14px;color:var(--mute);line-height:1.45}
+.adv li .bs{flex:none;align-self:center}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.ebar{display:block;height:12px;border-radius:99px;background:var(--sf2);overflow:hidden;margin:10px 0 6px}.ebar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--acc),#6fe3a8);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.srcs{display:grid;gap:8px;margin-top:12px}.srcs div{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+/* projects */
+.pc .sold{display:grid;gap:6px}
+.pc .money{display:flex;gap:6px;flex-wrap:wrap}
+.pc .acts{align-items:center}
+.pc .acts .bs{margin-right:auto}
+/* quick add: own source */
+.cgrid button.addc{background:none;border:2px dashed var(--line)}
+.cgrid button.addc.on{border-color:var(--acc);border-style:solid}
+#qa-newwrap input{width:100%}
+#qa-newwrap{margin-top:10px}
+#toast{width:max-content;max-width:min(460px,calc(100vw - 32px))}#toast #toast-t{flex:1;min-width:0}#toast button{flex:none;white-space:nowrap}
+.bs.pri{background:var(--mint);color:#04120a}
+@media(max-width:520px){.adv li{flex-wrap:wrap}.adv li .grow{flex:1 1 calc(100% - 60px)}.adv li .bs{margin-left:48px}}
+
 #auth{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom));overflow:auto}
 #auth[hidden]{display:none!important}
 .auth-card{width:min(400px,100%);display:grid;gap:14px}
@@ -420,6 +455,7 @@ html.fs-on{overflow:hidden}
     <a href="#azi"><i data-lucide="sun" class="ic"></i>Azi</a>
     <a href="#bani"><i data-lucide="wallet" class="ic"></i>Bani</a>
     <a href="#plati"><i data-lucide="calendar-days" class="ic"></i>Plăți fixe</a>
+    <a href="#economii"><i data-lucide="piggy-bank" class="ic"></i>Economii</a>
     <a href="#obiective"><i data-lucide="target" class="ic"></i>Obiective</a>
     <a href="#proiecte"><i data-lucide="folder-kanban" class="ic"></i>Proiecte</a>
     <a href="#obiceiuri"><i data-lucide="flame" class="ic"></i>Obiceiuri</a>
@@ -443,6 +479,7 @@ html.fs-on{overflow:hidden}
         <svg class="ring" id="a-ring" viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="50"/><circle class="rp" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 60 60)"/></svg>
         <div><b id="a-score">0%</b><span id="a-scoresub">din ziua de azi</span></div>
       </div>
+      <a class="lvl" id="a-lvl" href="#realizari" aria-label="Nivelul tău"></a>
     </div>
     <div class="art" id="a-art" role="img" aria-label="Birou cu calculatorul pornit, o lampă, o plantă și o pisică la fereastră"><img id="a-artimg" src="img/hero-night.webp" alt="" width="1280" height="801" decoding="async"></div>
   </div>
@@ -458,6 +495,7 @@ html.fs-on{overflow:hidden}
       <div class="chart spark" id="a-spark"></div>
       <div class="pair"><div><p class="lbl">Cheltuit luna asta</p><p class="mid" id="a-spent">0 lei</p></div><div><p class="lbl">Intrat luna asta</p><p class="mid" id="a-got">0 lei</p></div></div>
       <p class="verdict" id="a-verdict"></p>
+      <p class="sub" id="a-earn" style="margin-top:-4px"></p>
       <div class="row"><button class="pri" data-act="qa"><i data-lucide="plus" class="ic"></i>Notează</button><a class="ghost" href="#bani">Vezi tot<i data-lucide="arrow-right" class="ic"></i></a></div>
     </div>
     <div class="card">
@@ -514,6 +552,24 @@ html.fs-on{overflow:hidden}
   </div>
 </section>
 
+<section class="view" id="v-economii">
+  <div class="vh"><h1 class="vt"><img class="pg" src="img/page-obiective.webp" alt="" width="58" height="58" decoding="async">Economii</h1><button class="pri" data-act="go" data-v="obiective"><i data-lucide="target" class="ic"></i>Obiective</button></div>
+  <div class="stats">
+    <div class="stat"><p class="lbl">Recomandat să pui deoparte</p><p class="num" id="e-rec">0 lei</p><p class="sub" id="e-recsub"></p></div>
+    <div class="stat"><p class="lbl">Ai pus deoparte</p><p class="num" id="e-saved">0 lei</p><p class="sub" id="e-savedsub"></p></div>
+    <div class="stat hero2"><p class="lbl">Făcuți de tine luna asta</p><p class="num" id="e-earn">0 lei</p><p class="sub" id="e-earnsub"></p></div>
+  </div>
+  <div class="g2">
+    <div class="card"><h2><i data-lucide="chart-spline" class="ic"></i>Recomandat vs. pus deoparte</h2><div class="chart" id="e-chart"></div><div class="legend"><span><i style="background:var(--mute)"></i>Recomandat</span><span><i style="background:var(--in)"></i>Pus deoparte</span></div><p class="hint" id="e-charthint" style="margin-top:8px"></p></div>
+    <div class="card"><h2><i data-lucide="scale" class="ic"></i>Regula ta</h2>
+      <p class="sub" style="margin-bottom:10px">Din fiecare ban care îți intră, pui deoparte:</p><div class="chips" id="e-pct"></div>
+      <label class="setrow mt"><span><b>Rotunjire la cheltuieli</b><br><span class="sub">Dai 23 de lei, pui deoparte 7, cât să ajungă la 30.</span></span><input type="checkbox" id="e-round"></label>
+      <p class="hint" id="e-rule" style="margin-top:10px"></p></div>
+  </div>
+  <div class="card mt"><h2><i data-lucide="lightbulb" class="ic"></i>Unde poți tăia</h2><ul class="adv" id="e-adv"></ul></div>
+  <div class="card mt"><h2><i data-lucide="trending-up" class="ic"></i>Banii făcuți de tine</h2><div id="e-earncard"></div></div>
+</section>
+
 <section class="view" id="v-obiective">
   <div class="vh"><h1 class="vt"><img class="pg" src="img/page-obiective.webp" alt="" width="58" height="58" decoding="async">Obiective</h1><button class="pri" data-act="goal-add"><i data-lucide="plus" class="ic"></i>Obiectiv</button></div>
   <div class="g2" id="g-list"></div>
@@ -521,12 +577,19 @@ html.fs-on{overflow:hidden}
 
 <section class="view" id="v-proiecte">
   <div class="vh"><h1 class="vt"><img class="pg" src="img/page-proiecte.webp" alt="" width="58" height="58" decoding="async">Proiecte</h1><button class="pri" data-act="proj-add"><i data-lucide="plus" class="ic"></i>Proiect</button></div>
+  <div class="chips quick"><button data-act="proj-new" data-k="Joc Roblox"><i data-lucide="gamepad-2" class="ic"></i>Joc Roblox</button><button data-act="proj-new" data-k="Joc Unity"><i data-lucide="box" class="ic"></i>Joc Unity</button><button data-act="proj-new" data-k="Vânzări / resell"><i data-lucide="tag" class="ic"></i>Vânzare / resell</button><button data-act="proj-new" data-k="Comenzi"><i data-lucide="briefcase" class="ic"></i>Comenzi</button></div>
+  <div class="stats" id="k-stats"></div>
   <div class="kan" id="k-board"></div>
 </section>
 
 <section class="view" id="v-obiceiuri">
   <div class="vh"><h1 class="vt"><img class="pg" src="img/page-obiceiuri.webp" alt="" width="58" height="58" decoding="async">Obiceiuri</h1><button class="pri" data-act="habit-add"><i data-lucide="plus" class="ic"></i>Obicei</button></div>
   <div class="card"><h2><i data-lucide="sun" class="ic"></i>Azi</h2><ul class="list" id="o-today"></ul></div>
+  <div class="card mt"><h2><i data-lucide="bell-ring" class="ic"></i>Memento-uri</h2>
+    <p class="sub" id="o-remtxt"></p>
+    <div class="row"><button class="pri" data-act="rem-on" id="o-remon"><i data-lucide="bell" class="ic"></i>Pornește notificările</button><button class="ghost" data-act="ics"><i data-lucide="calendar-plus" class="ic"></i>Pune-le în Calendar</button></div>
+    <p class="hint" style="margin-top:10px">Notificările din aplicație vin cât timp e deschisă. Calendarul telefonului te anunță și când e închisă: apasă „Pune-le în Calendar”, apoi „Add All” (pe iPhone, dacă nu apare Calendar, alege „Save to Files” și deschide fișierul din Files).</p>
+  </div>
   <div class="card mt">
     <div class="vh" style="margin-bottom:12px"><h2 style="margin:0"><i data-lucide="grid-3x3" class="ic"></i>Luna</h2><div class="mnav"><button class="icb" data-act="hm-prev" aria-label="Luna trecută"><i data-lucide="chevron-left" class="ic"></i></button><b id="o-month"></b><button class="icb" data-act="hm-next" aria-label="Luna următoare"><i data-lucide="chevron-right" class="ic"></i></button></div></div>
     <div class="scroll"><table class="hg" id="o-grid"></table></div>
@@ -606,8 +669,10 @@ html.fs-on{overflow:hidden}
       <p class="hint mt" id="s-ios" hidden>Pe iPhone: în Safari apasă <b>Share</b>, apoi <b>Add to Home Screen</b>, cu <b>Open as Web App</b> pornit.</p>
     </div>
     <div class="card">
-      <h2><i data-lucide="badge-dollar-sign" class="ic"></i>Curs dolar</h2>
-      <div class="addrow" style="margin-top:0"><input id="s-usd" inputmode="decimal" aria-label="1 dolar în lei"><button class="pri" data-act="rate-save">Salvează</button></div>
+      <h2><i data-lucide="badge-dollar-sign" class="ic"></i>Curs valutar</h2>
+      <label class="flab">1 dolar în lei<input id="s-usd" inputmode="decimal"></label>
+      <label class="flab" style="margin-top:10px">1 euro în lei<input id="s-eur" inputmode="decimal"></label>
+      <button class="pri mt" data-act="rate-save">Salvează cursul</button>
       <p class="hint" id="s-usdnote" style="margin-top:8px"></p>
     </div>
     <div class="card">
@@ -641,6 +706,7 @@ html.fs-on{overflow:hidden}
 <dialog id="more" class="sheet"><div class="dpad">
   <div class="sh-head"><h2>Mai mult</h2><button class="icb" data-act="close" aria-label="Închide"><i data-lucide="x" class="ic"></i></button></div>
   <div class="mgrid">
+    <a href="#economii"><span class="tile t-l" style="--h:#3fd68b"><i data-lucide="piggy-bank" class="ic"></i></span>Economii</a>
     <a href="#obiective"><span class="tile t-l" style="--h:#f2c230"><i data-lucide="target" class="ic"></i></span>Obiective</a>
     <a href="#proiecte"><span class="tile t-l" style="--h:#4fa3ff"><i data-lucide="folder-kanban" class="ic"></i></span>Proiecte</a>
     <a href="#obiceiuri"><span class="tile t-l" style="--h:#ff8a3d"><i data-lucide="flame" class="ic"></i></span>Obiceiuri</a>
@@ -656,7 +722,7 @@ html.fs-on{overflow:hidden}
   <div class="seg3" id="qa-kind"><button type="button" data-k="out"><i data-lucide="arrow-up-right" class="ic"></i>Cheltuială</button><button type="button" data-k="in"><i data-lucide="arrow-down-left" class="ic"></i>Venit</button><button type="button" data-k="move"><i data-lucide="arrow-left-right" class="ic"></i>Mutare</button></div>
   <div class="amtbox"><input id="qa-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Suma"><span id="qa-cur">lei</span></div>
   <p class="hint" id="qa-hint"></p>
-  <div class="fld" id="qa-catwrap"><span class="flab">Categorie</span><div class="cgrid" id="qa-cats"></div></div>
+  <div class="fld" id="qa-catwrap"><span class="flab" id="qa-catlab">Categorie</span><div class="cgrid" id="qa-cats"></div><div id="qa-newwrap" hidden><input id="qa-newcat" list="qa-catlist" maxlength="40" autocomplete="off" aria-label="Scrie sursa"><datalist id="qa-catlist"></datalist></div></div>
   <div class="fld"><span class="flab" id="qa-fromlab">Din contul</span><div class="chips" id="qa-from"></div></div>
   <div class="fld" id="qa-towrap" hidden><span class="flab">În contul</span><div class="chips" id="qa-to"></div></div>
   <label class="flab">Notă<input id="qa-note" placeholder="opțional: shaorma, Robux, de la bunica…" autocomplete="off"></label>
@@ -721,7 +787,8 @@ const WD1=['L','M','M','J','V','S','D'];
 const nf2=new Intl.NumberFormat('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2});
 const nf0=new Intl.NumberFormat('ro-RO',{maximumFractionDigits:0});
 const nf1=new Intl.NumberFormat('ro-RO',{maximumFractionDigits:1});
-const money=(x,cur='RON',dec=true)=>{const s=(dec?nf2:nf0).format(Math.abs(x));const sg=x<0?'−':'';return cur==='USD'?sg+s+' $':sg+s+' lei'};
+const CUR_OPTS=[['RON','lei'],['USD','dolari'],['EUR','euro']],CUR_NAME={RON:'lei',USD:'dolari',EUR:'euro'},CUR_SYM={RON:'lei',USD:'$',EUR:'€'};
+const money=(x,cur='RON',dec=true)=>{const s=(dec?nf2:nf0).format(Math.abs(x));const sg=x<0?'−':'';return sg+s+' '+(CUR_SYM[cur]||'lei')};
 const num=v=>{let s=String(v??'').trim().replace(/\s/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=Number(s);return Number.isFinite(n)?n:NaN};
 const r2=x=>Math.round(x*100)/100;
 const ymLabel=ym=>cap(MONTHS[+ym.slice(5)-1])+' '+ym.slice(0,4);
@@ -740,13 +807,13 @@ const CATS={'Mâncare':['utensils','orange'],'Fast-food și livrări':['pizza','
 const OUT_CATS=['Mâncare','Fast-food și livrări','Ieșiri cu prietenii','Jocuri și Robux','Unelte și assets','Abonamente','Rate','Reclame pentru jocuri','Telefon și internet','Transport','Haine','Cadouri','Școală','Sport și sănătate','Alte cheltuieli'];
 const IN_CATS=['Alocație','Comenzi Roblox (build, design)','DevEx Roblox','Donații itch.io','Vânzări jocuri','Bani de la familie','Cadouri primite','Lucruri vândute','Alte venituri'];
 const cat=c=>CATS[c]||['circle-ellipsis','grey'];
-const ICONS=['sparkles','gamepad-2','monitor','hand-coins','credit-card','repeat','music','tv','smartphone','wifi','house','car','dumbbell','book-open','graduation-cap','piggy-bank','target','rocket','trophy','gem','heart','flame','brain','code','palette','camera','coffee','moon','sun','bike','plane','gift','shield','star','globe','list-checks'];
+const ICONS=['sparkles','mic','shirt','ticket','tag','gem','briefcase','store','droplets','shower-head','bed','alarm-clock','gamepad-2','monitor','hand-coins','credit-card','repeat','music','tv','smartphone','wifi','house','car','dumbbell','book-open','graduation-cap','piggy-bank','target','rocket','trophy','gem','heart','flame','brain','code','palette','camera','coffee','moon','sun','bike','plane','gift','shield','star','globe','list-checks'];
 const MOODS=[['angry','red','Foarte rău'],['frown','orange','Rău'],['meh','yellow','Așa și așa'],['smile','green','Bine'],['laugh','cyan','Super']];
 const STAT=['Activ','Mai târziu','Gata'];
 const STATI={'Activ':['rocket','green'],'Mai târziu':['clock','yellow'],'Gata':['circle-check','cyan']};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const COLS=['accounts','tx','recurring','goals','projects','habits','tasks','habitdays','focus','journal','achievements'];
-const S={accounts:[],tx:[],recurring:[],goals:[],projects:[],habits:[],tasks:[],habitdays:[],focus:[],journal:[],achievements:[],settings:{usd:4.99}};
+const COLS=['accounts','tx','recurring','goals','projects','habits','tasks','habitdays','focus','journal','achievements','saves'];
+const S={accounts:[],tx:[],recurring:[],goals:[],projects:[],habits:[],tasks:[],habitdays:[],focus:[],journal:[],achievements:[],saves:[],settings:{usd:4.99}};
 const live={};
 const allLive=()=>COLS.every(c=>live[c]);
 const V={view:'azi',ym:curYm(),hym:curYm(),q:'',sim:new Set(),range:30};
@@ -781,7 +848,7 @@ const buzz=ms=>{if(prefs.vib)try{navigator.vibrate&&navigator.vibrate(ms)}catch(
 function burst(el,color){if(reduced.matches||!el)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   for(let i=0;i<10;i++){const d=document.createElement('i');d.className='dot';d.style.cssText=`left:${cx-4}px;top:${cy-4}px;background:${color||pick(Object.values(HUES))}`;document.body.appendChild(d);const a=Math.PI*2*i/10+Math.random()*.4,dist=26+Math.random()*22;
     d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*dist}px,${Math.sin(a)*dist}px) scale(.3)`,opacity:0}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>d.remove()}}
-function floatText(el,text){if(reduced.matches||!el)return;const r=el.getBoundingClientRect();const f=document.createElement('div');f.className='float';f.textContent=text;f.style.left=(r.left+r.width/2-40)+'px';f.style.top=(r.top-10)+'px';document.body.appendChild(f);
+function floatText(el,text,cls){if(reduced.matches||!el)return;const r=el.getBoundingClientRect();const f=document.createElement('div');f.className='float'+(cls?' '+cls:'');f.textContent=text;f.style.left=(r.left+r.width/2-40)+'px';f.style.top=(r.top-10)+'px';document.body.appendChild(f);
   f.animate([{transform:'translateY(0)',opacity:0},{transform:'translateY(-14px)',opacity:1,offset:.2},{transform:'translateY(-60px)',opacity:0}],{duration:1300,easing:'ease-out'}).onfinish=()=>f.remove()}
 function confetti(){if(reduced.matches)return;const c=document.createElement('canvas');c.id='fx';const w=c.width=innerWidth,h=c.height=innerHeight;document.body.appendChild(c);const x=c.getContext('2d');const cols=Object.values(HUES).concat(['#b8f5d0','#ffffff']);
   const ps=Array.from({length:140},()=>({x:w/2+(Math.random()-.5)*w*.3,y:h*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:4+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:pick(cols)}));let t=0;
@@ -802,8 +869,10 @@ const PRAISE_IN=['Bani intrați!','Încă un pas înainte.','Frumos, crește con
 
 /* ================= money maths ================= */
 const usd=()=>+S.settings.usd||4.99;
-const toLei=(x,cur)=>cur==='USD'?x*usd():x;
-const conv=(x,from,to)=>{const l=toLei(x,from);return to==='USD'?l/usd():l};
+const eur=()=>+S.settings.eur||5.35;
+const rateOf=c=>c==='USD'?usd():c==='EUR'?eur():1;
+const toLei=(x,cur)=>x*rateOf(cur);
+const conv=(x,from,to)=>toLei(x,from)/rateOf(to);
 const acct=id=>S.accounts.find(a=>a.id===id);
 const accts=()=>[...S.accounts].sort((a,b)=>(a.order??99)-(b.order??99)||String(a.name).localeCompare(String(b.name)));
 const curOf=id=>(acct(id)||{}).cur||'RON';
@@ -838,7 +907,8 @@ function due(r){const now=new Date(),ym=curYm();
   if(!r.day||r.period==='Anual')return{date:null,paid,late:false};
   let y=now.getFullYear(),m=now.getMonth();if(paid){m++;if(m>11){m=0;y++}}
   const dim=new Date(y,m+1,0).getDate();const d=new Date(y,m,Math.min(+r.day,dim));const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  return{date:ymdOf(d),paid,late:!paid&&d<t0}}
+  const u=r.until&&+r.until>=+r.day?new Date(y,m,Math.min(+r.until,dim)):null;
+  return{date:ymdOf(d),until:u?ymdOf(u):null,paid,late:!paid&&(u||d)<t0}}
 const upcoming=()=>S.recurring.filter(on).map(r=>({r,d:due(r)})).sort((a,b)=>(a.d.paid-b.d.paid)||((a.d.date||'9')<(b.d.date||'9')?-1:(a.d.date||'9')>(b.d.date||'9')?1:0)||((a.r.kind==='in')-(b.r.kind==='in'))||monthly(b.r)-monthly(a.r));
 function verdict(){const tot=total(),net=fixedIn()-fixedOut();if(!S.recurring.length)return'Adaugă în Plăți fixe ce plătești și ce primești lunar.';
   if(net<0){const m=tot>0?tot/-net:0;const mm=Math.round(m*10)/10;return`Din plățile fixe ești pe minus ${lei0(-net)} pe lună. `+(m<=0?'':m<1?'Banii de acum nu ajung nici o lună.':`Banii de acum îți ajung cam ${nf1.format(mm)} ${mm===1?'lună':'luni'}.`)}
@@ -866,6 +936,125 @@ function discStats(){const s=discDays(),td=today();let cur=0,d=s.has(td)?td:addD
   return{cur,best,reached,today:s.has(td)}}
 const savedLei=()=>S.goals.reduce((a,g)=>a+toLei(Math.max(0,+g.saved||0),g.cur),0);
 
+/* ================= savings advice ================= */
+const GIVEN=['Alocație','Bani de la familie','Cadouri primite'];
+const WANT=['Fast-food și livrări','Ieșiri cu prietenii','Jocuri și Robux','Haine','Cadouri','Alte cheltuieli'];
+const earned=t=>t.kind==='in'&&isStat(t)&&!GIVEN.includes(t.cat);
+const savePct=()=>{const v=+S.settings.savePct;return Number.isFinite(v)&&v>=0&&S.settings.savePct!=null?v:20};
+const roundOn=()=>S.settings.roundUp!==false;
+function saveRec(d){if(d.kind==='move'||d.cat===MOVE)return 0;const v=toLei(+d.amount||0,d.cur||'RON');if(d.kind==='in')return Math.round(v*savePct()/100);if(!roundOn())return 0;const up=Math.ceil(v/10-1e-9)*10-v;return up>=1?Math.round(up):0}
+const recSave=t=>t.save!=null?+t.save||0:(t.kind==='in'&&isStat(t)?Math.round(txLei(t)*savePct()/100):0);
+const earnMonth=ym=>S.tx.filter(t=>t.date&&t.date.slice(0,7)===ym&&earned(t)).reduce((s,t)=>s+txLei(t),0);
+const needOf=r=>r.need||(r.type==='Rată'||r.type==='Factură'?'need':/discord|nitro|netflix|spotify|youtube|roblox|plus|premium|xbox|playstation|game ?pass|twitch|disney|hbo|prime|max\b/i.test(r.name||'')&&!/claude|chatgpt/i.test(r.name||'')?'fun':/claude|chatgpt|openai|adobe|unity|github|figma|cursor|notion|canva|tripo|copilot/i.test(r.name||'')?'work':'');
+function topGoal(){const open=S.goals.filter(g=>!(+g.target)||(+g.saved||0)<+g.target);return open.filter(g=>+g.target).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:0)[0]||open[0]||null}
+function fundTop(lei){const g=topGoal();if(!g){toast('Fă-ți întâi un obiectiv, apoi pui bani în el.','target',{label:'Obiective',fn:()=>{location.hash='#obiective'}});return}openFund(g,conv(lei,'RON',g.cur||'RON'))}
+function ecoSeries(){const td=today();let first=td;const recBy={},savBy={};
+  for(const t of S.tx){if(!t.date)continue;const v=recSave(t);if(!v)continue;recBy[t.date]=(recBy[t.date]||0)+v;if(t.date<first)first=t.date}
+  for(const x of S.saves){if(!x.date)continue;savBy[x.date]=(savBy[x.date]||0)+(+x.lei||0);if(x.date<first)first=x.date}
+  let start=addDays(td,-89);if(first>start)start=first;if(addDays(start,13)>td)start=addDays(td,-13);
+  let a=0,b=0;for(const d in recBy)if(d<start)a+=recBy[d];for(const d in savBy)if(d<start)b+=savBy[d];
+  const A=[],B=[];for(let d=start;d<=td;d=addDays(d,1)){a+=recBy[d]||0;b+=savBy[d]||0;A.push({d,v:a});B.push({d,v:b})}return[A,B]}
+function drawDual(box,A,B){if(!box)return;const W=box.clientWidth||600,H=box.clientHeight||200;if(!A.length){box.innerHTML='';return}
+  const vs=[...A,...B].map(p=>p.v);const mn=Math.min(0,...vs);let mx=Math.max(10,...vs);mx+=(mx-mn)*.12;
+  const L=6,Rg=6,T=26,Bt=26,X=i=>L+(W-L-Rg)*(A.length===1?.5:i/(A.length-1)),Y=v=>T+(H-T-Bt)*(1-(v-mn)/(mx-mn));
+  const path=P=>P.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' ');
+  let lab='';const n=Math.min(4,A.length);for(let k=0;k<n;k++){const i=Math.round(k*(A.length-1)/Math.max(1,n-1));lab+=`<text x="${X(i).toFixed(1)}" y="${H-6}" font-size="12" fill="var(--mute)" text-anchor="${k===0?'start':k===n-1?'end':'middle'}">${esc(dShort(A[i].d))}</text>`}
+  const la=A[A.length-1].v,lb=B[B.length-1].v,xe=X(A.length-1).toFixed(1);
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${path(B)} L${xe} ${H-Bt} L${X(0).toFixed(1)} ${H-Bt} Z" fill="var(--in)" opacity=".13"/><path d="${path(A)}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 5"/><path class="ln" d="${path(B)}" fill="none" stroke="var(--in)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${xe}" cy="${Y(la).toFixed(1)}" r="4" fill="var(--mute)"/><circle cx="${xe}" cy="${Y(lb).toFixed(1)}" r="5.5" fill="var(--in)"/>${lab}<text x="${L}" y="15" font-size="12" fill="var(--mute)">recomandat ${esc(lei0(la))}</text><text x="${W-Rg}" y="15" font-size="12" fill="var(--in)" text-anchor="end">pus deoparte ${esc(lei0(lb))}</text></svg>`}
+function advList(){const out=[],fi=fixedIn(),fo=fixedOut(),tot=total(),g=topGoal();
+  if(S.recurring.length&&fo>fi){const gap=fo-fi,run=tot>0?tot/gap:0;
+    out.push({c:'warn',i:'triangle-alert',h:'red',t:`Plățile fixe trec cu ${lei0(gap)} pe lună peste ce îți intră fix`,x:`Ies ${lei0(fo)}, intră ${lei0(fi)}. Cu ${lei0(tot)} cât ai acum, ajungi cam ${nf1.format(Math.round(run*10)/10)} luni dacă nu faci bani. Ținta minimă: ${lei0(Math.ceil(gap/50)*50)} făcuți de tine pe lună.`,b:+S.settings.earnGoal?null:{act:'earn-goal',v:Math.ceil(gap/50)*50,l:'Pune ținta'}})}
+  else if(S.recurring.length)out.push({c:'good',i:'shield-check',h:'green',t:'Plățile fixe sunt acoperite',x:`După ele îți rămân ${lei0(fi-fo)} pe lună. Pune măcar jumătate deoparte.`});
+  const rank={fun:0,work:1,'':2};
+  const subs=S.recurring.filter(r=>on(r)&&r.kind!=='in'&&r.type!=='Rată'&&needOf(r)!=='need').map(r=>({r,m:monthly(r),n:needOf(r)})).sort((a,b)=>rank[a.n]-rank[b.n]||b.m-a.m);
+  for(const{r,m,n}of subs){const[i,h]=recIcon(r);let x;
+    if(n==='fun'){x=`E de plăcere. Dacă renunți: +${lei0(m)} pe lună, ${lei0(m*12)} pe an.`;if(g&&+g.target){const left=toLei(Math.max(0,+g.target-(+g.saved||0)),g.cur);if(left>0)x+=` Doar din banii ăștia, ${g.name} ar fi gata în ${nf1.format(Math.round(left/m*10)/10)} luni.`}}
+    else if(n==='work')x=`E pentru muncă. Merită doar dacă te ajută să faci bani; altfel sunt ${lei0(m*12)} pe an.`;
+    else x=`${lei0(m*12)} pe an. Îl folosești destul cât să merite?`;
+    out.push({c:n==='fun'?'warn':'',i,h,t:`${r.name}: ${lei0(m)} pe lună`,x,b:{act:'sim-go',id:r.id,l:'Ce-ar fi?'}})}
+  const from=addDays(today(),-30),by={};
+  for(const t of S.tx)if(t.kind==='out'&&isStat(t)&&t.date>=from&&!t.rec&&!OUT_CATS.slice(5,10).includes(t.cat)&&(WANT.includes(t.cat)||!OUT_CATS.includes(t.cat))){const o=by[t.cat]||(by[t.cat]={n:0,v:0});o.n++;o.v+=txLei(t)}
+  Object.entries(by).sort((a,b)=>b[1].v-a[1].v).slice(0,3).forEach(([c,o])=>{const[i,h]=cat(c);out.push({c:'',i,h,t:`${c}: ${o.n} ${o.n===1?'dată':'ori'}, ${lei0(o.v)} în 30 de zile`,x:o.n>=3?`Dacă tai la jumătate, îți rămân ${lei0(o.v/2)} în plus pe lună, ${lei0(o.v*6)} pe an.`:`Încă nu e un obicei. Ține-l așa.`})});
+  const sm=S.tx.filter(t=>t.kind==='out'&&isStat(t)&&t.date>=from&&!t.rec&&txLei(t)<25);
+  if(sm.length>=5)out.push({c:'',i:'coins',h:'yellow',t:`${sm.length} cheltuieli mici în 30 de zile: ${lei0(sm.reduce((s,t)=>s+txLei(t),0))}`,x:'Sub 25 de lei fiecare, dar adunate contează. Încearcă o zi pe săptămână fără nicio cheltuială.'});
+  for(const r of S.recurring)if(on(r)&&r.type==='Rată'&&+r.owed>0){const l=recLeft(r);if(!l)continue;const inR=l*toLei(+r.amount||0,r.cur),o=toLei(+r.owed,r.cur);
+    if(inR>o+1)out.push({c:'',i:'credit-card',h:'yellow',t:`${r.name}: cu bani în plus, scapi de până la ${lei0(inR-o)}`,x:`Mai ai ${l} rate (${lei0(inR)}), iar banca zice ${lei0(o)}. Când ai bani în plus, întreabă banca de plată anticipată: scade ce plătești în total.`})}
+  if(!S.tx.some(t=>t.kind==='out'))out.push({c:'',i:'notebook-pen',h:'blue',t:'Notează cheltuielile o săptămână',x:'Apoi îți arăt aici exact unde se duc banii și ce poți tăia.',b:{act:'qa',l:'Notează'}});
+  return out}
+function rEco(){const ym=curYm(),pct=savePct();
+  const rTot=S.tx.reduce((s,t)=>s+recSave(t),0),rMo=S.tx.filter(t=>(t.date||'').slice(0,7)===ym).reduce((s,t)=>s+recSave(t),0);
+  const sTot=S.saves.reduce((s,x)=>s+(+x.lei||0),0),sMo=S.saves.filter(x=>(x.date||'').slice(0,7)===ym).reduce((s,x)=>s+(+x.lei||0),0);
+  countTo($('#e-rec'),rTot,lei0);$('#e-recsub').textContent='luna asta '+lei0(rMo);
+  countTo($('#e-saved'),sTot,lei0);$('#e-savedsub').textContent=rTot>0?(sTot>=rTot?'Ești la zi cu regula ta. Bravo!':'Îți mai lipsesc '+lei0(rTot-sTot)+' ca să fii la zi.'):'luna asta '+lei0(sMo);
+  const em=earnMonth(ym),eg=+S.settings.earnGoal||0;countTo($('#e-earn'),em,lei0);$('#e-earnsub').textContent=eg?Math.round(em/eg*100)+'% din ținta de '+lei0(eg):'fără alocație și cadouri';
+  const[A,B]=ecoSeries();drawDual($('#e-chart'),A,B);$('#e-charthint').textContent=rTot?'Linia verde trebuie să țină pasul cu cea punctată.':'Graficul pornește de la primul venit notat. Fiecare ban primit adaugă la linia punctată cât ar trebui să pui deoparte.';
+  $('#e-pct').innerHTML=[10,20,30,50].map(v=>`<button class="${v===pct?'on':''}" data-act="save-pct" data-v="${v}">${v}%</button>`).join('');
+  $('#e-round').checked=roundOn();
+  const ex=Math.round(fixedIn())||100;$('#e-rule').textContent=`La ${lei0(ex)} primiți pui deoparte ${lei0(Math.round(ex*pct/100))}. `+(roundOn()?'La fiecare cheltuială îți spun și rotunjirea.':'Rotunjirea e oprită.');
+  const adv=advList();$('#e-adv').innerHTML=adv.map(a=>`<li class="${a.c||''}">${tile(a.i,a.h,'t-s')}<div class="grow"><b>${esc(a.t)}</b><p>${esc(a.x)}</p></div>${a.b?`<button class="bs" data-act="${a.b.act}"${a.b.id?` data-id="${esc(a.b.id)}"`:''}${a.b.v?` data-v="${a.b.v}"`:''}>${esc(a.b.l)}</button>`:''}</li>`).join('');
+  const months=Array.from({length:6},(_,k)=>shiftYm(ym,k-5)),vals=months.map(earnMonth),best=Math.max(...vals),last=vals[4];
+  const srcs={};for(const t of S.tx)if(earned(t)&&t.date>=addDays(today(),-90)){srcs[t.cat]=(srcs[t.cat]||0)+txLei(t)}
+  const need=Math.max(0,fixedOut()-fixedIn());
+  $('#e-earncard').innerHTML=`<div class="pair"><div><p class="lbl">Luna asta</p><p class="mid">${esc(lei0(em))}</p></div><div><p class="lbl">Luna trecută</p><p class="mid">${esc(lei0(last))}</p></div><div><p class="lbl">Cea mai bună lună</p><p class="mid">${esc(lei0(best))}</p></div></div>
+    ${eg?`<span class="ebar"><i style="width:${Math.min(100,em/eg*100).toFixed(1)}%"></i></span><p class="sub">${em>=eg?'Ținta pe luna asta e atinsă. Ridic-o!':'Mai ai '+esc(lei0(eg-em))+' până la ținta de '+esc(lei0(eg))+'.'} <button class="bs" data-act="earn-goal" style="margin-left:6px">Schimbă ținta</button></p>`:`<p class="sub" style="margin-top:10px">${need?`Ca să acoperi plățile fixe îți trebuie minim ${esc(lei0(need))} pe lună făcuți de tine. `:''}<button class="bs" data-act="earn-goal" data-v="${need?Math.ceil(need/50)*50:500}">Pune o țintă pe lună</button></p>`}
+    ${Object.keys(srcs).length?`<div class="srcs">${Object.entries(srcs).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div><span>${esc(c)}</span><b>${esc(lei0(v))}</b></div>`).join('')}<p class="hint">Din ultimele 90 de zile.</p></div>`:'<p class="hint" style="margin-top:10px">Când notezi bani din comenzi, jocuri sau vânzări, apar aici. Alocația și cadourile nu intră la socoteală.</p>'}`}
+function openEarnGoal(v){openForm({title:'Țintă de bani făcuți pe lună',data:{g:+S.settings.earnGoal||v||null},fields:[{k:'g',label:'Cât vrei să faci pe lună (lei)',type:'num',hint:'Doar banii făcuți de tine: comenzi, jocuri, vânzări. Lasă gol ca s-o scoți.'}],
+  onSave:async x=>{const ok=await saveSettings({earnGoal:x.g&&x.g>0?Math.round(x.g):null});if(ok){SFX.tick();toast(x.g?'Țintă pusă: '+lei0(x.g)+' pe lună. Hai!':'Ținta a fost scoasă.','target')}return ok}})}
+
+/* ================= level ================= */
+const LV_T=['Începător','Pornit la drum','Constant','Disciplinat','Concentrat','Muncitor','Antreprenor','De neoprit','Lock In','Legendă'];
+function xpTotal(){let x=0;
+  for(const doc of S.habitdays){if(!/^\d{4}-\d{2}$/.test(doc.id||''))continue;for(const k in doc){const a=doc[k];if(k!=='id'&&Array.isArray(a))x+=a.length*10}}
+  x+=S.tasks.filter(t=>t.done).length*10;
+  for(const f of S.focus)for(const s of(f.s||[]))x+=Math.round(+s.m||0);
+  x+=new Set(S.tx.filter(t=>t.date).map(t=>t.date)).size*5;
+  x+=S.journal.filter(j=>j.mood||j.good||j.next).length*5;
+  x+=Math.floor(Math.max(0,S.saves.reduce((s,v)=>s+(+v.lei||0),0))/10);
+  x+=Math.floor(S.tx.filter(earned).reduce((s,t)=>s+txLei(t),0)/10);
+  return x+S.achievements.length*100}
+const lvNeed=n=>75*n*(n+1);
+function lvInfo(x){let n=1;while(x>=lvNeed(n)&&n<99)n++;const lo=lvNeed(n-1),hi=lvNeed(n);return{n,lo,hi,x,p:(x-lo)/(hi-lo),t:LV_T[Math.min(n,LV_T.length)-1]}}
+function rLvl(){const el=$('#a-lvl');if(!el)return;const L=lvInfo(xpTotal());
+  el.innerHTML=`<span class="lv">${L.n}</span><span class="lt"><b>Nivel ${L.n} · ${esc(L.t)}</b><span class="xbar"><i style="width:${(L.p*100).toFixed(1)}%"></i></span><small>${nf0.format(L.x-L.lo)} / ${nf0.format(L.hi-L.lo)} XP până la nivelul ${L.n+1}</small></span>`}
+function lvlCheck(){if(!allLive())return;const L=lvInfo(xpTotal()),was=+prefs.lvl||0;
+  if(was&&L.n>was){SFX.done();confetti();buzz([20,60,20,60,40]);toast(`Nivel nou: ${L.n} · ${L.t}! Continuă așa.`,'crown',null,'celebrate')}
+  if(L.n!==was){prefs.lvl=L.n;savePrefs()}}
+
+/* ================= reminders ================= */
+function rRem(){const el=$('#o-remtxt');if(!el)return;const has='Notification'in window,on2=!!prefs.remind&&has&&Notification.permission==='granted';
+  const timed=byTime().filter(h=>h.time);
+  el.textContent=(timed.length?'Programul tău: '+timed.map(h=>h.time+' '+h.name).join(', ')+'. ':'Pune ora la un obicei (apasă pe numele lui) ca să primești memento. ')+(on2?'Notificările sunt pornite pe acest dispozitiv.':has?'':'Pe acest dispozitiv notificările merg doar cu aplicația instalată pe ecranul principal.');
+  const b=$('#o-remon');if(b)b.innerHTML=ic(on2?'bell-off':'bell')+(on2?'Oprește notificările':'Pornește notificările')}
+async function remToggle(){if(prefs.remind&&'Notification'in window&&Notification.permission==='granted'){prefs.remind=false;savePrefs();rRem();refreshIcons();toast('Notificările sunt oprite pe acest dispozitiv.','bell-off');return}
+  if(!('Notification'in window)){toast('Aici nu merg notificări. Instalează aplicația pe ecranul principal sau folosește Calendarul.','bell-off');return}
+  let p=Notification.permission;if(p==='default'){try{p=await Notification.requestPermission()}catch(e){}}
+  if(p!=='granted'){toast('Notificările sunt blocate. Pornește-le din setările telefonului pentru Lock In.','bell-off');return}
+  prefs.remind=true;prefs.remDone=prefs.remDone||{};savePrefs();rRem();refreshIcons();SFX.done();notify('Gata! Așa arată un memento Lock In.');toast('Notificări pornite. Te anunț la ora fiecărui obicei.','bell-ring',null,'mako')}
+function checkRemind(){if(!prefs.remind||!allLive()||!('Notification'in window)||Notification.permission!=='granted')return;
+  const td=today(),hm=nowHM(),mins=s=>+s.slice(0,2)*60+ +s.slice(3,5);const done=prefs.remDone=prefs.remDone||{};let ch=false;
+  for(const h of S.habits){if(!/^\d{2}:\d{2}$/.test(h.time||'')||h.time>hm||done[h.id]===td)continue;done[h.id]=td;ch=true;
+    if(isDone(h.id,td)||mins(hm)-mins(h.time)>180)continue;
+    notify(`${h.time} · ${h.name}`);SFX.soft();buzz([30,60,30]);toast(`E ora ${h.time}: ${h.name}`,'alarm-clock',{label:'Bifează',fn:()=>toggleHabit(h.id,td,$('#a-todo')||document.body)},'mako')}
+  if(hm>='09:00')for(const r of S.recurring){if(!on(r)||r.kind==='in')continue;const d=due(r);const k='pay-'+r.id;if(d.paid||!d.date||done[k]===td)continue;
+    if(d.date===td||d.until===td){done[k]=td;ch=true;notify(`De plătit azi: ${r.name} · ${amtTxt(r)}`)}}
+  if(ch)savePrefs()}
+setInterval(checkRemind,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(checkRemind,1500)});
+const amtTxt=r=>money(+r.amount,r.cur,!Number.isInteger(+r.amount));
+const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+function icsFold(l){const te=new TextEncoder();let out='',cur='',n=0;for(const ch of l){const b=te.encode(ch).length;if(n+b>73){out+=cur+'\r\n ';cur='';n=1}cur+=ch;n+=b}return out+cur}
+function buildIcs(){const st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',td=today().replace(/-/g,'');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lock In//RO','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Lock In'];let n=0;
+  const ev=(uid,start,rr,sum,desc)=>{n++;L.push('BEGIN:VEVENT','UID:'+uid+'@lockin','DTSTAMP:'+st,'DTSTART:'+start,'DURATION:PT15M',rr,'SUMMARY:'+icsEsc(sum),...(desc?['DESCRIPTION:'+icsEsc(desc)]:[]),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(sum),'TRIGGER:PT0M','END:VALARM','END:VEVENT')};
+  for(const h of byTime())if(/^\d{2}:\d{2}$/.test(h.time||''))ev('habit-'+h.id,td+'T'+h.time.replace(':','')+'00','RRULE:FREQ=DAILY',h.name,'Bifează în Lock In.');
+  for(const r of S.recurring)if(on(r)&&r.kind!=='in'&&r.day&&r.period!=='Anual'){const d=due(r),day=+r.day;let rr='RRULE:FREQ=MONTHLY;BYMONTHDAY='+(day>28?-1:day);if(r.end)rr+=';UNTIL='+r.end.replace(/-/g,'')+'T235959';
+    ev('pay-'+r.id,(d.date||today()).replace(/-/g,'')+'T090000',rr,'De plătit: '+r.name+' '+amtTxt(r),r.until?'Poți plăti până pe '+r.until+' ale lunii.':'')}
+  L.push('END:VCALENDAR');return{text:L.map(icsFold).join('\r\n')+'\r\n',n}}
+async function shareIcs(){const{text,n}=buildIcs();if(!n){toast('Pune întâi ora la un obicei sau ziua la o plată.','alarm-clock');return}
+  const file=new File([text],'lock-in-mementouri.ics',{type:'text/calendar'});
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Lock In: memento-uri'});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000);
+  toast(`Fișier gata: ${n} memento-uri. Deschide-l ca să le pui în calendar.`,'calendar-plus')}
+
 /* ================= saving ================= */
 async function w(fn){
   if(!db){toast('Intră întâi în cont ca să se salveze.','cloud-off');return false}
@@ -890,7 +1079,7 @@ function fieldHtml(f,v){
   if(f.type==='area')return`<label class="flab">${esc(f.label)}<textarea id="${id}" rows="3">${esc(val)}</textarea>${hint}</label>`;
   if(f.type==='icon')return`<div class="fld"><span class="flab">${esc(f.label)}</span><div class="picks" data-for="${id}">${ICONS.map(n=>`<button type="button" data-v="${n}" class="${n===val?'on':''}" aria-label="${n}">${ic(n)}</button>`).join('')}</div><input type="hidden" id="${id}" value="${esc(val)}"></div>`;
   if(f.type==='hue')return`<div class="fld"><span class="flab">${esc(f.label)}</span><div class="picks" data-for="${id}">${Object.keys(HUES).map(n=>`<button type="button" data-v="${n}" class="hue${n===val?' on':''}" style="--h:${HUES[n]}" aria-label="${n}"></button>`).join('')}</div><input type="hidden" id="${id}" value="${esc(val)}"></div>`;
-  const t=f.type==='date'?'date':'text';const im=f.type==='num'?' inputmode="decimal"':'';const shown=f.type==='num'&&val!==''&&val!=null?String(val).replace('.',','):val;
+  const t=f.type==='date'?'date':f.type==='time'?'time':'text';const im=f.type==='num'?' inputmode="decimal"':'';const shown=f.type==='num'&&val!==''&&val!=null?String(val).replace('.',','):val;
   return`<label class="flab">${esc(f.label)}<input id="${id}" type="${t}"${im} value="${esc(shown)}" autocomplete="off"${f.ph?` placeholder="${esc(f.ph)}"`:''}>${hint}</label>`}
 function openForm({title,fields,data={},onSave,onDelete,ok='Salvează'}){
   $('#dlg-t').textContent=title;$('#dlg-ok').textContent=ok;$('#dlg-body').innerHTML=fields.map(f=>fieldHtml(f,data[f.k])).join('');
@@ -907,32 +1096,36 @@ $('#dlg-f').addEventListener('submit',async e=>{e.preventDefault();const out={};
   const fn=dlgSave;const btn=$('#dlg-ok');btn.disabled=true;const r=fn?await fn(out):true;btn.disabled=false;if(r===false)return;dlg.close()});
 
 /* ================= quick add sheet ================= */
-const qa=$('#qa');const Q={kind:'out',cat:'Mâncare',acct:'',to:'',date:'',edit:null,rec:null};
+const qa=$('#qa');const Q={kind:'out',cat:'Mâncare',acct:'',to:'',date:'',edit:null,rec:null,proj:null,sale:null,newCat:false};
+const allCats=k=>{const base=k==='in'?IN_CATS:OUT_CATS;const own=(S.settings.cats&&S.settings.cats[k])||[];const used=S.tx.filter(t=>t.kind===k&&t.cat&&t.cat!==MOVE).map(t=>t.cat);return[...new Set([...base,...own,...used])]};
 function qaRender(){
   $$('#qa-kind button').forEach(b=>b.classList.toggle('on',b.dataset.k===Q.kind));
-  const cats=Q.kind==='in'?IN_CATS:OUT_CATS;const isMove=Q.kind==='move';
+  const cats=allCats(Q.kind);const isMove=Q.kind==='move';
   $('#qa-catwrap').hidden=isMove;$('#qa-towrap').hidden=!isMove;
-  $('#qa-cats').innerHTML=cats.map(c=>{const[i,h]=cat(c);return`<button type="button" data-c="${esc(c)}" class="${c===Q.cat?'on':''}">${tile(i,h,'t-s')}${esc(c)}</button>`}).join('');
+  $('#qa-cats').innerHTML=cats.map(c=>{const[i,h]=CATS[c]?cat(c):[Q.kind==='in'?'coins':'circle-ellipsis',Q.kind==='in'?'green':'grey'];return`<button type="button" data-c="${esc(c)}" class="${c===Q.cat&&!Q.newCat?'on':''}">${tile(i,h,'t-s')}${esc(c)}</button>`}).join('')+`<button type="button" data-c="__new" class="addc${Q.newCat?' on':''}">${tile('plus','grey','t-s')}${Q.kind==='in'?'Altă sursă':'Altă categorie'}</button>`;
+  $('#qa-catlab').textContent=Q.kind==='in'?'De unde vin banii':'Categorie';$('#qa-newwrap').hidden=!Q.newCat||isMove;
+  $('#qa-newcat').placeholder=Q.kind==='in'?'Scrie sursa, de exemplu: Bilete Beach Please':'Scrie categoria, de exemplu: Cadou pentru mama';
+  $('#qa-catlist').innerHTML=allCats(Q.kind).map(c=>`<option value="${esc(c)}">`).join('');
   $('#qa-fromlab').textContent=Q.kind==='in'?'În contul':'Din contul';
   const chips=(sel,ex)=>accts().filter(a=>a.id!==ex).map(a=>`<button type="button" data-a="${esc(a.id)}" class="${a.id===sel?'on':''}">${esc(a.name)} <small>${money(bal(a),a.cur,false)}</small></button>`).join('');
   $('#qa-from').innerHTML=S.accounts.length?chips(Q.acct):'<span class="sub">Adaugă un cont din Bani.</span>';
   $('#qa-to').innerHTML=chips(Q.to,Q.acct);
-  $('#qa-cur').textContent=curOf(Q.acct)==='USD'?'$':'lei';
+  $('#qa-cur').textContent=CUR_SYM[curOf(Q.acct)]||'lei';
   const td=today();$$('#qa-when button').forEach(b=>b.classList.toggle('on',addDays(td,+b.dataset.w)===Q.date));$('#qa-date').value=Q.date;
   $('#qa-t').textContent=Q.edit?'Tranzacție':Q.rec?(Q.kind==='in'?'Am primit':'Am plătit'):isMove?'Mută bani':Q.kind==='in'?'Am primit bani':'Am cheltuit';
   $('#qa-del').hidden=!Q.edit;
-  const r=Q.rec;$('#qa-hint').textContent=r&&r.cur==='USD'?`${money(+r.amount,'USD')} la cursul ${nf2.format(usd())} lei`:isMove&&Q.to&&curOf(Q.to)!==curOf(Q.acct)?'Suma ajunge convertită la cursul din Setări.':'';
+  const r=Q.rec;$('#qa-hint').textContent=r&&r.cur&&r.cur!=='RON'?`${money(+r.amount,r.cur)} la cursul ${nf2.format(rateOf(r.cur))} lei`:isMove&&Q.to&&curOf(Q.to)!==curOf(Q.acct)?'Suma ajunge convertită la cursul din Setări.':Q.proj?'Intră la proiectul: '+projName(Q.proj):'';
   refreshIcons()}
 function openQA(t,rec){
   const first=accts()[0];
-  Object.assign(Q,{kind:t&&t.kind||'out',cat:t&&t.cat||'',acct:t&&t.acct||(first?first.id:''),to:t&&t.to||'',date:t&&t.date||today(),edit:t&&t.id?t:null,rec:rec||null});
+  Object.assign(Q,{kind:t&&t.kind||'out',cat:t&&t.cat||'',acct:t&&t.acct||(first?first.id:''),to:t&&t.to||'',date:t&&t.date||today(),edit:t&&t.id?t:null,rec:rec||null,proj:t&&t.proj||null,sale:t&&t.sale||null,newCat:false});$('#qa-newcat').value='';
   if(!Q.cat)Q.cat=Q.kind==='in'?IN_CATS[0]:OUT_CATS[0];
   if(Q.kind==='move'&&!Q.to){const o=accts().find(a=>a.id!==Q.acct);Q.to=o?o.id:''}
   $('#qa-amt').value=t&&t.amount!=null?String(t.amount).replace('.',','):'';
   $('#qa-note').value=t&&t.id?(t.title&&t.title!==t.cat?t.title:''):(t&&t.title)||'';
   qaRender();if(!qa.open)qa.showModal();if(matchMedia('(min-width:900px)').matches||!(t&&t.amount))setTimeout(()=>$('#qa-amt').focus(),60)}
 $('#qa-kind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Q.kind=b.dataset.k;if(Q.kind!=='move'){const l=Q.kind==='in'?IN_CATS:OUT_CATS;if(!l.includes(Q.cat))Q.cat=l[0]}else if(!Q.to||Q.to===Q.acct){const o=accts().find(a=>a.id!==Q.acct);Q.to=o?o.id:''}SFX.tick();qaRender()});
-$('#qa-cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Q.cat=b.dataset.c;SFX.tick();buzz(8);qaRender()});
+$('#qa-cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c==='__new'){Q.newCat=true;SFX.tick();qaRender();setTimeout(()=>$('#qa-newcat').focus(),40);return}Q.newCat=false;Q.cat=b.dataset.c;SFX.tick();buzz(8);qaRender()});
 $('#qa-from').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Q.acct=b.dataset.a;if(Q.to===Q.acct){const o=accts().find(a=>a.id!==Q.acct);Q.to=o?o.id:''}SFX.tick();qaRender()});
 $('#qa-to').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Q.to=b.dataset.a;SFX.tick();qaRender()});
 $('#qa-when').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Q.date=addDays(today(),+b.dataset.w);SFX.tick();qaRender()});
@@ -942,19 +1135,24 @@ $('#qa-f').addEventListener('submit',async e=>{e.preventDefault();
   const amt=num($('#qa-amt').value);const a=acct(Q.acct);const note=$('#qa-note').value.trim();
   if(!(amt>0)){toast('Scrie suma.','pencil');$('#qa-amt').focus();return}
   if(!a){toast('Alege un cont.','wallet');return}
+  if(Q.newCat&&Q.kind!=='move'){let c=$('#qa-newcat').value.trim().replace(/\s+/g,' ').slice(0,40);if(!c){toast(Q.kind==='in'?'Scrie de unde vin banii sau alege o sursă.':'Scrie categoria sau alege una.','pencil');$('#qa-newcat').focus();return}
+    const same=allCats(Q.kind).find(x=>x.toLowerCase()===c.toLowerCase());Q.cat=same||c}
   let d;
   if(Q.kind==='move'){const b=acct(Q.to);if(!b||b.id===a.id){toast('Alege contul în care muți banii.','arrow-left-right');return}
     d={kind:'move',amount:amt,acct:a.id,to:b.id,cur:a.cur,amountTo:r2(conv(amt,a.cur,b.cur)),cat:MOVE,title:note||('Mutare în '+b.name),date:Q.date||today()}}
   else d={kind:Q.kind,amount:amt,acct:a.id,cur:a.cur,cat:Q.cat,title:note||Q.cat,date:Q.date||today()};
   const btn=$('#qa-ok');btn.disabled=true;let ok;
   if(Q.edit){const keep=strip(Q.edit);delete keep.to;delete keep.amountTo;ok=await put('tx',Q.edit.id,{...keep,...d})}
-  else{d.ts=Date.now();if(Q.rec)d.rec=Q.rec.id;ok=await add('tx',d);if(ok&&Q.rec)await upd('recurring',Q.rec.id,{lastPaid:Q.rec.period==='Anual'?curYm().slice(0,4):curYm()})}
+  else{d.ts=Date.now();if(Q.rec)d.rec=Q.rec.id;if(Q.proj)d.proj=Q.proj;const sv=saveRec(d);if(sv)d.save=sv;ok=await add('tx',d);if(ok&&Q.rec)await upd('recurring',Q.rec.id,{lastPaid:Q.rec.period==='Anual'?curYm().slice(0,4):curYm()})}
   btn.disabled=false;if(!ok)return;
-  const rec=Q.rec,edit=Q.edit;qa.close();
+  const rec=Q.rec,edit=Q.edit,sale=Q.sale;qa.close();
+  if(!edit&&d.kind!=='move'&&!(d.kind==='in'?IN_CATS:OUT_CATS).includes(d.cat)){const cs=S.settings.cats||{};const l=cs[d.kind]||[];if(!l.includes(d.cat))saveSettings({cats:{...cs,[d.kind]:[...l,d.cat]}})}
   if(edit){SFX.tick();toast('Salvat.','check');return}
-  if(d.kind==='in'){SFX.coin();buzz([10,40,10]);toast(pick(PRAISE_IN)+' +'+money(amt,a.cur,false),'trending-up')}
+  if(sale){const p=find('projects',sale);if(p){const sold=(+p.sold||0)+1;if(await upd('projects',p.id,{sold})&&p.qty&&sold>=+p.qty){setTimeout(()=>{SFX.done();confetti();buzz([20,60,20,60,40]);toast('Ai vândut tot: '+p.name+'!','party-popper',null,'celebrate')},600)}}}
+  const fund=d.save?{label:'Pun '+lei0(d.save),fn:()=>fundTop(d.save)}:null;
+  if(d.kind==='in'){SFX.coin();buzz([10,40,10]);toast(pick(PRAISE_IN)+' +'+money(amt,a.cur,false)+(d.save?`. Regula ta: pune ${lei0(d.save)} deoparte.`:''),'trending-up',fund)}
   else if(d.kind==='move'){SFX.tick();toast('Mutat: '+money(amt,a.cur,false),'arrow-left-right')}
-  else{SFX.out();buzz(12);toast(rec?'Plătit. Încă una bifată.':pick(PRAISE_OUT),rec?'circle-check':'check')}
+  else{SFX.out();buzz(12);toast((rec?'Plătit. Încă una bifată.':pick(PRAISE_OUT))+(d.save?` Rotunjește: pune ${lei0(d.save)} deoparte.`:''),rec?'circle-check':'check',fund)}
   if(rec){burst($('#v-'+V.view),'#b8f5d0')}
   const big=$('#a-total');if(V.view==='azi'&&big)floatText(big,(d.kind==='in'?'+':d.kind==='move'?'':'−')+lei0(toLei(amt,a.cur)));
 });
@@ -962,43 +1160,57 @@ function openPay(r){const a=acct(r.acct)||accts()[0];
   openQA({kind:r.kind==='in'?'in':'out',acct:a?a.id:'',title:r.name,cat:r.kind==='in'?(r.cat||'Alocație'):(r.type==='Rată'?'Rate':'Abonamente'),amount:a?r2(conv(+r.amount||0,r.cur,a.cur)):+r.amount},r)}
 
 /* ================= edit forms ================= */
-const acctOpts=()=>accts().map(a=>[a.id,a.name+(a.cur==='USD'?' ($)':'')]);
+const acctOpts=()=>accts().map(a=>[a.id,a.name+(a.cur&&a.cur!=='RON'?' ('+CUR_SYM[a.cur]+')':'')]);
 function openRec(r={}){const[i,h]=recIcon(r);
   openForm({title:r.id?r.name:({Rată:'Rată nouă',Abonament:'Abonament nou',Factură:'Factură nouă','Venit fix':'Venit lunar nou'}[r.type]||'Plată sau venit fix'),data:{kind:'out',type:'Abonament',cur:'RON',period:'Lunar',active:true,acct:accts()[0]?.id,...r,icon:i,hue:h},
     fields:[{k:'name',label:'Nume',type:'text',req:true,ph:'de exemplu: Spotify'},{k:'kind',label:'Tip',type:'select',opts:[['out','Plătesc'],['in','Primesc']]},
       {k:'type',label:'Ce este',type:'select',opts:['Abonament','Rată','Factură','Venit fix','Altceva']},{k:'amount',label:'Sumă',type:'num',req:true},
-      {k:'cur',label:'Monedă',type:'select',opts:[['RON','lei'],['USD','dolari']]},{k:'period',label:'Cât de des',type:'select',opts:['Lunar','Anual']},
-      {k:'day',label:'În ce zi a lunii',type:'num',hint:'Opțional, 1–31. Așa apare în calendar și știi ce urmează.'},{k:'acct',label:'Din / în contul',type:'select',opts:acctOpts()},
+      {k:'cur',label:'Monedă',type:'select',opts:CUR_OPTS},{k:'period',label:'Cât de des',type:'select',opts:['Lunar','Anual']},
+      {k:'day',label:'În ce zi a lunii',type:'num',hint:'Opțional, 1–31. Așa apare în calendar și știi ce urmează.'},
+      {k:'until',label:'Poți plăti până pe (ziua)',type:'num',hint:'Opțional. De exemplu: scadența pe 10, termenul limită pe 23.'},{k:'acct',label:'Din / în contul',type:'select',opts:acctOpts()},
       {k:'start',label:'Prima plată',type:'date',hint:'Opțional, pentru rate. Cu prima și ultima plată îți arăt câte rate ai dat.'},
       {k:'end',label:'Ultima plată',type:'date',hint:'Opțional, pentru rate și abonamente cu sfârșit. Îți arăt câte au rămas și cât mai ai de dat.'},
+      {k:'owed',label:'Cât mai datorezi, după bancă',type:'num',hint:'Opțional, pentru rate: suma din aplicația băncii.'},{k:'owedAt',label:'La data de',type:'date'},
+      {k:'need',label:'Cât de necesar e',type:'select',opts:[['','Nu știu'],['need','Necesar'],['work','Pentru muncă și bani'],['fun','De plăcere']],hint:'Te ajută în Economii să vezi la ce poți renunța.'},
       {k:'icon',label:'Iconiță',type:'icon'},{k:'hue',label:'Culoare',type:'hue'},{k:'active',label:'Activ (intră în calcul)',type:'check'},{k:'note',label:'Notă',type:'text'}],
     onSave:async v=>{if(v.day!=null){if(v.day<1||v.day>31){toast('Ziua e între 1 și 31.','calendar');return false}v.day=Math.round(v.day)}
+      if(v.until!=null){if(v.until<1||v.until>31){toast('Termenul e o zi între 1 și 31.','calendar');return false}v.until=Math.round(v.until);if(v.day&&v.until<v.day){toast('Termenul limită e înainte de scadență.','calendar');return false}}
       if(v.start&&v.end&&v.end<v.start){toast('Ultima plată e înainte de prima.','calendar');return false}
       if(!v.day&&v.start&&v.period!=='Anual')v.day=+v.start.slice(8,10)||null;const d={...(r.id?strip(r):{}),...v};
       const ok=r.id?await put('recurring',r.id,d):await add('recurring',d);if(ok){SFX.tick();toast(r.id?'Salvat.':'Adăugat în plăți fixe.')}return ok},
     onDelete:r.id?()=>remove('recurring',r.id,r.name):null})}
 function openAcct(a={}){
   openForm({title:a.id?a.name:'Cont nou',data:{cur:'RON',order:S.accounts.length+1,since:today(),...a},
-    fields:[{k:'name',label:'Nume',type:'text',req:true,ph:'de exemplu: Cash'},{k:'cur',label:'Monedă',type:'select',opts:[['RON','lei'],['USD','dolari']]},
+    fields:[{k:'name',label:'Nume',type:'text',req:true,ph:'de exemplu: Cash'},{k:'cur',label:'Monedă',type:'select',opts:CUR_OPTS},
       {k:'start',label:'Sold de pornire',type:'num',req:true,hint:'Cât era în cont la data de mai jos. Restul se adună din tranzacții.'},{k:'since',label:'Data soldului de pornire',type:'date'},
       {k:'order',label:'Ordine',type:'num'},{k:'note',label:'Notă',type:'text'}],
     onSave:async v=>{const d={...(a.id?strip(a):{}),...v};const ok=a.id?await put('accounts',a.id,d):await add('accounts',d);if(ok){SFX.coin();toast(a.id?'Salvat.':'Cont adăugat.','wallet')}return ok},
     onDelete:a.id?()=>{if(S.tx.some(t=>t.acct===a.id||t.to===a.id)){toast('Contul are tranzacții. Șterge-le sau mută-le întâi.','triangle-alert');return}return remove('accounts',a.id,a.name)}:null})}
 function openGoal(g={}){
   openForm({title:g.id?g.name:'Obiectiv nou',data:{cur:'RON',saved:0,icon:'target',hue:'yellow',...g},
-    fields:[{k:'name',label:'Pentru ce strâng',type:'text',req:true},{k:'target',label:'Cât îmi trebuie',type:'num'},{k:'cur',label:'Monedă',type:'select',opts:[['RON','lei'],['USD','dolari']]},
+    fields:[{k:'name',label:'Pentru ce strâng',type:'text',req:true},{k:'target',label:'Cât îmi trebuie',type:'num'},{k:'cur',label:'Monedă',type:'select',opts:CUR_OPTS},
       {k:'saved',label:'Cât am strâns',type:'num'},{k:'due',label:'Până când',type:'date'},{k:'icon',label:'Iconiță',type:'icon'},{k:'hue',label:'Culoare',type:'hue'},{k:'note',label:'Notă',type:'text'}],
     onSave:async v=>{v.saved=v.saved||0;const d={...(g.id?strip(g):{}),...v};const ok=g.id?await put('goals',g.id,d):await add('goals',d);if(ok){SFX.tick();toast(g.id?'Salvat.':'Obiectiv nou. Hai că se poate!','target')}return ok},
     onDelete:g.id?()=>remove('goals',g.id,g.name):null})}
-function openFund(g){
-  openForm({title:'Pun bani: '+g.name,fields:[{k:'amt',label:'Cât pun ('+(g.cur==='USD'?'dolari':'lei')+')',type:'num',req:true,hint:'Scrie cu minus ca să scoți bani.'}],ok:'Adaugă',
+function openFund(g,pre){
+  openForm({title:'Pun bani: '+g.name,data:pre?{amt:r2(pre)}:{},fields:[{k:'amt',label:'Cât pun ('+(CUR_NAME[g.cur]||'lei')+')',type:'num',req:true,hint:'Scrie cu minus ca să scoți bani.'}],ok:'Adaugă',
     onSave:async v=>{const before=+g.saved||0,after=r2(before+v.amt);const ok=await upd('goals',g.id,{saved:after});if(!ok)return false;
+      const lei=r2(toLei(v.amt,g.cur));add('saves',{date:today(),amt:v.amt,cur:g.cur||'RON',lei,goal:g.id,ts:Date.now()});const fb=$('[data-act="goal-fund"][data-id="'+g.id+'"]');if(lei>=10&&fb&&fb.offsetParent)setTimeout(()=>floatText(fb,'+'+Math.floor(lei/10)+' XP','xp'),80);
       const t=+g.target||0;if(t&&before<t&&after>=t){SFX.done();confetti();buzz([20,60,20,60,40]);toast('Obiectiv atins: '+g.name+'!','trophy',null,'celebrate')}else{SFX.coin();toast(v.amt>0?'Pus deoparte: '+money(v.amt,g.cur,false)+'. Banii tăi cresc.':'Scos: '+money(-v.amt,g.cur,false),'piggy-bank',null,v.amt>0?'savings':null)}return true}})}
-function openProj(p={}){
-  openForm({title:p.id?p.name:'Proiect nou',data:{status:'Activ',icon:'rocket',hue:'blue',...p},
-    fields:[{k:'name',label:'Nume',type:'text',req:true},{k:'status',label:'Stare',type:'select',opts:STAT},{k:'next',label:'Următorul pas',type:'text'},{k:'due',label:'Termen',type:'date'},{k:'icon',label:'Iconiță',type:'icon'},{k:'hue',label:'Culoare',type:'hue'}],
-    onSave:async v=>{const d={...(p.id?strip(p):{}),...v};const ok=p.id?await put('projects',p.id,d):await add('projects',d);if(ok){SFX.tick();toast(p.id?'Salvat.':'Proiect adăugat.','folder-kanban')}return ok},
-    onDelete:p.id?()=>remove('projects',p.id,p.name):null})}
+const PKINDS=['Joc Roblox','Joc Unity','Vânzări / resell','Comenzi','Altceva'];
+const PKI={'Joc Roblox':['gamepad-2','red'],'Joc Unity':['box','blue'],'Vânzări / resell':['tag','pink'],'Comenzi':['briefcase','green'],'Altceva':['rocket','violet']};
+const isSale=p=>p.kind==='Vânzări / resell';
+const projIn=(id,ym)=>S.tx.filter(t=>t.proj===id&&t.kind==='in'&&(!ym||(t.date||'').slice(0,7)===ym)).reduce((s,t)=>s+txLei(t),0);
+function readForm(){const o={};for(const f of dlgFields){const el=$('#f-'+f.k);if(!el)continue;if(f.type==='check'){o[f.k]=el.checked;continue}const v=el.value.trim();if(f.type==='num'){const n=num(v);o[f.k]=Number.isFinite(n)?n:null}else o[f.k]=v}return o}
+function openProj(p={}){const sale=isSale(p);
+  openForm({title:p.id?p.name:(p.kind?p.kind+': proiect nou':'Proiect nou'),data:{status:'Activ',icon:'rocket',hue:'blue',kind:'Altceva',...p},
+    fields:[{k:'name',label:'Nume',type:'text',req:true,ph:sale?'de exemplu: Bilete Beach Please':'de exemplu: jocul meu de Roblox'},{k:'kind',label:'Ce fel de proiect',type:'select',opts:PKINDS},{k:'status',label:'Stare',type:'select',opts:STAT},
+      ...(sale?[{k:'qty',label:'Câte bucăți ai de vândut',type:'num'},{k:'sold',label:'Câte ai vândut',type:'num'},{k:'cost',label:'Cât te-a costat una (lei)',type:'num',hint:'Opțional. Din el îți calculez profitul.'},{k:'price',label:'Cu cât vrei să vinzi una (lei)',type:'num'}]:[]),
+      {k:'next',label:'Următorul pas',type:'text'},{k:'due',label:'Termen',type:'date'},{k:'icon',label:'Iconiță',type:'icon'},{k:'hue',label:'Culoare',type:'hue'},{k:'note',label:'Notă',type:'text'}],
+    onSave:async v=>{if(isSale(v)){v.qty=v.qty!=null?Math.max(0,Math.round(v.qty)):null;v.sold=Math.max(0,Math.round(v.sold||0));if(v.qty!=null&&v.sold>v.qty){toast('Ai vândut mai multe decât ai avut?','tag');return false}}
+      const d={...(p.id?strip(p):{}),...v};const ok=p.id?await put('projects',p.id,d):await add('projects',d);if(ok){SFX.tick();toast(p.id?'Salvat.':'Proiect adăugat.','folder-kanban')}return ok},
+    onDelete:p.id?()=>remove('projects',p.id,p.name):null});
+  const k=$('#f-kind');if(k)k.onchange=()=>{const cur=readForm(),nk=k.value;const look=!p.id&&PKI[nk]?{icon:PKI[nk][0],hue:PKI[nk][1]}:{};openProj({...p,...cur,...look,kind:nk})}}
 function openTask(t={}){
   openForm({title:t.id?'Sarcină':'Sarcină nouă',data:t,fields:[{k:'text',label:'Ce am de făcut',type:'text',req:true},{k:'due',label:'Până când',type:'date'}],
     onSave:async v=>{const d={done:false,ts:Date.now(),...(t.id?strip(t):{}),...v};const ok=t.id?await put('tasks',t.id,d):await add('tasks',d);if(ok)SFX.tick();return ok},
@@ -1006,8 +1218,9 @@ function openTask(t={}){
 function openHabit(h={}){
   openForm({title:h.id?'Obicei':'Obicei nou',data:{order:S.habits.length+1,icon:'flame',hue:'orange',...h},
     fields:[{k:'name',label:'Obiceiul',type:'text',req:true,ph:'de exemplu: citesc 10 pagini'},{k:'icon',label:'Iconiță',type:'icon'},{k:'hue',label:'Culoare',type:'hue'},
+      {k:'time',label:'Amintește-mi la',type:'time',hint:'Opțional, de exemplu 20:00. Primești notificare și apare în programul zilei.'},
       {k:'autoFocus',label:'Se bifează singur după atâtea minute de focus',type:'num',hint:'Opțional. De exemplu 60.'},{k:'order',label:'Ordine',type:'num'}],
-    onSave:async v=>{const d={...(h.id?strip(h):{}),...v};const ok=h.id?await put('habits',h.id,d):await add('habits',d);if(ok){SFX.tick();toast(h.id?'Salvat.':'Obicei nou. Prima bifă e cea mai grea.','flame')}return ok},
+    onSave:async v=>{if(v.time&&!/^\d{2}:\d{2}$/.test(v.time)){toast('Scrie ora așa: 20:00','alarm-clock');return false}const d={...(h.id?strip(h):{}),...v};const ok=h.id?await put('habits',h.id,d):await add('habits',d);if(ok){SFX.tick();toast(h.id?'Salvat.':'Obicei nou. Prima bifă e cea mai grea.','flame')}return ok},
     onDelete:h.id?()=>remove('habits',h.id,h.name):null})}
 function openBudget(c){const b=budgets();
   openForm({title:'Buget: '+c,data:{lim:b[c]},fields:[{k:'lim',label:'Maxim pe lună (lei)',type:'num',hint:'Lasă gol ca să scoți bugetul.'}],
@@ -1026,15 +1239,19 @@ async function toggleHabit(hid,ymd,el){const ym=ymd.slice(0,7),day=+ymd.slice(8)
   if(!ok||!adding){if(ok)SFX.soft();return}
   SFX.tick();buzz(10);burst(el,hue((find('habits',hid)||{}).hue||'orange'));
   const h=find('habits',hid),s=streak(hid),td=ymd===today();
+  floatText(el,'+10 XP','xp');
   if(td&&isSport(h))toast(s>=2?`${s} zile de mișcare la rând. Sharky e mândru de tine!`:dpick(['Mișcare bifată. Corp puternic, minte limpede.','Sport făcut. Așa se ține ritmul.','Bravo! Rechinii nu stau niciodată pe loc.']),'dumbbell',null,'sport');
   else if(s>=3&&td)toast(`Serie de ${s} zile. Nu o rupe!`,'flame');
   celebrateIfPerfect(before)}
 async function toggleTask(id,el){const t=find('tasks',id);if(!t)return;const before=todayDone();
   const ok=await upd('tasks',id,{done:!t.done,doneAt:t.done?null:Date.now()});if(!ok)return;
-  if(!t.done){SFX.tick();buzz(10);burst(el,'#4fa3ff');celebrateIfPerfect(before)}else SFX.soft()}
+  if(!t.done){SFX.tick();buzz(10);burst(el,'#4fa3ff');floatText(el,'+10 XP','xp');celebrateIfPerfect(before)}else SFX.soft()}
 async function setMood(m,el){const td=today();const d=jdoc(td);const ok=d?await upd('journal',td,{mood:m}):await put('journal',td,{mood:m});if(ok){SFX.tick();burst(el,hue(MOODS[m-1][1]))}}
+const nowHM=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const byTime=()=>habits().map((h,i)=>({h,i})).sort((a,b)=>(a.h.time&&b.h.time?(a.h.time<b.h.time?-1:a.h.time>b.h.time?1:0):a.h.time?-1:b.h.time?1:0)||a.i-b.i).map(x=>x.h);
+const timeTag=(h,dn)=>h.time?`<span class="tag${!dn&&nowHM()>h.time?' soon':''}">${ic('alarm-clock')}${esc(h.time)}</span>`:'';
 function todayRows(){const td=today();const rows=[];
-  for(const h of habits()){const dn=isDone(h.id,td);rows.push({done:dn,html:`<button type="button" class="chk${dn?' on':''}" data-act="habit-toggle" data-id="${esc(h.id)}" data-d="${td}" aria-pressed="${dn}" aria-label="Bifează: ${esc(h.name)}">${ic('check')}</button>${tile(h.icon||'flame',h.hue||'orange','t-s')}<span class="grow${dn?' done-t':''}">${esc(h.name)}</span>${streakHtml(h.id)}`})}
+  for(const h of byTime()){const dn=isDone(h.id,td);rows.push({done:dn,html:`<button type="button" class="chk${dn?' on':''}" data-act="habit-toggle" data-id="${esc(h.id)}" data-d="${td}" aria-pressed="${dn}" aria-label="Bifează: ${esc(h.name)}">${ic('check')}</button>${tile(h.icon||'flame',h.hue||'orange','t-s')}<span class="grow${dn?' done-t':''}">${esc(h.name)}</span>${timeTag(h,dn)}${streakHtml(h.id)}`})}
   const tasks=S.tasks.filter(t=>!t.done||(t.doneAt&&ymdOf(new Date(t.doneAt))===td)).sort((a,b)=>(a.done-b.done)||((a.due||'9')<(b.due||'9')?-1:1));
   for(const t of tasks){const late=!t.done&&t.due&&t.due<td;rows.push({done:!!t.done,html:`<button type="button" class="chk${t.done?' on':''}" data-act="task-toggle" data-id="${esc(t.id)}" aria-pressed="${!!t.done}" aria-label="Gata: ${esc(t.text)}">${ic('check')}</button>${tile('list-checks','blue','t-s')}<span class="grow tap${t.done?' done-t':''}" data-act="task-edit" data-id="${esc(t.id)}">${esc(t.text)}${t.due?` <span class="tag${late?' late':''}">${late?'restant · ':''}${dShort(t.due)}</span>`:''}</span>`})}
   const noted=S.tx.some(t=>t.date===td);rows.push({done:noted,html:`<button type="button" class="chk${noted?' on':''}" data-act="qa" aria-label="Notează banii">${ic('check')}</button>${tile('wallet','green','t-s')}<span class="grow${noted?' done-t':''}">Notez banii de azi</span>`});
@@ -1065,8 +1282,8 @@ function drawLine(box,pts,{axes=true}={}){
     tip.hidden=false;tip.textContent=dShort(pts[i].d)+' · '+money(pts[i].v,'RON',false);tip.style.left=Math.min(Math.max(px/W*r.width,60),r.width-60)+'px'};
   box.onpointermove=move;box.onpointerdown=move;box.onpointerleave=()=>{tip.hidden=true;cur.setAttribute('opacity','0');cd.setAttribute('opacity','0')}}
 function chgHtml(el,pts){if(!el||!pts.length)return;const d=pts[pts.length-1].v-pts[0].v;el.className='chg '+(d>=0?'up':'down');el.innerHTML=ic(d>=0?'trending-up':'trending-down')+' '+(d>=0?'+':'−')+esc(lei0(Math.abs(d)))}
-const chartRO=new ResizeObserver(()=>{if(V.view==='bani')drawLine($('#b-chart'),series(V.range));if(V.view==='azi')drawLine($('#a-spark'),series(30),{axes:false})});
-chartRO.observe($('#b-chart'));chartRO.observe($('#a-spark'));
+const chartRO=new ResizeObserver(()=>{if(V.view==='economii'){const[A,B]=ecoSeries();drawDual($('#e-chart'),A,B)}if(V.view==='bani')drawLine($('#b-chart'),series(V.range));if(V.view==='azi')drawLine($('#a-spark'),series(30),{axes:false})});
+chartRO.observe($('#b-chart'));chartRO.observe($('#e-chart'));chartRO.observe($('#a-spark'));
 
 /* ================= render ================= */
 function setRing(el,p){const c=el&&el.querySelector('.rp');if(c)c.setAttribute('stroke-dashoffset',String(100-Math.max(0,Math.min(1,p))*100))}
@@ -1081,7 +1298,9 @@ function rRates(){const el=$('#p-rates');const rs=S.recurring.filter(r=>r.kind!=
   const debt=rs.reduce((s,r)=>s+(recLeft(r)||0)*toLei(+r.amount||0,r.cur),0);
   el.innerHTML=`<h2>${ic('credit-card')}Rate și plăți cu sfârșit</h2><p class="sub">Mai ai de dat în total</p><p class="num" style="font-size:30px;margin:2px 0 14px">${esc(lei0(debt))}</p><div class="rates">${rs.map(r=>{const l=recLeft(r),t=recTotal(r),dn=t!=null?Math.max(0,Math.min(t,t-l)):null;
     return`<div class="rate"><div class="top"><b>${esc(r.name)}</b><span class="sub">${l===0?'gata, ai terminat!':l===1?'ultima plată':'mai ai '+l+(r.period==='Anual'?' ani':' plăți')}</span></div>
-    ${t?`<span class="sbar"><i style="width:${(dn/t*100).toFixed(1)}%"></i></span><div class="sub" style="margin-top:4px">${dn} din ${t} plătite · ultima în ${esc(ymLabel(r.end.slice(0,7)))}</div>`:`<div class="sub">Ultima în ${esc(ymLabel(r.end.slice(0,7)))}${l?' · '+esc(lei0(l*toLei(+r.amount||0,r.cur)))+' rămași':''}</div>`}</div>`}).join('')}</div>`}
+    ${t?`<span class="sbar"><i style="width:${(dn/t*100).toFixed(1)}%"></i></span><div class="sub" style="margin-top:4px">${dn} din ${t} plătite · ultima în ${esc(ymLabel(r.end.slice(0,7)))}</div>`:`<div class="sub">Ultima în ${esc(ymLabel(r.end.slice(0,7)))}${l?' · '+esc(lei0(l*toLei(+r.amount||0,r.cur)))+' rămași':''}</div>`}${owedHtml(r,l)}</div>`}).join('')}</div>`}
+function owedHtml(r,l){if(!(+r.owed>0))return'';const o=toLei(+r.owed,r.cur),inR=(l||0)*toLei(+r.amount||0,r.cur);
+  return`<div class="sub" style="margin-top:4px">Banca: ${esc(lei0(o))} datorați${r.owedAt?' la '+esc(dShort(r.owedAt).replace(/\.$/,'')):''}.${inR>o+1?` Rată cu rată dai ${esc(lei0(inR))}, cu ${esc(lei0(inR-o))} mai mult.`:''}</div>`}
 
 // "Primii pași": what is still missing, from the real data.
 function setupSteps(){const outs=S.recurring.filter(r=>on(r)&&r.kind!=='in'),rates=S.recurring.filter(r=>r.type==='Rată'&&r.active!==false);
@@ -1114,9 +1333,10 @@ function rAzi(){
   countTo($('#a-total'),total(),lei0);
   $('#a-accts').innerHTML=accts().map(a=>`<span class="mini">${esc(a.name)}<b>${esc(money(bal(a),a.cur,false))}</b></span>`).join('')||'<button class="bs" data-act="acct-add">+ Adaugă un cont</button>';
   const pts=series(30);chgHtml($('#a-chg'),pts);drawLine($('#a-spark'),pts,{axes:false});
-  const ms=monthStats(curYm());countTo($('#a-spent'),ms.o,lei0);countTo($('#a-got'),ms.i,lei0);$('#a-verdict').textContent=verdict();
+  const ms=monthStats(curYm());countTo($('#a-spent'),ms.o,lei0);countTo($('#a-got'),ms.i,lei0);$('#a-verdict').textContent=verdict();rLvl();
+  const em=earnMonth(curYm()),eg=+S.settings.earnGoal||0;$('#a-earn').textContent=`Făcuți de tine luna asta: ${lei0(em)}`+(eg?` din ${lei0(eg)} (ținta ta)`:'');
   const up=upcoming().slice(0,4);
-  $('#a-up').innerHTML=up.length?up.map(({r,d})=>{const[i,h]=recIcon(r);return`<li>${tile(i,h,'t-s')}<div class="grow"><b>${esc(r.name)}</b><div class="sub">${d.paid?'<span class="tag ok">gata luna asta</span>':r.period==='Anual'?'plată anuală':d.date?(d.late?'<span class="tag late">restant</span> din '+dShort(d.date):'pe '+dShort(d.date)):'zi nesetată'}</div></div><span class="amt${r.kind==='in'?' in':''}">${r.kind==='in'?'+':''}${esc(money(+r.amount,r.cur,false))}</span>${d.paid?'':`<button class="bs" data-act="pay" data-id="${esc(r.id)}">${r.kind==='in'?'Primit':'Plătit'}</button>`}</li>`}).join(''):`<li>${emptyHtml('calendar-days','cyan','Nicio plată fixă încă.')}</li>`;
+  $('#a-up').innerHTML=up.length?up.map(({r,d})=>{const[i,h]=recIcon(r);return`<li>${tile(i,h,'t-s')}<div class="grow"><b>${esc(r.name)}</b><div class="sub">${d.paid?'<span class="tag ok">gata luna asta</span>':r.period==='Anual'?'plată anuală':d.date?(d.late?'<span class="tag late">restant</span> din '+dShort(d.until||d.date):d.until&&d.date<today()?'<span class="tag soon">de plătit</span> până pe '+dShort(d.until):'pe '+dShort(d.date)+(d.until?', poți până pe '+dShort(d.until):'')):'zi nesetată'}</div></div><span class="amt${r.kind==='in'?' in':''}">${r.kind==='in'?'+':''}${esc(money(+r.amount,r.cur,false))}</span>${d.paid?'':`<button class="bs" data-act="pay" data-id="${esc(r.id)}">${r.kind==='in'?'Primit':'Plătit'}</button>`}</li>`}).join(''):`<li>${emptyHtml('calendar-days','cyan','Nicio plată fixă încă.')}</li>`;
   $('#a-moods').innerHTML=moodsHtml();const j=jdoc(today());$('#a-moodtxt').textContent=j&&j.mood?'Notat. Mai scrie două rânduri în Jurnal, dacă vrei.':'Un clic. Te ajută să vezi ce zile îți merg bine.';
   updMako();rTimer()}
 let mkSeen='';
@@ -1137,7 +1357,7 @@ let txRows=[];
 function rBani(){
   $$('#b-range button').forEach(b=>b.classList.toggle('on',+b.dataset.r===V.range));
   const pts=series(V.range);countTo($('#b-total'),total(),lei0);chgHtml($('#b-chg'),pts);drawLine($('#b-chart'),pts);
-  $('#b-accs').innerHTML=accts().map(a=>`<button class="acc" data-act="acct-edit" data-id="${esc(a.id)}"><span style="display:flex;justify-content:space-between;align-items:center">${tile(a.cur==='USD'?'badge-dollar-sign':/cash/i.test(a.name)?'banknote':'landmark',a.cur==='USD'?'pink':/revolut/i.test(a.name)?'violet':'green','t-s')}<span class="sub">${a.cur==='USD'?'dolari':'lei'}</span></span><span><span class="sub">${esc(a.name)}</span><br><span class="num">${esc(money(bal(a),a.cur))}</span>${a.cur==='USD'?`<br><span class="sub">≈ ${esc(lei0(toLei(bal(a),'USD')))}</span>`:''}</span></button>`).join('')+`<button class="acc add" data-act="acct-add">${ic('plus')}<span>Cont nou</span></button>`;
+  $('#b-accs').innerHTML=accts().map(a=>`<button class="acc" data-act="acct-edit" data-id="${esc(a.id)}"><span style="display:flex;justify-content:space-between;align-items:center">${tile(a.cur==='USD'?'badge-dollar-sign':a.cur==='EUR'?'euro':/cash/i.test(a.name)?'banknote':'landmark',a.cur==='USD'?'pink':a.cur==='EUR'?'blue':/revolut/i.test(a.name)?'violet':'green','t-s')}<span class="sub">${CUR_NAME[a.cur]||'lei'}</span></span><span><span class="sub">${esc(a.name)}</span><br><span class="num">${esc(money(bal(a),a.cur))}</span>${a.cur&&a.cur!=='RON'?`<br><span class="sub">≈ ${esc(lei0(toLei(bal(a),a.cur)))}</span>`:''}</span></button>`).join('')+`<button class="acc add" data-act="acct-add">${ic('plus')}<span>Cont nou</span></button>`;
   $('#b-month').textContent=ymLabel(V.ym);
   const ms=monthStats(V.ym);countTo($('#b-in'),ms.i,lei0);countTo($('#b-out'),ms.o,lei0);countTo($('#b-left'),ms.i-ms.o,lei0);
   const b=budgets();const cats=new Set([...Object.keys(ms.cats),...Object.keys(b)]);
@@ -1160,7 +1380,7 @@ function rPlati(){
   const gain=(fi2-fo2)-(fi-fo);$('#p-netsub').textContent=V.sim.size?(gain>=0?`+${lei0(gain)} pe lună dacă renunți`:''):'';
   const list=[...S.recurring].sort((a,b)=>(on(b)-on(a))||((a.kind==='in')-(b.kind==='in'))||monthly(b)-monthly(a));
   $('#p-list').innerHTML=list.length?list.map(r=>{const d=due(r);const a=acct(r.acct);const[i,h]=recIcon(r);
-    return`<li class="tap" data-act="rec-edit" data-id="${esc(r.id)}" style="${on(r)?'':'opacity:.5'}">${tile(i,h)}<div class="grow"><b>${esc(r.name)}</b><div class="sub">${r.cur==='USD'?esc(money(+r.amount,'USD'))+' ≈ '+esc(lei0(monthly(r)))+' · ':''}${r.period==='Anual'?'anual · ':''}${r.day&&r.period!=='Anual'?'ziua '+esc(r.day):'zi nesetată'}${a?' · '+esc(a.name):''}${recDone(r)?' · terminată':on(r)?'':' · oprit'}</div>${(()=>{const l=recLeft(r);return l?`<div class="sub">${l===1?'ultima plată':'mai ai '+l+(r.period==='Anual'?' ani':' plăți')} · ${esc(lei0(l*toLei(+r.amount||0,r.cur)))}</div>`:''})()}${r.note?`<div class="sub">${esc(r.note)}</div>`:''}</div>
+    return`<li class="tap" data-act="rec-edit" data-id="${esc(r.id)}" style="${on(r)?'':'opacity:.5'}">${tile(i,h)}<div class="grow"><b>${esc(r.name)}</b><div class="sub">${r.cur&&r.cur!=='RON'?esc(money(+r.amount,r.cur))+' ≈ '+esc(lei0(monthly(r)))+' · ':''}${r.period==='Anual'?'anual · ':''}${r.day&&r.period!=='Anual'?'ziua '+esc(r.day)+(r.until?'–'+esc(r.until):''):'zi nesetată'}${a?' · '+esc(a.name):''}${recDone(r)?' · terminată':on(r)?'':' · oprit'}</div>${(()=>{const l=recLeft(r);return l?`<div class="sub">${l===1?'ultima plată':'mai ai '+l+(r.period==='Anual'?' ani':' plăți')} · ${esc(lei0(l*toLei(+r.amount||0,r.cur)))}</div>`:''})()}${r.note?`<div class="sub">${esc(r.note)}</div>`:''}</div>
     <div style="display:grid;gap:6px;justify-items:end"><span class="amt${r.kind==='in'?' in':''}">${r.kind==='in'?'+':''}${esc(money(+r.amount,r.cur,false))}</span>${on(r)?(d.paid?'<span class="tag ok">'+ic('check')+' gata</span>':`<button class="bs" data-act="pay" data-id="${esc(r.id)}">${r.kind==='in'?'Am primit':'Am plătit'}</button>`):''}</div></li>`}).join(''):`<li>${emptyHtml('calendar-days','cyan','Adaugă abonamentele, ratele și banii care îți intră lunar.')}</li>`;
   rRates();
   const now=new Date(),y=now.getFullYear(),m=now.getMonth(),dim=new Date(y,m+1,0).getDate(),lead=(new Date(y,m,1).getDay()+6)%7,td=now.getDate();
@@ -1177,14 +1397,23 @@ function rGoals(){
     return`<div class="card goal"><div class="top">${tile(g.icon||'target',g.hue||'yellow')}<h3 class="grow">${esc(g.name)}</h3><button class="icb" data-act="goal-edit" data-id="${esc(g.id)}" aria-label="Editează">${ic('pencil')}</button></div>
     <div class="gbody">${ringSvg(p)}<div><p class="mid">${esc(money(s,g.cur,false))}</p><p class="sub">${t?'din '+esc(money(t,g.cur,false))+' · '+Math.round(p*100)+'%':'ținta nu e setată'}</p>${t&&s>=t?'<span class="tag ok">'+ic('trophy')+' atins</span>':''}</div></div>
     ${need?`<p class="sub">${esc(need)}</p>`:''}${g.note?`<p class="sub">${esc(g.note)}</p>`:''}<button class="pri" data-act="goal-fund" data-id="${esc(g.id)}">${ic('piggy-bank')}Pun bani</button></div>`}).join(''):`<div class="card">${emptyPg('obiective','Niciun obiectiv. Pentru ce strângi bani?','<button class="pri" data-act="goal-add">'+ic('plus')+'Primul obiectiv</button>')}</div>`}
-function rProj(){
+function projExtra(p){const inc=projIn(p.id);
+  if(isSale(p)){const q=+p.qty||0,s=+p.sold||0,c=+p.cost||0,pr=+p.price||0;
+    return`<div class="sold"><div style="display:flex;justify-content:space-between;gap:8px"><span class="sub">Vândute</span><b>${s} din ${q||'?'}</b></div><span class="sbar" style="margin-top:0"><i style="width:${q?Math.min(100,s/q*100).toFixed(1):0}%"></i></span>
+      <div class="money">${inc?`<span class="tag ok">încasat ${esc(lei0(inc))}</span>`:''}${c&&s?`<span class="tag">profit ${esc(lei0(inc-c*s))}</span>`:''}${pr&&q>s?`<span class="tag">mai iei ${esc(lei0((q-s)*pr))}</span>`:''}${!pr&&q>s?'<span class="tag">pune prețul (creion)</span>':''}${q&&s>=q?'<span class="tag ok">'+ic('party-popper')+' vândut tot</span>':''}</div></div>`}
+  return inc?`<div class="money"><span class="tag ok">${ic('coins')} a adus ${esc(lei0(inc))}</span></div>`:''}
+function rProjStats(){const el=$('#k-stats');if(!el)return;const tot=S.projects.reduce((s,p)=>s+projIn(p.id),0),mo=S.projects.reduce((s,p)=>s+projIn(p.id,curYm()),0);
+  const stock=S.projects.filter(isSale).reduce((s,p)=>s+Math.max(0,(+p.qty||0)-(+p.sold||0))*(+p.price||0),0),act=S.projects.filter(p=>(p.status||'Activ')==='Activ').length;
+  el.innerHTML=`<div class="stat"><p class="lbl">Bani din proiecte</p><p class="num">${esc(lei0(tot))}</p><p class="sub">luna asta ${esc(lei0(mo))}</p></div><div class="stat"><p class="lbl">De încasat din ce vinzi</p><p class="num">${esc(lei0(stock))}</p><p class="sub">${stock?'dacă vinzi tot la prețul pus':'pune prețul la vânzări'}</p></div><div class="stat hero2"><p class="lbl">Proiecte active</p><p class="num">${act}</p><p class="sub">${act>3?'Multe deodată. Termină unul întâi.':'Concentrează-te pe cel care aduce bani.'}</p></div>`}
+function rProj(){rProjStats();
   if(!S.projects.length){$('#k-board').innerHTML=`<div class="card" style="grid-column:1/-1">${emptyPg('proiecte','Niciun proiect încă. La ce lucrezi acum?','<button class="pri" data-act="proj-add">'+ic('plus')+'Primul proiect</button>')}</div>`;return}
   $('#k-board').innerHTML=STAT.map((st,si)=>{const[i,h]=STATI[st];const list=S.projects.filter(p=>(p.status||'Activ')===st).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1);
-    return`<div class="kcol"><h3>${tile(i,h,'t-s')}${esc(st)} <span class="sub">${list.length}</span></h3>${list.map(p=>`<div class="pc"><div class="top">${tile(p.icon||'rocket',p.hue||'blue','t-s')}<b class="grow">${esc(p.name)}</b></div>${p.next?`<p class="sub">${ic('arrow-right')} ${esc(p.next)}</p>`:''}${p.due?`<span class="tag">${ic('calendar')} până pe ${esc(dShort(p.due))}</span>`:''}
-      <div class="acts">${si>0?`<button class="icb" data-act="proj-move" data-id="${esc(p.id)}" data-dir="-1" aria-label="Mută înapoi">${ic('chevron-left')}</button>`:''}<button class="icb" data-act="proj-edit" data-id="${esc(p.id)}" aria-label="Editează">${ic('pencil')}</button>${si<2?`<button class="icb" data-act="proj-move" data-id="${esc(p.id)}" data-dir="1" aria-label="Mută mai departe">${ic('chevron-right')}</button>`:''}</div></div>`).join('')||'<p class="sub" style="padding:4px">Nimic aici.</p>'}</div>`}).join('')}
+    return`<div class="kcol"><h3>${tile(i,h,'t-s')}${esc(st)} <span class="sub">${list.length}</span></h3>${list.map(p=>`<div class="pc"><div class="top">${tile(p.icon||'rocket',p.hue||'blue','t-s')}<b class="grow">${esc(p.name)}</b>${p.kind&&p.kind!=='Altceva'?`<span class="tag">${esc(p.kind==='Vânzări / resell'?'Vânzare':p.kind)}</span>`:''}</div>${projExtra(p)}${p.next?`<p class="sub">${ic('arrow-right')} ${esc(p.next)}</p>`:''}${p.due?`<span class="tag">${ic('calendar')} până pe ${esc(dShort(p.due))}</span>`:''}
+      <div class="acts">${isSale(p)&&(!p.qty||(+p.sold||0)<+p.qty)?`<button class="bs pri" data-act="proj-sell" data-id="${esc(p.id)}">${ic('tag')}Am vândut 1</button>`:isSale(p)?'':`<button class="bs" data-act="proj-money" data-id="${esc(p.id)}">${ic('coins')}Am primit bani</button>`}${si>0?`<button class="icb" data-act="proj-move" data-id="${esc(p.id)}" data-dir="-1" aria-label="Mută înapoi">${ic('chevron-left')}</button>`:''}<button class="icb" data-act="proj-edit" data-id="${esc(p.id)}" aria-label="Editează">${ic('pencil')}</button>${si<2?`<button class="icb" data-act="proj-move" data-id="${esc(p.id)}" data-dir="1" aria-label="Mută mai departe">${ic('chevron-right')}</button>`:''}</div></div>`).join('')||'<p class="sub" style="padding:4px">Nimic aici.</p>'}</div>`}).join('')}
 function rHabits(){
   const td=today();
-  $('#o-today').innerHTML=S.habits.length?habits().map(h=>{const dn=isDone(h.id,td);return`<li><button type="button" class="chk${dn?' on':''}" data-act="habit-toggle" data-id="${esc(h.id)}" data-d="${td}" aria-pressed="${dn}" aria-label="Bifează: ${esc(h.name)}">${ic('check')}</button>${tile(h.icon||'flame',h.hue||'orange','t-s')}<span class="grow tap${dn?' done-t':''}" data-act="habit-edit" data-id="${esc(h.id)}">${esc(h.name)}${h.autoFocus?` <span class="sub">· singur după ${esc(h.autoFocus)} min de focus</span>`:''}</span>${streakHtml(h.id)}</li>`}).join(''):`<li>${emptyPg('obiceiuri','Niciun obicei încă. Ce vrei să faci în fiecare zi?','<button class="pri" data-act="habit-add">'+ic('plus')+'Primul obicei</button>')}</li>`;
+  $('#o-today').innerHTML=S.habits.length?habits().map(h=>{const dn=isDone(h.id,td);return`<li><button type="button" class="chk${dn?' on':''}" data-act="habit-toggle" data-id="${esc(h.id)}" data-d="${td}" aria-pressed="${dn}" aria-label="Bifează: ${esc(h.name)}">${ic('check')}</button>${tile(h.icon||'flame',h.hue||'orange','t-s')}<span class="grow tap${dn?' done-t':''}" data-act="habit-edit" data-id="${esc(h.id)}">${esc(h.name)}${h.autoFocus?` <span class="sub">· singur după ${esc(h.autoFocus)} min de focus</span>`:''}</span>${timeTag(h,dn)}${streakHtml(h.id)}</li>`}).join(''):`<li>${emptyPg('obiceiuri','Niciun obicei încă. Ce vrei să faci în fiecare zi?','<button class="pri" data-act="habit-add">'+ic('plus')+'Primul obicei</button>')}</li>`;
+  rRem();
   $('#o-month').textContent=ymLabel(V.hym);
   const y=+V.hym.slice(0,4),m=+V.hym.slice(5)-1,dim=new Date(y,m+1,0).getDate();const days=Array.from({length:dim},(_,i)=>V.hym+'-'+pad(i+1));
   if(!S.habits.length){$('#o-grid').innerHTML='';return}
@@ -1221,7 +1450,7 @@ function rJournal(){const td=today();const j=jdoc(td)||{};$('#j-title').textCont
   for(const k of['good','block','next']){const el=$('#j-'+k);if(!jDirty&&document.activeElement!==el)el.value=j[k]||''}
   const past=S.journal.filter(x=>x.id<td).sort((a,b)=>a.id<b.id?1:-1).slice(0,30);
   $('#j-list').innerHTML=past.length?past.map(x=>{const m=MOODS[(x.mood||0)-1];return`<li class="tap" data-act="j-open" data-id="${esc(x.id)}">${m?tile(m[0],m[1],'t-s'):tile('notebook-pen','grey','t-s')}<div class="grow"><b>${esc(dLong(x.id))}</b><div class="sub">${esc((x.good||x.next||x.block||'').slice(0,90))}</div></div></li>`}).join(''):`<li>${emptyPg('jurnal','Aici apar zilele trecute. Scrie două rânduri în fiecare seară.')}</li>`}
-function rSetari(){const sn=$('#s-name');if(document.activeElement!==sn)sn.value=S.settings.name||'';$('#s-sound').checked=!!prefs.sound;$('#s-vib').checked=!!prefs.vib;$('#s-mako').checked=mkOn();const u=$('#s-usd');if(document.activeElement!==u)u.value=nf2.format(usd());$('#s-usdnote').textContent=S.settings.usdNote||'Folosit pentru tot ce e în dolari.'}
+function rSetari(){const sn=$('#s-name');if(document.activeElement!==sn)sn.value=S.settings.name||'';$('#s-sound').checked=!!prefs.sound;$('#s-vib').checked=!!prefs.vib;$('#s-mako').checked=mkOn();const u=$('#s-usd');if(document.activeElement!==u)u.value=nf2.format(usd());const ue=$('#s-eur');if(document.activeElement!==ue)ue.value=nf2.format(eur());$('#s-usdnote').textContent=S.settings.usdNote||'Folosit pentru tot ce e în dolari.'}
 function rAch(){const st=discStats(),sv=savedLei(),rows=todayRows(),dn=rows.filter(r=>r.done).length,got=id=>S.achievements.find(a=>a.id===id);const zile=k=>k+(k===1?' zi':' zile');
   countTo($('#r-streak'),st.cur,v=>zile(Math.round(v)));
   $('#r-best').textContent=st.best?`Cea mai lungă serie: ${zile(st.best)}.`+(st.cur&&!st.today?' Azi încă n-ai bifat nimic, nu o pierde.':''):'Bifează ceva azi ca să pornești prima serie.';
@@ -1246,9 +1475,9 @@ function showCele(){if(celeOpen||!celeQ.length)return;const b=celeQ.shift();cele
   const close=()=>{el.remove();celeOpen=false;SFX.tick();if(celeQ.length)setTimeout(showCele,400);else schedule()};
   el.querySelector('button').onclick=close;el.addEventListener('click',e=>{if(e.target===el)close()});
   setTimeout(()=>el.querySelector('button').focus({preventScroll:true}),60)}
-const R={azi:rAzi,bani:rBani,plati:rPlati,obiective:rGoals,proiecte:rProj,obiceiuri:rHabits,focus:rFocus,jurnal:rJournal,realizari:rAch,setari:rSetari};
+const R={azi:rAzi,bani:rBani,plati:rPlati,economii:rEco,obiective:rGoals,proiecte:rProj,obiceiuri:rHabits,focus:rFocus,jurnal:rJournal,realizari:rAch,setari:rSetari};
 function render(){try{(R[V.view]||rAzi)()}catch(e){console.error(e)}refreshIcons()}
-let raf=0;const schedule=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;render();checkAch()})};
+let raf=0;const schedule=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;render();checkAch();lvlCheck()})};
 
 /* ================= focus timer ================= */
 const TK='lockin-timer';
@@ -1280,7 +1509,7 @@ async function logFocus(m,proj){const td=today(),ym=td.slice(0,7);const before=t
   for(const h of S.habits)if(+h.autoFocus>0&&tot>=+h.autoFocus&&!isDone(h.id,td))await toggleHabit(h.id,td,null);
   celebrateIfPerfect(before)}
 async function finishT(){const m=T.total||T.mins,p=T.proj;T={state:'idle',mins:T.mins,proj:T.proj};saveT();rTimer();SFX.done();buzz([30,80,30]);confetti();
-  toast(`Gata! ${m} minute de focus. Ia o pauză scurtă.`,'party-popper',null,'focus');notify(`Gata! ${m} minute de focus în Lock In.`);await logFocus(m,p)}
+  toast(`Gata! ${m} minute de focus, +${m} XP. Ia o pauză scurtă.`,'party-popper',null,'focus');notify(`Gata! ${m} minute de focus în Lock In.`);await logFocus(m,p)}
 setInterval(()=>{if(T.state==='run'){if(Date.now()>=T.endAt)finishT();else if(V.view==='focus'||V.view==='azi'||!$('#fsc').hidden)rTimer()}},1000);
 async function askNotify(){try{if('Notification'in window&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}}
 async function notify(body){try{if(!('Notification'in window)||Notification.permission!=='granted')return;const o={body,icon:'lockin-192.png',badge:'lockin-192.png'};const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r&&r.showNotification)await r.showNotification('Lock In',o);else new Notification('Lock In',o)}catch(e){}}
@@ -1326,7 +1555,7 @@ $('#s-file').addEventListener('change',async e=>{const file=e.target.files&&e.ta
       SFX.done();confetti();toast(`Gata: ${n} tranzacții importate${other?`, ${other} în altă monedă sărite`:''}. Vezi graficul în Bani.`,'party-popper');return true}})});
 
 /* ================= events ================= */
-const VIEWS=['azi','bani','plati','obiective','proiecte','obiceiuri','focus','jurnal','realizari','setari'];
+const VIEWS=['azi','bani','plati','economii','obiective','proiecte','obiceiuri','focus','jurnal','realizari','setari'];
 function route(){const h=location.hash.slice(1);V.view=VIEWS.includes(h)?h:'azi';
   for(const x of VIEWS)document.getElementById('v-'+x).classList.toggle('on',x===V.view);
   $$('#snav a,#bnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+V.view));
@@ -1342,6 +1571,13 @@ const ACTS={
   'acct-add':()=>openAcct(),'acct-edit':(el,id)=>{const a=find('accounts',id);if(a)openAcct(a)},
   'goal-add':()=>openGoal(),'goal-edit':(el,id)=>{const g=find('goals',id);if(g)openGoal(g)},'goal-fund':(el,id)=>{const g=find('goals',id);if(g)openFund(g)},
   'proj-add':()=>openProj(),'proj-edit':(el,id)=>{const p=find('projects',id);if(p)openProj(p)},
+  'proj-new':el=>{const k=el.dataset.k;openProj({kind:k,icon:PKI[k][0],hue:PKI[k][1]})},
+  'proj-sell':(el,id)=>{const p=find('projects',id);if(p)openQA({kind:'in',cat:'Lucruri vândute',title:p.name,amount:+p.price||null,proj:p.id,sale:p.id})},
+  'proj-money':(el,id)=>{const p=find('projects',id);if(p)openQA({kind:'in',cat:p.kind==='Comenzi'?'Comenzi Roblox (build, design)':String(p.kind||'').startsWith('Joc')?'Vânzări jocuri':'Alte venituri',title:p.name,proj:p.id})},
+  'save-pct':async el=>{const v=+el.dataset.v;if(await saveSettings({savePct:v})){SFX.tick();toast('Regula ta: '+v+'% din fiecare ban primit.','piggy-bank')}},
+  'earn-goal':el=>openEarnGoal(+el.dataset.v||null),
+  'sim-go':(el,id)=>{V.sim.add(id);location.hash='#plati'},
+  'rem-on':()=>remToggle(),ics:()=>shareIcs(),
   'proj-move':async(el,id)=>{const p=find('projects',id);if(!p)return;const i=Math.max(0,Math.min(2,STAT.indexOf(p.status||'Activ')+(+el.dataset.dir)));const ok=await upd('projects',id,{status:STAT[i]});if(ok){if(STAT[i]==='Gata'){SFX.done();confetti();toast('Proiect gata: '+p.name+'!','trophy')}else SFX.tick()}},
   'task-add':()=>openTask(),'task-edit':(el,id)=>{const t=find('tasks',id);if(t)openTask(t)},'task-toggle':(el,id)=>toggleTask(id,el),
   'habit-add':()=>openHabit(),'habit-edit':(el,id)=>{const h=find('habits',id);if(h)openHabit(h)},'habit-toggle':(el,id)=>toggleHabit(id,el.dataset.d,el),
@@ -1362,13 +1598,15 @@ logout:async()=>{try{await LockCloud.signOut()}catch(e){}location.reload()},
 backup:()=>{const rows=LockCloud.dump();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'lock-in',v:1,at:new Date().toISOString(),docs:rows},null,1)],{type:'application/json'}));a.download='lock-in-copie-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Copia e salvată ('+rows.length+' lucruri).','download')},
 restore:()=>$('#s-bfile').click(),
   'name-save':async()=>{const v=$('#s-name').value.trim().replace(/\s+/g,' ').slice(0,30);if(!allLive()){toast('Așteaptă să se încarce datele.','loader');return}if(await saveSettings({name:v})){SFX.tick();toast(v?'Salut, '+v+'!':'Numele a fost scos.','hand')}},
-  'rate-save':async()=>{const v=num($('#s-usd').value);if(!(v>0)){toast('Scrie cursul, de exemplu 4,99.','pencil');return}if(await saveSettings({usd:v,usdNote:'Curs pus de tine pe '+dShort(today())+' '+today().slice(0,4)+'.'})){SFX.tick();toast('Curs salvat.','badge-dollar-sign')}}
+  'rate-save':async()=>{const v=num($('#s-usd').value),e2=num($('#s-eur').value);if(!(v>0)||!(e2>0)){toast('Scrie cursul, de exemplu 4,99.','pencil');return}if(await saveSettings({usd:v,eur:e2,usdNote:'Curs pus de tine pe '+dShort(today())+' '+today().slice(0,4)+'.'})){SFX.tick();toast('Curs salvat.','badge-dollar-sign')}}
 };
 document.addEventListener('click',e=>{audio();const el=e.target.closest('[data-act]');if(!el)return;const f=ACTS[el.dataset.act];if(!f)return;if(el.tagName==='BUTTON')e.preventDefault();f(el,el.dataset.id)});
 for(const d of $$('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
 $('#a-taskf').addEventListener('submit',async e=>{e.preventDefault();const v=$('#a-task').value.trim();if(!v)return;$('#a-task').value='';const ok=await add('tasks',{text:v,done:false,due:today(),ts:Date.now()});if(ok){SFX.tick();toast('Adăugat pe azi.','list-checks')}else $('#a-task').value=v});
 $('#b-q').addEventListener('input',e=>{V.q=e.target.value;rBani();refreshIcons()});
 $('#t-proj').addEventListener('change',e=>{T.proj=e.target.value;saveT()});
+$('#e-round').addEventListener('change',async e=>{const v=e.target.checked;if(await saveSettings({roundUp:v})){SFX.tick();toast(v?'Rotunjirea e pornită.':'Rotunjirea e oprită.','coins')}});
+$('#qa-newcat').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#qa-amt').value?$('#qa-ok').click():$('#qa-amt').focus()}});
 $('#s-sound').addEventListener('change',e=>{prefs.sound=e.target.checked;savePrefs();if(prefs.sound)SFX.coin()});
 $('#s-vib').addEventListener('change',e=>{prefs.vib=e.target.checked;savePrefs();buzz(20)});
 $('#s-mako').addEventListener('change',e=>{prefs.mako=e.target.checked;savePrefs();applyMako();if(prefs.mako){SFX.tick();toast('Sharky e înapoi. Hai la treabă!','check',null,'mako')}});
