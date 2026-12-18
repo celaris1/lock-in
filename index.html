@@ -81,8 +81,11 @@ main{padding:28px clamp(16px,3.5vw,44px) 64px;max-width:1240px;width:100%;margin
 .score{display:flex;align-items:center;gap:16px}
 .score b{display:block;font:700 32px "Space Grotesk",sans-serif;line-height:1}
 .score span{color:#a9bdb2;font-size:14px}
-.art{display:block;width:100%;height:100%;min-height:230px}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.art{min-height:0;height:auto;order:-1;max-height:240px}}
+.art{position:relative;display:block;width:100%;height:100%;min-height:260px;overflow:hidden;background:#0d1a15}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;transition:opacity .8s ease}
+.art img.fade{opacity:0}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d1a15 0,rgb(13 26 21/.55) 9%,transparent 26%);pointer-events:none}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.art{min-height:0;height:210px;order:-1}.art::after{background:linear-gradient(0deg,#0d1a15 0,rgb(13 26 21/.5) 14%,transparent 40%)}}
 .ring{width:80px;height:80px;flex:none}
 .ring .rb{fill:none;stroke:rgb(255 255 255/.12);stroke-width:11}
 .ring .rp{fill:none;stroke:#b8f5d0;stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
@@ -214,6 +217,15 @@ label,.fld{display:grid;gap:6px}
 .tmid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:6px}
 .tmid b{font:700 clamp(50px,9vw,66px) "Space Grotesk";line-height:1;font-variant-numeric:tabular-nums}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.quick{margin:0 0 14px}.quick button{background:var(--sf2)}
+.setup{margin:0 0 18px}.setup .stop{display:flex;align-items:center;justify-content:space-between;gap:10px}.setup .stop h2{margin:0}
+.sbar{display:block;height:8px;border-radius:99px;background:var(--sf2);overflow:hidden;margin-top:12px}.sbar i{display:block;height:100%;border-radius:inherit;background:var(--acc);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.setup ol{list-style:none;display:grid;gap:8px;margin:14px 0 0;padding:0;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.setup li button{width:100%;min-height:52px;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:16px;background:var(--sf2);border:1px solid var(--line);color:inherit;text-align:left;font:inherit;font-weight:600;cursor:pointer;transition:transform .15s}
+.setup li button:hover{transform:translateY(-1px)}.setup li.ok button{opacity:.5;font-weight:500}
+.setup .ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;flex:none}.setup .ck .ic{width:14px;height:14px}
+.setup li.ok .ck{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.rates{display:grid;gap:12px}.rate .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.rate .sbar{margin-top:8px}
 .chips button{min-height:42px;border-radius:99px;border:1px solid var(--line);background:var(--sf);padding:0 14px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}
 .chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chips button small{font-weight:500;opacity:.75}
@@ -268,7 +280,7 @@ dialog form,.dpad{display:grid;gap:14px;padding:22px;overflow:auto;max-height:90
 .float{position:fixed;z-index:70;pointer-events:none;font:700 22px "Space Grotesk";color:var(--in);text-shadow:0 2px 10px rgb(0 0 0/.3)}
 .dot{position:fixed;z-index:70;pointer-events:none;width:8px;height:8px;border-radius:50%}
 #fx{position:fixed;inset:0;z-index:80;pointer-events:none;width:100vw;height:100vh}
-/* ===== Mako, realizări, scena Focus, ilustrații ===== */
+/* ===== Sharky, realizări, scena Focus, ilustrații ===== */
 html.no-mako .mk{display:none!important}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -415,55 +427,10 @@ html.fs-on{overflow:hidden}
         <div><b id="a-score">0%</b><span id="a-scoresub">din ziua de azi</span></div>
       </div>
     </div>
-    <svg class="art" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Birou noaptea: calculatorul pornit, o lampă, o plantă și o pisică ce se uită la ecran">
-      <defs>
-        <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11271f"/><stop offset="1" stop-color="#0a1612"/></linearGradient>
-        <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14344b"/><stop offset="1" stop-color="#2b6170"/></linearGradient>
-        <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4ffe6"/><stop offset="1" stop-color="#86e3ad"/></linearGradient>
-        <radialGradient id="gg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b8f5d0" stop-opacity=".32"/><stop offset="1" stop-color="#b8f5d0" stop-opacity="0"/></radialGradient>
-        <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a20"/><stop offset="1" stop-color="#1e140d"/></linearGradient>
-        <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a" stop-opacity=".22"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></linearGradient>
-      </defs>
-      <rect width="480" height="300" fill="url(#gw)"/>
-      <rect x="298" y="24" width="154" height="132" rx="7" fill="#1f3c33"/>
-      <rect x="306" y="32" width="138" height="116" rx="3" fill="url(#gs)"/>
-      <g fill="#eafff2"><circle cx="328" cy="50" r="1.6"/><circle cx="350" cy="72" r="1.2"/><circle cx="366" cy="44" r="1.4"/><circle cx="432" cy="104" r="1.2"/><circle cx="340" cy="98" r="1"/><circle cx="388" cy="58" r="1"/></g>
-      <circle cx="410" cy="64" r="15" fill="#eafff2"/><circle cx="403" cy="59" r="14" fill="#18405a"/>
-      <path d="M306 148v-26h14v-10h12v16h10v-22h16v24h12v-12h14v16h12v-30h18v22h14v22z" fill="#0d2533"/>
-      <g fill="#f2c230" opacity=".8"><rect x="345" y="112" width="3" height="3"/><rect x="351" y="120" width="3" height="3"/><rect x="420" y="128" width="3" height="3"/><rect x="384" y="130" width="3" height="3"/></g>
-      <rect x="373" y="32" width="4" height="116" fill="#1f3c33"/><rect x="306" y="88" width="138" height="4" fill="#1f3c33"/>
-      <ellipse cx="236" cy="146" rx="160" ry="100" fill="url(#gg)"/>
-      <path d="M100 118 L36 214 L176 214 Z" fill="url(#gl)"/>
-      <rect x="0" y="212" width="480" height="88" fill="url(#gd)"/>
-      <rect x="0" y="212" width="480" height="4" fill="#6b4c38"/>
-      <ellipse cx="236" cy="216" rx="96" ry="6" fill="#b8f5d0" opacity=".12"/>
-      <rect x="223" y="186" width="26" height="24" fill="#18211d"/>
-      <path d="M198 213h76l-7-7h-62z" fill="#26322d"/>
-      <rect x="150" y="84" width="172" height="108" rx="10" fill="#0a110e"/>
-      <rect x="158" y="92" width="156" height="92" rx="5" fill="url(#gm)"/>
-      <text x="170" y="120" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="20" fill="#06140c">LOCK IN</text>
-      <rect x="170" y="131" width="130" height="8" rx="4" fill="#06140c" opacity=".16"/><rect x="170" y="131" width="88" height="8" rx="4" fill="#06140c"/>
-      <g fill="#06140c" opacity=".5"><rect x="170" y="150" width="40" height="24" rx="3"/><rect x="216" y="158" width="40" height="16" rx="3"/><rect x="262" y="144" width="38" height="30" rx="3"/></g>
-      <rect x="176" y="204" width="120" height="9" rx="3" fill="#1f2a26"/><rect x="180" y="206" width="112" height="2" rx="1" fill="#34443d"/>
-      <rect x="330" y="186" width="21" height="26" rx="3" fill="#e8ece9"/><rect x="330" y="186" width="7" height="26" rx="3" fill="#c9d1cc"/>
-      <path d="M351 192q10 0 10 8t-10 8" fill="none" stroke="#e8ece9" stroke-width="3"/>
-      <path d="M337 180q-4-6 0-12t0-12M345 182q-3-5 0-10t0-9" stroke="#e8ece9" stroke-opacity=".3" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M418 212l-4-26h34l-4 26z" fill="#c9643b"/><path d="M414 186h34v5h-34z" fill="#a84f2d"/>
-      <path d="M431 186C419 170 407 165 398 150c18 3 31 15 33 36z" fill="#3fbf73"/>
-      <path d="M431 186c4-21 14-35 31-41-4 20-16 32-31 41z" fill="#2fa862"/>
-      <path d="M431 186c-4-22 0-40 7-54 6 18 2 38-7 54z" fill="#5ad68c"/>
-      <ellipse cx="72" cy="212" rx="27" ry="5" fill="#141b18"/>
-      <path d="M72 210L60 152l34-38" stroke="#2c3934" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M84 98l34 12-18 22z" fill="#36463f"/><circle cx="104" cy="122" r="5" fill="#ffe2a3"/>
-      <ellipse cx="128" cy="213" rx="24" ry="3.5" fill="#000" opacity=".35"/>
-      <path d="M110 212c-6-26 2-46 16-52 14 6 22 26 16 52z" fill="#1b201e"/>
-      <circle cx="126" cy="151" r="14" fill="#1b201e"/>
-      <path d="M115 145l-1-17 11 11zM137 145l1-17-11 11z" fill="#1b201e"/>
-      <path d="M142 207c18 2 24-12 16-22" stroke="#1b201e" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <path d="M139 150c3 8 2 14-1 18M140 172c6 14 6 28 2 40" stroke="#b8f5d0" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>
-    </svg>
+    <div class="art" id="a-art" role="img" aria-label="Birou cu calculatorul pornit, o lampă, o plantă și o pisică la fereastră"><img id="a-artimg" src="img/hero-night.webp" alt="" width="1280" height="801" decoding="async"></div>
   </div>
-  <a class="mako mk" id="a-mako" href="#realizari" aria-label="Mako. Vezi realizările"><span class="mk-fig"><img id="a-mkimg" src="img/mako-mako.webp" alt="" width="96" height="96" decoding="async"></span><span class="mk-b"><b>MAKO</b><span id="a-mkmsg"></span></span><i data-lucide="chevron-right" class="ic"></i></a>
+  <a class="mako mk" id="a-mako" href="#realizari" aria-label="Sharky. Vezi realizările"><span class="mk-fig"><img id="a-mkimg" src="img/mako-mako.webp" alt="" width="96" height="96" decoding="async"></span><span class="mk-b"><b>SHARKY</b><span id="a-mkmsg"></span></span><i data-lucide="chevron-right" class="ic"></i></a>
+  <div class="card setup" id="a-setup" hidden></div>
   <div class="g2">
     <div class="card">
       <h2><i data-lucide="wallet" class="ic"></i>Bani</h2>
@@ -516,12 +483,14 @@ html.fs-on{overflow:hidden}
 
 <section class="view" id="v-plati">
   <div class="vh"><h1 class="vt">Plăți fixe</h1><button class="pri" data-act="rec-add"><i data-lucide="plus" class="ic"></i>Adaugă</button></div>
+  <div class="chips quick"><button data-act="rec-new" data-t="Abonament"><i data-lucide="repeat" class="ic"></i>Abonament</button><button data-act="rec-new" data-t="Rată"><i data-lucide="credit-card" class="ic"></i>Rată</button><button data-act="rec-new" data-t="Factură"><i data-lucide="receipt" class="ic"></i>Factură</button><button data-act="rec-new" data-t="Venit fix"><i data-lucide="hand-coins" class="ic"></i>Venit lunar</button></div>
   <div class="stats">
     <div class="stat"><p class="lbl">Intră pe lună</p><p class="num" id="p-in">0 lei</p></div>
     <div class="stat"><p class="lbl">Ies pe lună</p><p class="num" id="p-out">0 lei</p></div>
     <div class="stat hero2"><p class="lbl">Rămân pe lună</p><p class="num" id="p-net">0 lei</p><p class="sub" id="p-netsub"></p></div>
   </div>
-  <div class="card"><h2><i data-lucide="list" class="ic"></i>Toate</h2><ul class="list" id="p-list"></ul></div>
+  <div class="card mt" id="p-rates" hidden></div>
+  <div class="card mt"><h2><i data-lucide="list" class="ic"></i>Toate</h2><ul class="list" id="p-list"></ul></div>
   <div class="g2 mt">
     <div class="card"><h2><i data-lucide="calendar-days" class="ic"></i><span id="p-calm">Calendar</span></h2><div class="cal" id="p-cal"></div><p class="hint" id="p-nodays" style="margin-top:10px"></p></div>
     <div class="card"><h2><i data-lucide="flask-conical" class="ic"></i>Ce-ar fi dacă renunț?</h2><p class="sub" style="margin-bottom:12px">Apasă pe ce ai putea opri. Nu schimbă nimic, doar îți arată cât ai câștiga.</p><div class="simc" id="p-sim"></div></div>
@@ -609,12 +578,13 @@ html.fs-on{overflow:hidden}
       <h2><i data-lucide="hand" class="ic"></i>Cum te cheamă</h2>
       <div class="addrow" style="margin-top:0"><input id="s-name" placeholder="Prenumele tău" autocomplete="given-name" maxlength="30" aria-label="Prenumele tău"><button class="pri" data-act="name-save">Salvează</button></div>
       <p class="hint" style="margin-top:8px">Apare în salutul de pe pagina Azi, de exemplu „Bună seara, Ana”.</p>
+      <button class="ghost mt" data-act="setup-show"><i data-lucide="rocket" class="ic"></i>Arată din nou „Primii pași”</button>
     </div>
     <div class="card">
       <h2><i data-lucide="sparkles" class="ic"></i>Efecte</h2>
       <label class="setrow"><span><b>Sunete</b><br><span class="sub">Clic scurt la bife, monede la bani.</span></span><input type="checkbox" id="s-sound"></label>
       <label class="setrow"><span><b>Vibrații</b><br><span class="sub">Doar pe telefoanele care le au.</span></span><input type="checkbox" id="s-vib"></label>
-      <label class="setrow"><span><b>Mako</b><br><span class="sub">Rechinul care te încurajează pe Azi, în Focus și la realizări.</span></span><input type="checkbox" id="s-mako"></label>
+      <label class="setrow"><span><b>Sharky</b><br><span class="sub">Rechinul care te încurajează pe Azi, în Focus și la realizări.</span></span><input type="checkbox" id="s-mako"></label>
       <button class="ghost wide mt inst" hidden></button>
       <p class="hint mt" id="s-ios" hidden>Pe iPhone: în Safari apasă <b>Share</b>, apoi <b>Add to Home Screen</b>, cu <b>Open as Web App</b> pornit.</p>
     </div>
@@ -766,7 +736,7 @@ const prefs=(()=>{try{return JSON.parse(localStorage.getItem('lockin-prefs')||'{
 if(prefs.sound===undefined)prefs.sound=true;if(prefs.vib===undefined)prefs.vib=true;if(prefs.mako===undefined)prefs.mako=true;
 const savePrefs=()=>{try{localStorage.setItem('lockin-prefs',JSON.stringify(prefs))}catch(e){}};
 
-/* ================= Mako, realizări, fundaluri ================= */
+/* ================= Sharky, realizări, fundaluri ================= */
 const MK={mako:'img/mako-mako.webp',focus:'img/mako-focus.webp',savings:'img/mako-savings.webp',sport:'img/mako-sport.webp',rest:'img/mako-rest.webp',celebrate:'img/mako-celebrate.webp'};
 const mkOn=()=>prefs.mako!==false;
 const applyMako=()=>document.documentElement.classList.toggle('no-mako',!mkOn());
@@ -832,7 +802,15 @@ function series(days){const td=today();const net={};let first=td;for(const t of 
   const pts=[];for(let i=0;i<n;i++){const d=addDays(td,-i);pts.push({d,v});v-=net[d]||0}return pts.reverse()}
 const budgets=()=>S.settings.budgets||{};
 const monthly=r=>{const v=toLei(+r.amount||0,r.cur);return r.period==='Anual'?v/12:v};
-const on=r=>r.active!==false;
+const on=r=>r.active!==false&&!recDone(r);
+// Installments: with the month of the last payment set, count what is left.
+const ymNum=ym=>{const[y,m]=String(ym).slice(0,7).split('-').map(Number);return y*12+m-1};
+function recLeft(r){if(!r.end||!/^\d{4}-\d{2}/.test(r.end))return null;const ym=curYm();
+  const paid=r.period==='Anual'?String(r.lastPaid||'').slice(0,4)===ym.slice(0,4):r.lastPaid===ym;
+  if(r.period==='Anual'){const left=+r.end.slice(0,4)-(+ym.slice(0,4))+(paid?0:1);return Math.max(0,left)}
+  return Math.max(0,ymNum(r.end)-ymNum(ym)+(paid?0:1))}
+function recTotal(r){if(!r.end||!r.start)return null;const n=r.period==='Anual'?+r.end.slice(0,4)-(+r.start.slice(0,4))+1:ymNum(r.end)-ymNum(r.start)+1;return n>0?n:null}
+const recDone=r=>{const l=recLeft(r);return l===0};
 const fixedIn=(ex)=>S.recurring.filter(r=>on(r)&&r.kind==='in'&&!(ex&&ex.has(r.id))).reduce((s,r)=>s+monthly(r),0);
 const fixedOut=(ex)=>S.recurring.filter(r=>on(r)&&r.kind!=='in'&&!(ex&&ex.has(r.id))).reduce((s,r)=>s+monthly(r),0);
 const recIcon=r=>[r.icon||(r.kind==='in'?'hand-coins':r.type==='Rată'?'credit-card':'repeat'),r.hue||(r.kind==='in'?'green':r.type==='Rată'?'yellow':'cyan')];
@@ -967,13 +945,17 @@ function openPay(r){const a=acct(r.acct)||accts()[0];
 /* ================= edit forms ================= */
 const acctOpts=()=>accts().map(a=>[a.id,a.name+(a.cur==='USD'?' ($)':'')]);
 function openRec(r={}){const[i,h]=recIcon(r);
-  openForm({title:r.id?r.name:'Plată sau venit fix',data:{kind:'out',type:'Abonament',cur:'RON',period:'Lunar',active:true,acct:accts()[0]?.id,...r,icon:i,hue:h},
+  openForm({title:r.id?r.name:({Rată:'Rată nouă',Abonament:'Abonament nou',Factură:'Factură nouă','Venit fix':'Venit lunar nou'}[r.type]||'Plată sau venit fix'),data:{kind:'out',type:'Abonament',cur:'RON',period:'Lunar',active:true,acct:accts()[0]?.id,...r,icon:i,hue:h},
     fields:[{k:'name',label:'Nume',type:'text',req:true,ph:'de exemplu: Spotify'},{k:'kind',label:'Tip',type:'select',opts:[['out','Plătesc'],['in','Primesc']]},
       {k:'type',label:'Ce este',type:'select',opts:['Abonament','Rată','Factură','Venit fix','Altceva']},{k:'amount',label:'Sumă',type:'num',req:true},
       {k:'cur',label:'Monedă',type:'select',opts:[['RON','lei'],['USD','dolari']]},{k:'period',label:'Cât de des',type:'select',opts:['Lunar','Anual']},
       {k:'day',label:'În ce zi a lunii',type:'num',hint:'Opțional, 1–31. Așa apare în calendar și știi ce urmează.'},{k:'acct',label:'Din / în contul',type:'select',opts:acctOpts()},
+      {k:'start',label:'Prima plată',type:'date',hint:'Opțional, pentru rate. Cu prima și ultima plată îți arăt câte rate ai dat.'},
+      {k:'end',label:'Ultima plată',type:'date',hint:'Opțional, pentru rate și abonamente cu sfârșit. Îți arăt câte au rămas și cât mai ai de dat.'},
       {k:'icon',label:'Iconiță',type:'icon'},{k:'hue',label:'Culoare',type:'hue'},{k:'active',label:'Activ (intră în calcul)',type:'check'},{k:'note',label:'Notă',type:'text'}],
-    onSave:async v=>{if(v.day!=null){if(v.day<1||v.day>31){toast('Ziua e între 1 și 31.','calendar');return false}v.day=Math.round(v.day)}const d={...(r.id?strip(r):{}),...v};
+    onSave:async v=>{if(v.day!=null){if(v.day<1||v.day>31){toast('Ziua e între 1 și 31.','calendar');return false}v.day=Math.round(v.day)}
+      if(v.start&&v.end&&v.end<v.start){toast('Ultima plată e înainte de prima.','calendar');return false}
+      if(!v.day&&v.start&&v.period!=='Anual')v.day=+v.start.slice(8,10)||null;const d={...(r.id?strip(r):{}),...v};
       const ok=r.id?await put('recurring',r.id,d):await add('recurring',d);if(ok){SFX.tick();toast(r.id?'Salvat.':'Adăugat în plăți fixe.')}return ok},
     onDelete:r.id?()=>remove('recurring',r.id,r.name):null})}
 function openAcct(a={}){
@@ -1025,7 +1007,7 @@ async function toggleHabit(hid,ymd,el){const ym=ymd.slice(0,7),day=+ymd.slice(8)
   if(!ok||!adding){if(ok)SFX.soft();return}
   SFX.tick();buzz(10);burst(el,hue((find('habits',hid)||{}).hue||'orange'));
   const h=find('habits',hid),s=streak(hid),td=ymd===today();
-  if(td&&isSport(h))toast(s>=2?`${s} zile de mișcare la rând. Mako e mândru de tine!`:dpick(['Mișcare bifată. Corp puternic, minte limpede.','Sport făcut. Așa se ține ritmul.','Bravo! Rechinii nu stau niciodată pe loc.']),'dumbbell',null,'sport');
+  if(td&&isSport(h))toast(s>=2?`${s} zile de mișcare la rând. Sharky e mândru de tine!`:dpick(['Mișcare bifată. Corp puternic, minte limpede.','Sport făcut. Așa se ține ritmul.','Bravo! Rechinii nu stau niciodată pe loc.']),'dumbbell',null,'sport');
   else if(s>=3&&td)toast(`Serie de ${s} zile. Nu o rupe!`,'flame');
   celebrateIfPerfect(before)}
 async function toggleTask(id,el){const t=find('tasks',id);if(!t)return;const before=todayDone();
@@ -1071,12 +1053,40 @@ chartRO.observe($('#b-chart'));chartRO.observe($('#a-spark'));
 function setRing(el,p){const c=el&&el.querySelector('.rp');if(c)c.setAttribute('stroke-dashoffset',String(100-Math.max(0,Math.min(1,p))*100))}
 const ringSvg=p=>`<svg class="ring" viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="50"/><circle class="rp" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-Math.max(0,Math.min(1,p))*100}" transform="rotate(-90 60 60)"/></svg>`;
 const emptyHtml=(icon,h,text,btn)=>`<div class="empty">${tile(icon,h,'t-l')}<p>${esc(text)}</p>${btn||''}</div>`;
+// Azi header art: one banner for each part of the day.
+const heroKey=hr=>hr>=5&&hr<11?'morning':hr>=11&&hr<17?'day':hr>=17&&hr<20?'sunset':'night';
+function setHeroArt(hr){const im=$('#a-artimg');if(!im)return;const src='img/hero-'+heroKey(hr)+'.webp';if(im.getAttribute('src')===src)return;
+  const pre=new Image();pre.onload=()=>{im.classList.add('fade');setTimeout(()=>{im.src=src;im.classList.remove('fade')},380)};pre.src=src}
+function rRates(){const el=$('#p-rates');const rs=S.recurring.filter(r=>r.kind!=='in'&&r.end&&r.active!==false).sort((a,b)=>(recDone(a)-recDone(b))||(a.end<b.end?-1:1));
+  if(!rs.length){el.hidden=true;return}el.hidden=false;
+  const debt=rs.reduce((s,r)=>s+(recLeft(r)||0)*toLei(+r.amount||0,r.cur),0);
+  el.innerHTML=`<h2>${ic('credit-card')}Rate și plăți cu sfârșit</h2><p class="sub">Mai ai de dat în total</p><p class="num" style="font-size:30px;margin:2px 0 14px">${esc(lei0(debt))}</p><div class="rates">${rs.map(r=>{const l=recLeft(r),t=recTotal(r),dn=t!=null?Math.max(0,Math.min(t,t-l)):null;
+    return`<div class="rate"><div class="top"><b>${esc(r.name)}</b><span class="sub">${l===0?'gata, ai terminat!':l===1?'ultima plată':'mai ai '+l+(r.period==='Anual'?' ani':' plăți')}</span></div>
+    ${t?`<span class="sbar"><i style="width:${(dn/t*100).toFixed(1)}%"></i></span><div class="sub" style="margin-top:4px">${dn} din ${t} plătite · ultima în ${esc(ymLabel(r.end.slice(0,7)))}</div>`:`<div class="sub">Ultima în ${esc(ymLabel(r.end.slice(0,7)))}${l?' · '+esc(lei0(l*toLei(+r.amount||0,r.cur)))+' rămași':''}</div>`}</div>`}).join('')}</div>`}
+
+// "Primii pași": what is still missing, from the real data.
+function setupSteps(){const outs=S.recurring.filter(r=>on(r)&&r.kind!=='in'),rates=S.recurring.filter(r=>r.type==='Rată'&&r.active!==false);
+  return[{ok:!!String(S.settings.name||'').trim(),t:'Spune-mi cum te cheamă',i:'hand',h:'green',v:'setari'},
+    {ok:S.accounts.length>0,t:'Pune soldul din fiecare cont',i:'wallet',h:'green',v:'bani'},
+    {ok:outs.length>0&&outs.every(r=>r.day||r.period==='Anual'),t:'Adaugă ratele și abonamentele, cu ziua plății',i:'calendar-days',h:'cyan',v:'plati'},
+    ...(rates.length?[{ok:rates.every(r=>r.end),t:'Pune data ultimei rate',i:'credit-card',h:'yellow',v:'plati'}]:[]),
+    {ok:S.recurring.some(r=>r.kind==='in'&&on(r)),t:'Adaugă banii care îți intră lunar',i:'hand-coins',h:'green',v:'plati'},
+    {ok:S.goals.length>0,t:'Fă-ți un obiectiv de economisit',i:'target',h:'yellow',v:'obiective'},
+    {ok:S.habits.length>=3,t:'Alege 3 obiceiuri zilnice',i:'flame',h:'orange',v:'obiceiuri'},
+    {ok:S.tx.length>0,t:'Notează prima cheltuială sau intrare',i:'plus',h:'blue',act:'qa'}]}
+function rSetup(){const el=$('#a-setup');if(!el)return;if(!allLive()||prefs.setupHidden){el.hidden=true;return}
+  const st=setupSteps().sort((a,b)=>a.ok-b.ok),n=st.filter(x=>x.ok).length;if(n===st.length){el.hidden=true;return}el.hidden=false;
+  el.innerHTML=`<div class="stop"><h2>${ic('rocket')}Primii pași <span class="sub">${n} din ${st.length}</span></h2><button class="ghost" data-act="setup-hide">Ascunde</button></div>
+  <span class="sbar"><i style="width:${(n/st.length*100).toFixed(1)}%"></i></span>
+  <ol>${st.map(x=>`<li class="${x.ok?'ok':''}"><button data-act="${x.act||'go'}" data-v="${x.v||''}"><span class="ck">${x.ok?ic('check'):''}</span>${tile(x.i,x.h,'t-s')}<span>${esc(x.t)}</span></button></li>`).join('')}</ol>`}
+
 const emptyPg=(pg,text,btn)=>`<div class="empty"><img class="pg" src="img/page-${pg}.webp" alt="" width="132" height="132" decoding="async"><p>${esc(text)}</p>${btn||''}</div>`;
 function moodsHtml(){const j=jdoc(today())||{};return MOODS.map((m,i)=>`<button type="button" class="${j.mood===i+1?'on':''}" style="--h:${hue(m[1])}" data-act="mood" data-m="${i+1}" aria-label="${m[2]}" title="${m[2]}">${ic(m[0])}</button>`).join('')}
 function rAzi(){
   const d=new Date(),hr=d.getHours();
   const nm=String(S.settings.name||'').trim(),cm=nm?', '+nm:'';
   $('#a-hi').textContent=hr<5?`E târziu${cm}. Somnul e tot Lock In.`:(hr<12?'Bună dimineața':hr<18?'Salut':'Bună seara')+cm;
+  setHeroArt(hr);rSetup();
   $('#a-date').textContent=cap(WDAYS[d.getDay()])+', '+d.getDate()+' '+MONTHS[d.getMonth()];
   const rows=todayRows();const dn=rows.filter(r=>r.done).length;const p=rows.length?dn/rows.length:0;
   setRing($('#a-ring'),p);countTo($('#a-score'),p*100,v=>Math.round(v)+'%');$('#a-scoresub').textContent=`${dn} din ${rows.length} lucruri bifate azi`;
@@ -1131,8 +1141,9 @@ function rPlati(){
   const gain=(fi2-fo2)-(fi-fo);$('#p-netsub').textContent=V.sim.size?(gain>=0?`+${lei0(gain)} pe lună dacă renunți`:''):'';
   const list=[...S.recurring].sort((a,b)=>(on(b)-on(a))||((a.kind==='in')-(b.kind==='in'))||monthly(b)-monthly(a));
   $('#p-list').innerHTML=list.length?list.map(r=>{const d=due(r);const a=acct(r.acct);const[i,h]=recIcon(r);
-    return`<li class="tap" data-act="rec-edit" data-id="${esc(r.id)}" style="${on(r)?'':'opacity:.5'}">${tile(i,h)}<div class="grow"><b>${esc(r.name)}</b><div class="sub">${r.cur==='USD'?esc(money(+r.amount,'USD'))+' ≈ '+esc(lei0(monthly(r)))+' · ':''}${r.period==='Anual'?'anual · ':''}${r.day&&r.period!=='Anual'?'ziua '+esc(r.day):'zi nesetată'}${a?' · '+esc(a.name):''}${on(r)?'':' · oprit'}</div>${r.note?`<div class="sub">${esc(r.note)}</div>`:''}</div>
+    return`<li class="tap" data-act="rec-edit" data-id="${esc(r.id)}" style="${on(r)?'':'opacity:.5'}">${tile(i,h)}<div class="grow"><b>${esc(r.name)}</b><div class="sub">${r.cur==='USD'?esc(money(+r.amount,'USD'))+' ≈ '+esc(lei0(monthly(r)))+' · ':''}${r.period==='Anual'?'anual · ':''}${r.day&&r.period!=='Anual'?'ziua '+esc(r.day):'zi nesetată'}${a?' · '+esc(a.name):''}${recDone(r)?' · terminată':on(r)?'':' · oprit'}</div>${(()=>{const l=recLeft(r);return l?`<div class="sub">${l===1?'ultima plată':'mai ai '+l+(r.period==='Anual'?' ani':' plăți')} · ${esc(lei0(l*toLei(+r.amount||0,r.cur)))}</div>`:''})()}${r.note?`<div class="sub">${esc(r.note)}</div>`:''}</div>
     <div style="display:grid;gap:6px;justify-items:end"><span class="amt${r.kind==='in'?' in':''}">${r.kind==='in'?'+':''}${esc(money(+r.amount,r.cur,false))}</span>${on(r)?(d.paid?'<span class="tag ok">'+ic('check')+' gata</span>':`<button class="bs" data-act="pay" data-id="${esc(r.id)}">${r.kind==='in'?'Am primit':'Am plătit'}</button>`):''}</div></li>`}).join(''):`<li>${emptyHtml('calendar-days','cyan','Adaugă abonamentele, ratele și banii care îți intră lunar.')}</li>`;
+  rRates();
   const now=new Date(),y=now.getFullYear(),m=now.getMonth(),dim=new Date(y,m+1,0).getDate(),lead=(new Date(y,m,1).getDay()+6)%7,td=now.getDate();
   $('#p-calm').textContent=cap(MONTHS[m]);
   const byDay={};for(const r of S.recurring)if(on(r)&&r.day&&r.period!=='Anual'){const dd=Math.min(+r.day,dim);(byDay[dd]=byDay[dd]||[]).push(r)}
@@ -1306,7 +1317,9 @@ const ACTS={
   qa:()=>openQA(),go:el=>{location.hash='#'+el.dataset.v},more:()=>{$('#more').showModal();refreshIcons()},close:el=>el.closest('dialog').close(),
   pay:(el,id)=>{const r=find('recurring',id);if(r)openPay(r)},move:()=>openQA({kind:'move'}),
   'tx-edit':(el,id)=>{const t=find('tx',id);if(t)openQA(t)},
-  'rec-add':()=>openRec(),'rec-edit':(el,id)=>{const r=find('recurring',id);if(r)openRec(r)},
+  'rec-add':()=>openRec(),'rec-new':el=>{const t=el.dataset.t;openRec(t==='Venit fix'?{type:t,kind:'in'}:{type:t,kind:'out'})},
+  'setup-hide':()=>{prefs.setupHidden=true;savePrefs();schedule();toast('Ascuns. Îl găsești în Setări.','eye-off')},
+  'setup-show':()=>{prefs.setupHidden=false;savePrefs();location.hash='#azi'},'rec-edit':(el,id)=>{const r=find('recurring',id);if(r)openRec(r)},
   'acct-add':()=>openAcct(),'acct-edit':(el,id)=>{const a=find('accounts',id);if(a)openAcct(a)},
   'goal-add':()=>openGoal(),'goal-edit':(el,id)=>{const g=find('goals',id);if(g)openGoal(g)},'goal-fund':(el,id)=>{const g=find('goals',id);if(g)openFund(g)},
   'proj-add':()=>openProj(),'proj-edit':(el,id)=>{const p=find('projects',id);if(p)openProj(p)},
@@ -1339,7 +1352,7 @@ $('#b-q').addEventListener('input',e=>{V.q=e.target.value;rBani();refreshIcons()
 $('#t-proj').addEventListener('change',e=>{T.proj=e.target.value;saveT()});
 $('#s-sound').addEventListener('change',e=>{prefs.sound=e.target.checked;savePrefs();if(prefs.sound)SFX.coin()});
 $('#s-vib').addEventListener('change',e=>{prefs.vib=e.target.checked;savePrefs();buzz(20)});
-$('#s-mako').addEventListener('change',e=>{prefs.mako=e.target.checked;savePrefs();applyMako();if(prefs.mako){SFX.tick();toast('Mako e înapoi. Hai la treabă!','check',null,'mako')}});
+$('#s-mako').addEventListener('change',e=>{prefs.mako=e.target.checked;savePrefs();applyMako();if(prefs.mako){SFX.tick();toast('Sharky e înapoi. Hai la treabă!','check',null,'mako')}});
 $('#f-dim').addEventListener('input',e=>{prefs.focusDim=+e.target.value;S.settings.focusDim=+e.target.value;applyFbg(true)});
 $('#f-dim').addEventListener('change',e=>setFocusPref({focusDim:+e.target.value}));
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const c=$('#cele');if(c){e.preventDefault();c.querySelector('button').click()}else if(!$('#fsc').hidden){e.preventDefault();fsClose()}});
